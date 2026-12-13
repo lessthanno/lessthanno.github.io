@@ -22,7 +22,7 @@ nav,.menu,.lang,.brand,.pdf,.actions,.talk,.round,.heading,.filters,.more,.refs,
 nav.wrap{width:min(1160px,90%);height:83px;gap:32px;font-size:15px;font-weight:550}
 .brand{gap:11px;font-size:18px;line-height:1.25;letter-spacing:-.4px;color:#161f31;white-space:nowrap}
 .face{width:45px;height:45px;border-radius:50%;overflow:hidden;display:block;position:relative;flex:none;background:#e3f1ff}
-.face img{width:390%;position:absolute;top:-204%;left:-119%}
+.face img{width:100%;height:100%;object-fit:cover}
 .brand small{display:block;color:#436353;font-size:12px;font-weight:500;letter-spacing:0;margin-top:3px}
 .brand small:before{display:inline-block;content:'';width:7px;height:7px;margin:0 6px 1px 1px;border-radius:50%;background:#2ab467;box-shadow:0 0 0 2px #e3f8eb}
 .menu{gap:32px;margin-left:auto}
@@ -39,10 +39,12 @@ nav [aria-current]{color:var(--blue);font-weight:700}
 .star{background-position:100% 0;top:9%;right:22%;width:84px;animation-delay:-2s}
 .heart{background-position:0 100%;top:46%;left:6%;width:82px;animation-delay:-3s}
 .plane{background-position:100% 100%;top:41%;right:6%;width:121px;animation-delay:-4s}
-.mascot{position:relative;width:213px;margin-bottom:21px}
+.mascot{position:relative;width:198px;margin-bottom:27px}
+.portrait{display:block;position:relative;width:100%;height:auto;border-radius:50%;border:6px solid white;box-shadow:0 8px 25px #234e8e22}
+.mascot .buddy{position:absolute;width:55%;bottom:-4%;right:-22%}
 .mascot:before{position:absolute;bottom:0;left:16%;width:68%;height:13px;border-radius:50%;background:#52608855;filter:blur(9px);content:""}
 .buddy{display:block;width:100%;height:auto;position:relative;filter:drop-shadow(0 10px 14px #546ca61e);transition:transform .35s cubic-bezier(.25,1.6,.5,1)}
-.mascot:hover img,.mini:hover img{transform:rotate(-6deg) translateY(-5px)}
+.mascot:hover .buddy,.mini:hover img{transform:rotate(-6deg) translateY(-5px)}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(4deg)}}
 h1{font-size:clamp(49px,5.1vw,75px);line-height:1.16;letter-spacing:-.055em;font-weight:760}
 h1 span{color:#1873eb;white-space:nowrap}
@@ -146,7 +148,7 @@ article:target h3{color:var(--blue)}
  .sky{height:215px;margin-block:0}.sky .bubble{width:16%;max-width:79px;left:7%;top:14%}
  .sky .star{width:13%;max-width:64px;right:16%;top:6%}
  .sky .heart{width:11%;max-width:54px;left:18%;top:57%}
- .sky .plane{width:16%;max-width:75px;right:7%;top:45%}
+ .sky .plane{width:16%;max-width:75px;right:4%;top:37%}
  h1{font-size:clamp(38px,9.6vw,52px)}
  .hero h1:lang(ja){font-size:clamp(23px,6.8vw,36px)}
  .intro{max-width:100%}.hero .narrow{display:block}.pitch{font-size:18px;margin:15px auto 8px}

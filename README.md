@@ -1,7 +1,15 @@
-# 肖子浩 · Zihao Xiao
+# Zihao Xiao · 肖子浩
 
-[个人主页](https://lessthanno.github.io/) · [技术博客](https://lessthanno.github.io/blog/) · [公开简历 PDF](https://lessthanno.github.io/resume.pdf)
+AI Agent Frontend Engineer · Tech Lead
 
-我做 AI Agent 前端与应用研发。这里记录项目经历、开源作品，以及在 X-Agent 团队参与的技术写作与图解。
+| Language | Portfolio | Writing | PDF |
+| --- | --- | --- | --- |
+| 中文 | [个人主页](https://lessthanno.github.io/) | [技术博客](https://lessthanno.github.io/blog/) | [简历](https://lessthanno.github.io/resume.pdf) |
+| English | [Profile](https://lessthanno.github.io/en/) | [Writing](https://lessthanno.github.io/en/blog/) | [Résumé](https://lessthanno.github.io/en/resume.pdf) |
+| 日本語 | [プロフィール](https://lessthanno.github.io/ja/) | [技術ブログ](https://lessthanno.github.io/ja/blog/) | [職務経歴書](https://lessthanno.github.io/ja/resume.pdf) |
 
-网站由 GitHub Pages 直接发布。首页在 `index.html`，文章与导读在 `blog/index.html`，样式在 `site.css`。本地预览可在仓库根目录运行 `python3 -m http.server 8000`，访问 http://localhost:8000/ 。
+GitHub Pages serves this static site from the repository root. To preview locally, run `python3 -m http.server 8000` and visit http://localhost:8000/.
+
+The three languages share `site.css`, `blog/filter.js` and `social.js`. Keep article IDs stable when editing translations so shared links and language switching continue to work. Activity entries reflect dated public posts and repositories and are maintained manually.
+
+The flight illustration is an original AI-generated study. Noto Serif SC and Cormorant Garamond are distributed with their licenses in `assets/`.

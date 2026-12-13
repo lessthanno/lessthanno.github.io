@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>技術ブログ · 肖子浩</title>
+<meta content="AIエージェントのタスク実行、決済、権限管理、プロダクト設計に関する技術記事です。" name="description"/>
+<meta content="Zihao Xiao" name="author"/>
+<link href="https://lessthanno.github.io/ja/blog/" rel="canonical"/>
+<link href="https://lessthanno.github.io/blog/" hreflang="zh-CN" rel="alternate"/>
+<link href="https://lessthanno.github.io/en/blog/" hreflang="en" rel="alternate"/>
+<link href="https://lessthanno.github.io/ja/blog/" hreflang="ja" rel="alternate"/>
+<link href="https://lessthanno.github.io/blog/" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="技術ブログ · 肖子浩" property="og:title"/>
+<meta content="AIエージェントのタスク実行、決済、権限管理、プロダクト設計に関する技術記事です。" property="og:description"/>
+<meta content="https://lessthanno.github.io/ja/blog/" property="og:url"/>
+<meta content="ja_JP" property="og:locale"/>
+<meta content="https://lessthanno.github.io/ja/share.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="#f7f1e5" name="theme-color"/>
+<link href="/site.css" rel="stylesheet"/>
+<script defer="" src="/social.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://lessthanno.github.io/ja/blog/",
+  "name": "技術ブログ · 肖子浩",
+  "inLanguage": "ja",
+  "description": "AIエージェントのタスク実行、決済、権限管理、プロダクト設計に関する技術記事です。",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "エージェントが資金を動かせる範囲をどう制限するか",
+        "url": "https://lessthanno.github.io/ja/blog/#agent-security"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "市場が動いたとき、個人アシスタントはいつ通知すべきか",
+        "url": "https://lessthanno.github.io/ja/blog/#market-signals"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "一度の支払いから継続的なサポートへ。オンチェーンの個人アシスタントを考える",
+        "url": "https://lessthanno.github.io/ja/blog/#personal-assistant"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "エージェントはどう仕事を選び、取引を断り、サービスを購入するのか",
+        "url": "https://lessthanno.github.io/ja/blog/#hackathon"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "チャットが終わった後も、エージェントはどうやって作業を続けるのか",
+        "url": "https://lessthanno.github.io/ja/blog/#persistent-runtime"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Vibe CodingからAgentic Executionへ",
+        "url": "https://lessthanno.github.io/ja/blog/#agentic-execution"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "モデルの応答が返った後、料金をどう精算するか",
+        "url": "https://lessthanno.github.io/ja/blog/#xpense"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "エージェントが取引するとき、支払いを承認するのは誰か",
+        "url": "https://lessthanno.github.io/ja/blog/#agent-payments"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "OKXのマーケットプレイス向けにリスク管理機能をMCPサービス化する",
+        "url": "https://lessthanno.github.io/ja/blog/#mcp-marketplace"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "生成したアプリをユーザーに引き渡し、使い続けてもらうには",
+        "url": "https://lessthanno.github.io/ja/blog/#agent-apps"
+      }
+    ]
+  }
+}</script></head>
+<body>
+<header><nav aria-label="メインメニュー" class="wrap">
+<a class="brand" href="/ja/">Zihao Xiao</a>
+<div class="menu"><a href="/ja/#activity">近況</a><a href="/ja/#projects">経歴</a><a href="/ja/#work">実績</a><a aria-current="page" href="/ja/blog/">ブログ</a></div>
+<div class="lang"><a href="/blog/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/en/blog/" hreflang="en" lang="en">EN</a><a aria-current="page" href="/ja/blog/" hreflang="ja" lang="ja">日本語</a></div>
+<a class="pdf" href="/ja/resume.pdf" rel="noopener" target="_blank">職務経歴書 PDF ↗</a>
+</nav></header>
+<main>
+<section class="dark"><div class="wrap blog-title">
+<a class="by" href="/ja/"><span class="face"><img alt="" src="/assets/portrait.webp"/></span>Zihao Xiao</a>
+<h1>技術ブログ</h1>
+<p>チームでAIエージェントを設計する中で直面した課題をまとめました。各記事には日本語のメモを添えています。タイトルをクリックすると、 <a href="https://xagentai.medium.com/" rel="noopener" target="_blank">X-Agent AI <span aria-hidden="true">↗</span></a> がMediumで公開した英語の原文を読めます。</p>
+<img alt="" class="flight" fetchpriority="high" height="1145" src="/assets/flight.webp" width="1374"/></div></section>
+<div class="wrap">
+<div aria-label="テーマで絞り込む" class="filters" data-all="全部" hidden="" role="group">
+<button aria-pressed="true" data-key="全部" type="button">すべて</button><button aria-pressed="false" data-key="执行" type="button">タスク実行</button><button aria-pressed="false" data-key="支付" type="button">決済・精算</button><button aria-pressed="false" data-key="安全" type="button">セキュリティ</button><button aria-pressed="false" data-key="产品" type="button">プロダクト</button>
+</div>
+<section aria-label="記事一覧" class="entries">
+<article data-topic="安全" id="agent-security">
+<a class="post" href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-11-05">2026.11.05</time><span>セキュリティ</span></div>
+<div class="copy"><h3>エージェントが資金を動かせる範囲をどう制限するか</h3><p>開発用PCが1台乗っ取られたとき、被害をその1台にとどめられるでしょうか。鍵の保管方法、CIの権限、1回あたりの支出上限について、チームがすでに実施した対策と、引き続き検討している案を整理します。</p><div lang="en">What We’ve Changed to Protect XAgent Users</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>1台の端末で起きた問題はどこまで波及するか</h4><p>まず、開発用PC、ビルド環境、本番サービスがそれぞれ何にアクセスできるかを洗い出します。開発用PCのプラグインがローカルの権限を得ただけで、本番環境を自由に操作できてはいけません。鍵の管理、コードのリリース、資金の操作に必要な権限を分けておけば、一度のミスが及ぼす影響を抑えられます。</p><p>支払い時には、支払先、金額、承認の有効期限も確認します。少額の決済が成功したかどうかと、その後も長期にわたって引き落とせる権限が残っていないかどうかは、別々に確かめる必要があります。</p><a href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#agent-security" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="产品" id="market-signals">
+<a class="post" href="https://xagentai.medium.com/x-agent-fortune-protocol-from-prediction-market-signals-to-proactive-personal-agents-aa9783072321" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-10-19">2026.10.19</time><span>プロダクト · 改稿に参加</span></div>
+<div class="copy"><h3>市場が動いたとき、個人アシスタントはいつ通知すべきか</h3><p>予測市場の価格は刻々と変わります。ユーザーが継続的に追っている出来事を踏まえ、どんな変化なら作業を中断させてでも知らせる価値があるのか、その後のどの操作に改めて承認が必要なのかを考えます。</p><div lang="en">X-Agent × Fortune Protocol: From Prediction Market Signals to Proactive Personal Agents</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>価格が動くたびに通知する必要はあるか</h4><p>同じ市場の動きでも、ある出来事を追っている人には重要な情報になり、他の人には余計な通知になるかもしれません。個人アシスタントは、まずユーザーがどんな条件に注目しているかを覚えた上で、今回の変化が次の判断に影響するかを見極める必要があります。</p><p>通知では、何が起きたのか、なぜ今確認する価値があるのかを伝えます。ユーザーが通知を設定した時点で許可したのは、アシスタントが状況を継続的に追うことだけです。資金を動かす操作には別途確認が必要です。</p><a href="https://xagentai.medium.com/x-agent-fortune-protocol-from-prediction-market-signals-to-proactive-personal-agents-aa9783072321" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#market-signals" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="支付" id="personal-assistant">
+<a class="post" href="https://xagentai.medium.com/from-agent-payments-to-an-onchain-personal-assistant-f91c5392e584" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-10-15">2026.10.15</time><span>決済</span></div>
+<div class="copy"><h3>一度の支払いから継続的なサポートへ。オンチェーンの個人アシスタントを考える</h3><p>サブスクリプションの期限が迫ったとき、誰が料金を確認し、支払いを承認し、サービスの更新を確かめるのでしょうか。契約更新を例に、依頼の受け付けから結果の確認までを担う個人アシスタントの次期アーキテクチャを検討します。</p><div lang="en">From Agent Payments to an Onchain Personal Assistant</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>支払いは済んだのに、サービスが更新されていない</h4><p>ユーザーから更新を頼まれたら、アシスタントはまず対象のアカウントと契約を特定し、更新後の料金、更新周期、支払先を確認します。後から見積もりが変わった際に以前の承認を流用しないよう、ユーザーが承認した時点でこれらの条件を保存しておきます。</p><p>支払い後にも確認が必要です。決済事業者に引き落としの記録があるのに、サービス提供元で有効期限が更新されていなければ、二重払いを防ぐために元の注文で照会を続けます。記事ではこうした設計を提案しています。</p><a href="https://xagentai.medium.com/from-agent-payments-to-an-onchain-personal-assistant-f91c5392e584" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#personal-assistant" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="产品" id="hackathon">
+<a class="post" href="https://xagentai.medium.com/inside-the-x-agent-hackathon-the-first-primitives-of-the-agent-economy-are-emerging-09aacd6a491f" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-09-23">2026.09.23</time><span>プロダクト · 技術図解を担当</span></div>
+<div class="copy"><h3>エージェントはどう仕事を選び、取引を断り、サービスを購入するのか</h3><p>ハッカソンにエントリーした3つのプロジェクトについて、技術的な仕組みを図解しました。受注前の確認事項、取引を断る条件、モデル選択における品質とコストのバランスをそれぞれ解説します。</p><div lang="en">Inside the X-Agent Hackathon: The First Primitives of the Agent Economy Are Emerging</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>3つのプロジェクト、それぞれの判断の分かれ目</h4><p>仕事の依頼を受ける場面では、エージェントが必要なツール、時間、費用を見積もってから、引き受けるかどうかを決めます。取引の場面で注目したのは、取引を断る条件です。モデルが好機だと判断しても守るべきルールを明らかにします。</p><p>モデルを提供するサービスを選ぶときは、品質と価格の兼ね合いが重要になります。参加者の設計を比較できるよう、3枚の図にはそれぞれ、判断に必要な入力、判断を下す箇所、その後の動作を示しました。</p><a href="https://xagentai.medium.com/inside-the-x-agent-hackathon-the-first-primitives-of-the-agent-economy-are-emerging-09aacd6a491f" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#hackathon" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="执行" id="persistent-runtime">
+<a class="post" href="https://xagentai.medium.com/lessons-from-muse-exploring-a-persistent-runtime-for-x-agent-db08d5ef80e3" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-09-16">2026.09.16</time><span>実行</span></div>
+<div class="copy"><h3>チャットが終わった後も、エージェントはどうやって作業を続けるのか</h3><p>数日がかりのタスクを引き継ぐには、次のセッションに何を伝える必要があるでしょうか。Museを手がかりに、目標、実行履歴、成果物を別々に保存する方法と、再開前に確認すべき権限を考えます。</p><div lang="en">Lessons from Muse: Exploring a Persistent Runtime for X-Agent</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>次のセッションに作業を引き継ぐ</h4><p>会話は数分で終わっても、タスクは数日続くことがあります。再開時にシステムが把握すべきなのは、目標、完了した手順、結果の保存先、そして外部からの確認を待っている項目です。</p><p>たとえば前回のセッションでファイルを生成していたら、次のセッションではまずバージョンとアクセス権限を確認し、そのまま引き渡せるかを判断します。実行履歴と生成したファイルを紐付けておくと、再利用できる作業とやり直す必要のある作業を区別できます。</p><a href="https://xagentai.medium.com/lessons-from-muse-exploring-a-persistent-runtime-for-x-agent-db08d5ef80e3" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#persistent-runtime" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="执行" id="agentic-execution">
+<a class="post" href="https://xagentai.medium.com/x-agents-next-beyond-vibe-coding-toward-agentic-execution-beaf960aefe2" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-09-09">2026.09.09</time><span>実行</span></div>
+<div class="copy"><h3>Vibe CodingからAgentic Executionへ</h3><p>東京行きの航空券は取れたのに、ホテルは予約できなかったとします。旅行予約の流れに沿って、Computer UseとWebMCPでできることや、一部の処理だけが成功したときにシステムがどう対応すべきかを見ていきます。</p><div lang="en">X-Agent’s Next: Beyond Vibe Coding, Toward Agentic Execution</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>航空券は取れたのに、ホテルが満室だった</h4><p>Computer Useを使うと、エージェントはユーザーと同じように既存の画面を操作できます。WebMCPに対応したサイトなら、呼び出せる機能と必要なパラメーターをサイト側で直接宣言できます。どちらの方法でも、エージェントは予約手続きを始められます。</p><p>難しいのは、複数のサービスにまたがる処理です。航空券の発券後にホテルの空室がないとわかったら、システムは航空券の予約情報を保存し、残りの予算を確認して、代わりの候補をユーザーに提示する必要があります。ここで最初からやり直すと、航空券をもう1枚買ってしまいかねません。</p><a href="https://xagentai.medium.com/x-agents-next-beyond-vibe-coding-toward-agentic-execution-beaf960aefe2" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#agentic-execution" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="支付" id="xpense">
+<a class="post" href="https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-08-06">2026.08.06</time><span>決済</span></div>
+<div class="copy"><h3>モデルの応答が返った後、料金をどう精算するか</h3><p>モデルルーティングはリクエストの送信先を決めます。精算システムは、誰が支払うのか、いくら確保するのか、実際にどれだけ使ったのかも把握する必要があります。1件のリクエストを追いながら、Xpenseが見積もり、使用量、精算をどう扱うかを見ていきます。</p><div lang="en">OpenRouter Is Not Enough: How Xpense Adds a Settlement Runtime to AI Products</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>モデルは応答したのに、精算処理がタイムアウトした</h4><p>呼び出し前に見積額を予算から確保し、応答が返ったら実際の使用量から支払額を計算して、余った分を予算に戻します。モデル名とリクエストの所要時間だけを記録しても、ユーザーに請求額の根拠を説明できません。</p><p>精算処理の応答がタイムアウトしたら、元のリクエストの記録を使って課金状況を確認します。回答を生成し直すと、その分の使用量が増えてしまいます。モデルの実行と精算の進捗を別々に記録しておけば、再開時には未完了の処理だけを進められます。</p><a href="https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#xpense" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="支付" id="agent-payments">
+<a class="post" href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-07-28">2026.07.28</time><span>決済</span></div>
+<div class="copy"><h3>エージェントが取引するとき、支払いを承認するのは誰か</h3><p>ツールから支払いを求められたとき、エージェントは見積額と予算をどう照合するのでしょうか。x402とMPPのリクエストの流れに沿って、認可、支払い証明、失敗時のリトライがそれぞれ担う役割を解説します。</p><div lang="en">When Agents Start Transacting: X-Agent’s Technical View of 402, MPP, and Agent Payment Architecture</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>有料ツールの呼び出しで、何を判断する必要があるか</h4><p>ツールが支払いを求めてきたら、クライアントはまず価格、通貨、支払先、有効期限を読み取ります。次に認可ルールに照らして、リクエストがユーザーの許可した範囲に収まるかを判定します。予算を超えた場合は処理を止め、ユーザーの確認を待ちます。</p><p>支払い後にクライアントが支払い証明を提出し、サービス提供側が検証してから結果を返します。接続が途切れても、クライアントは元の支払い記録をたどれる必要があります。支払い条件と証明をやり取りするのはプロトコルの役割です。ユーザーが同意した範囲はプロダクト側で定義します。</p><a href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#agent-payments" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="支付" id="mcp-marketplace">
+<a class="post" href="https://xagentai.medium.com/why-x-agent-is-becoming-an-mcp-merchant-on-the-okx-agent-marketplace-e33a61e7c8c8" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-07-22">2026.07.22</time><span>決済</span></div>
+<div class="copy"><h3>OKXのマーケットプレイス向けにリスク管理機能をMCPサービス化する</h3><p>有料ツールの呼び出しを例に、既存の機能をMCPサービスとして公開する方法、呼び出し元の認証、通信の再試行時に二重課金を防ぐ仕組みを解説します。</p><div lang="en">Why X-Agent Is Becoming an MCP Merchant on the OKX Agent Marketplace</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>他のエージェントからも使えるツールにする</h4><p>他のエージェントにリスクチェックサービスを使ってもらうには、まずパラメーター、戻り値、失敗する条件を明記します。そうすれば呼び出し側は、料金を支払う前に、そのツールで何がわかるかを判断できます。</p><p>有料にすると、管理すべき状態も増えます。支払いが済んでも結果が届かない場合や、タイムアウトで同じリクエストが2回届く場合があります。サービス提供側が再試行を識別するには、リクエスト、支払い証明、実行履歴を紐付けておく必要があります。</p><a href="https://xagentai.medium.com/why-x-agent-is-becoming-an-mcp-merchant-on-the-okx-agent-marketplace-e33a61e7c8c8" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#mcp-marketplace" type="button">メモのリンクをコピー</button></details>
+</article>
+<article data-topic="执行" id="agent-apps">
+<a class="post" href="https://xagentai.medium.com/from-build-to-business-the-agent-application-layer-4863c2656076" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-06-18">2026.06.18</time><span>実行</span></div>
+<div class="copy"><h3>生成したアプリをユーザーに引き渡し、使い続けてもらうには</h3><p>アプリを作る段階と、実際に動かす段階を分けて考えます。生成時にはツールと画面を組み合わせ、運用時には状態や権限の管理、課金、配布に継続して対応する必要があります。</p><div lang="en">From Build to Business: The Agent Application Layer</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>日本語メモ</summary><h4>作成者以外の人がアプリを開くと、何が起きるか</h4><p>作成者はエディターにすでにログインしていて、たいていはツールの接続も済んでいます。別の人が共有リンクを開いたら、その人が読めるデータ、呼び出せるツール、利用料を負担する人を改めて確認する必要があります。</p><p>そのため、公開後のアプリでは実行状態、権限、使用量の記録をユーザーごとに保存します。開発と実行を分けておけば、作成者は新しいバージョンの開発を続けられ、利用者は自分が依頼したタスクの進捗を追えます。</p><a href="https://xagentai.medium.com/from-build-to-business-the-agent-application-layer-4863c2656076" rel="noopener" target="_blank">Mediumで英語の原文を読む <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/ja/blog/#agent-apps" type="button">メモのリンクをコピー</button></details>
+</article>
+</section>
+<section class="section additional">
+<div class="heading"><h2>ホワイトペーパー <small lang="en">WHITE PAPER</small></h2></div>
+<h3><a href="https://docs.uxlink.io/layer/whitepaper/white-paper" rel="noopener" target="_blank">UXLINK White Paper <span aria-hidden="true">↗</span></a></h3>
+<p>執筆に携わりました。知人同士の交流、オンチェーンのソーシャルグラフ、開発者向けインフラについて解説しています。</p>
+</section>
+<section class="section additional">
+<div class="heading"><h2>チームの関連記事 <small lang="en">X-AGENT AI</small></h2></div>
+<p><a href="https://xagentai.medium.com/an-opc-is-a-stack-not-a-headcount-story-2ae4698a27b0" rel="noopener" target="_blank">An OPC Is a Stack, Not a Headcount Story <span aria-hidden="true">↗</span></a></p><p><a href="https://xagentai.medium.com/x-agent-litepaper-v1-8b693556ac57" rel="noopener" target="_blank">X-Agent Litepaper V1 <span aria-hidden="true">↗</span></a></p><p><a href="https://xagentai.medium.com/the-agentic-economy-why-crypto-becomes-the-default-payment-rail-for-ai-fb7a39357a90" rel="noopener" target="_blank">The Agentic Economy: Why Crypto Becomes the Default Payment Rail for AI <span aria-hidden="true">↗</span></a></p>
+<a class="old" href="/archives/">2015年のブログ記事一覧 →</a>
+</section></div>
+<script src="/blog/filter.js"></script>
+</main>
+<footer id="contact"><div class="wrap">
+<div><h2>お問い合わせ</h2><a class="mail" href="mailto:xiaozihao92@gmail.com">xiaozihao92@gmail.com</a></div>
+<div class="social"><a href="https://github.com/lessthanno" rel="noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a> <a href="https://www.linkedin.com/in/zihao-xiao-59385810a/" rel="noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a> <a download="肖子浩-職務経歴書.pdf" href="/ja/resume.pdf">職務経歴書をダウンロード ↓</a></div>
+</div></footer>
+</body>
+</html>

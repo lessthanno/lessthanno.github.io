@@ -5,8 +5,9 @@ const messages = {
 };
 const [done, action] = messages[document.documentElement.lang];
 for (const button of document.querySelectorAll(".share")) {
-  const label = button.textContent;
-  button.setAttribute("aria-live", "polite");
+  const status = button.closest(".intro")?.querySelector(".notice") || button;
+  const label = status.textContent;
+  status.setAttribute("aria-live", "polite");
   let timer;
   button.addEventListener("click", async () => {
     const url = button.dataset.link;
@@ -16,11 +17,28 @@ for (const button of document.querySelectorAll(".share")) {
         return;
       }
       await navigator.clipboard.writeText(url);
-      button.textContent = done;
+      status.textContent = done;
       clearTimeout(timer);
-      timer = setTimeout(() => button.textContent = label, 2000);
+      timer = setTimeout(() => status.textContent = label, 2000);
     } catch (error) {
       if (error.name !== "AbortError") window.prompt(action, url);
     }
   });
+}
+
+const ask = document.querySelector(".ask");
+if (ask) {
+  ask.hidden = false;
+  const buttons = ask.querySelectorAll(".choices button");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const expand = button.getAttribute("aria-expanded") === "false";
+      for (const option of buttons) {
+        const selected = expand && button === option;
+        option.setAttribute("aria-expanded", String(selected));
+        document.getElementById(option.getAttribute("aria-controls")).hidden = !selected;
+      }
+      if (expand) ask.scrollIntoView({block: "nearest"});
+    });
+  }
 }

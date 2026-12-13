@@ -12,4 +12,4 @@ GitHub Pages serves this static site from the repository root. To preview locall
 
 The three languages share `site.css`, `blog/filter.js` and `social.js`. Keep article IDs stable when editing translations so shared links and language switching continue to work. Activity entries reflect dated public posts and repositories and are maintained manually.
 
-The flight illustration is an original AI-generated study. Noto Serif SC and Cormorant Garamond are distributed with their licenses in `assets/`.
+The plush mascot and stickers were generated for this portfolio. The three profile questions open prewritten answers in the browser. No visitor data is submitted by those buttons.

@@ -12,4 +12,14 @@ GitHub Pages serves this static site from the repository root. To preview locall
 
 The three languages share `site.css`, `blog/filter.js` and `social.js`. Keep article IDs stable when editing translations so shared links and language switching continue to work. Activity entries reflect dated public posts and repositories and are maintained manually.
 
-The plush mascot and stickers were generated for this portfolio. The three profile questions open prewritten answers in the browser. No visitor data is submitted by those buttons.
+The English homepage lives at `/`. The profile questions open prewritten answers in the browser. No visitor data is submitted by those buttons.
+
+## Design and sources
+
+[Digital Anqi](https://digitalanqi.com/) inspired the typography and interactive prints. `portfolio/studio.js` renders the prints locally using Canvas. Move a pointer over a print or touch it to see the underlying artwork. The images and page content also work without JavaScript.
+
+- Caspar David Friedrich, [Wanderer above the Sea of Fog](https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg)
+- Johannes Vermeer, [The Geographer](https://commons.wikimedia.org/wiki/File:Jan_Vermeer_-_The_Geographer.JPG)
+- Katsushika Hokusai, [The Great Wave off Kanagawa](https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg)
+- Project previews from [Layntra](https://github.com/lessthanno/Layntra), [Morning Tab](https://github.com/lessthanno/codex-morning-tab) and [Engram Agent](https://github.com/lessthanno/engram-agent)
+- [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) under the [SIL Open Font License](portfolio/inter-tight-OFL.txt)

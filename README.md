@@ -16,7 +16,7 @@ The English homepage lives at `/`. The profile questions open prewritten answers
 
 ## Design and sources
 
-[Digital Anqi](https://digitalanqi.com/) inspired the typography and interactive prints. `portfolio/studio.js` renders the prints locally using Canvas. Move a pointer over a print or touch it to see the underlying artwork. The images and page content also work without JavaScript.
+[Digital Anqi](https://digitalanqi.com/) inspired the typography and interactive prints. `portfolio/studio.js` renders the prints locally using Canvas. The cover uses an original AI-generated mecha illustration. Select ASCII to switch from full color to a character drawing. Move a pointer over a print or touch it to see the underlying artwork. The images and page content also work without JavaScript.
 
 - Caspar David Friedrich, [Wanderer above the Sea of Fog](https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg)
 - Johannes Vermeer, [The Geographer](https://commons.wikimedia.org/wiki/File:Jan_Vermeer_-_The_Geographer.JPG)

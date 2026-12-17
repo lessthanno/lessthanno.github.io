@@ -24,6 +24,11 @@ for(const [topic,texts] of Object.entries({
 })){
  for(const [i,text] of texts.entries())await check(text,topic,undefined,i%3)
 }
+for (const [lang,question] of ['What business value does he bring?', '他能带来什么商业价值？', 'どんな事業価値を生み出しましたか？'].entries()) {
+ const {facts}=await check(question,'impact',undefined,lang)
+ assert.match(facts[0], [/reader feedback/,/读者反馈/,/読者の反応/][lang])
+ assert.match(facts[0], /X-Agent/)
+}
 const first=await check('Tell me about X-Agent','overview')
 const role=await check('他具体负责什么？','role',first)
 assert.match(role.facts[0],/预览/)

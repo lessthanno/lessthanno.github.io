@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js'
+import {answer,names} from './agent.js?v=folio'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]
@@ -12,18 +12,19 @@ modal.setAttribute('aria-labelledby','assistant-name')
 const close=local('Close','关闭','閉じる')
 const reset=local('Clear chat','清空对话','会話を消去')
 const send=local('Send question','发送问题','送信')
-const label=local('Ask about Zihao…','问问肖子浩的经历…','肖子浩について質問…')
-const title=local('Ask about <i>Zihao.</i>','想了解<i>肖子浩？</i>','<i>肖子浩</i>について')
-const lead=local('I’m his AI portfolio assistant. Ask me about a project, the code he wrote or how he leads a team.',
- '我是他的 AI 作品集助手。你可以问我他做过的产品、亲自写的代码，或他怎么带团队。',
- 'ポートフォリオのAIアシスタントです。担当した製品や実装、チーム運営についてお答えします。')
+const label=local('Ask about his work…','输入你想问的问题…','仕事について質問する…')
+const title=local('Ask about <i>Zihao.</i>','想了解<i>肖子浩</i>？','<i>肖子浩</i>について')
+const lead=local('Explore how his team used AI to help marketers compare drafts and app creators publish their work.',
+ '从挑选营销文稿到发布应用，看看他和团队用 AI 解决了哪些实际问题。',
+ '原稿の選定からアプリの公開まで、AIでどんな課題を解決したのか、具体例を交えてお答えします。')
+const assistant=['Zihao’s AI assistant','肖子浩的 AI 助手','肖子浩のAI']
 // Only authored UI strings are templated. Questions and answers use textContent.
 modal.innerHTML=`
  <div class="chat-bar">
-   <img src="/portfolio/knight.webp" alt="" width="40" height="40">
-   <strong id="assistant-name">${local('Zihao’s AI','肖子浩的 AI 助手','肖子浩のAI')}</strong>
+   <img src="/assets/avatar.jpg" alt="" width="40" height="40">
+   <strong id="assistant-name">${local(...assistant)}</strong>
    <button class="chat-reset" hidden>${reset}</button>
-   <button class="chat-close" aria-label="${close}">×</button>
+   <button class="chat-close" aria-label="${close}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg></button>
  </div>
  <div class="conversation">
    <div class="welcome"><h2>${title}</h2><p>${lead}</p></div>
@@ -32,7 +33,7 @@ modal.innerHTML=`
  </div>
  <form class="composer">
    <div class="chat-input">
-    <textarea rows="1" maxlength="600" autofocus placeholder="${label}" aria-label="${label}"></textarea>
+    <textarea rows="1" maxlength="600" placeholder="${label}" aria-label="${label}"></textarea>
     <button type="submit" aria-label="${send}" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
    </div>
    <p>${local('Public sources only · Chat stays on this page','仅依据公开资料 · 对话只保留在当前页面','公開情報のみ使用 · 会話はこのページ内のみ')}</p>
@@ -42,28 +43,25 @@ document.body.append(modal)
 const select = selector=>modal.querySelector(selector)
 const log=select('.exchanges'),prompts=select('.prompts'),input=select('textarea')
 const clear=select('.chat-reset'),submit=select('button[type=submit]'),welcome=select('.welcome')
-const starter=[
- ['What did he build with X-Agent?', '他在 X-Agent 负责什么？','X-Agentで何を担当しましたか？'],
- ['What’s his tech stack?', '他擅长哪些技术？','得意な技術は何ですか？'],
- ['How does he lead a team?', '他怎么带团队？','何人のチームを率いていますか？']
-]
 const questions={
+  value:['What business value does he bring?', '他能带来什么商业价值？', 'どんな事業価値を生み出しましたか？'],
+  xagent:['What did he build on X-Agent?', '他在 X-Agent 负责什么？','X-Agentで何を担当しましたか？'],
+  xerpa:['What was his role on XerpaAI?', '他在 XerpaAI 负责什么？','XerpaAIで何を担当しましたか？'],
+  recovery:['How does X-Agent recover an app?', 'X-Agent 如何恢复源码？','X-Agentの復元機能はどう実装しましたか？'],
+  leadership:['How does he lead his team?', '他怎么带团队？','チームをどう率いていますか？'],
+  skills:['What’s his tech stack?', '他擅长哪些技术？','得意な技術は何ですか？'],
   overview:['What does it do?', '产品是做什么的？','何ができる製品ですか？'],
-  role:['What did he own?', '他具体负责什么？','本人の役割は？'],
+  role:['What was his role?', '他具体负责什么？','本人の役割は？'],
   tech:['What was the challenge?', '技术难点是什么？','技術的な課題は？'],
   impact:['What was the impact?', '带来了什么成果？','どんな成果がありましたか？'],
   projects:['Which projects?', '做过哪些项目？','代表作は？'],
-  skills:starter[1],leadership:starter[2],
-  example:['Give me an example','能举个例子吗？','具体例は？'],
-  contact:['Get in touch','怎么联系他？','連絡先は？'],
-  writing:['Read his articles','技术文章有哪些？','技術記事は？'],
-  fit:['What is he looking for?', '求职意向是什么？','希望職種は？']
+  contact:['Get in touch','怎么联系他？','連絡先は？']
 }
 const onCV = document.body.classList.contains('cv-page')
 const home = ['/','/zh/','/ja/'][language]
 const links={
  cv:['cv/','Full CV','网页版简历','職務経歴書'],
- results:['#results','Profile & results','个人成果','プロフィール'],
+ results:['#results','Profile & results','个人贡献与项目成果','経歴と実績'],
  projects:['#projects','Product demos','产品演示','製品デモ'],
  stages:['#stages','Project decisions','产品决策','設計判断'],
  approach:['#approach','Leading a team','如何带团队','チーム運営'],
@@ -89,13 +87,14 @@ function element(tag,cls,text){
 let state,job
 function suggest(){
  const lang=state?.lang??language
- const next=state?.ids.length?['role','tech','impact','overview'].filter(key=>key!==state.topic).slice(0,2):
-   ['projects','leadership','skills','contact'].filter(key=>key!==state?.topic).slice(0,3)
- const options=!state?starter:state.topic==='projects'?Object.values(names).map(n=>[n,n,n]):
-   next.map(k=>questions[k])
- if(state?.topic==='leadership')options[0]=questions.example
- if(state?.topic==='unknown')options[0]=questions.contact
- if(state?.topic==='skills')options[0]=starter[0]
+ let next=['value','skills','leadership','xagent']
+ if(state?.ids.length)next=['role','tech','impact','overview'].filter(key=>key!==state.topic).slice(0,3)
+ else if(state?.topic==='impact')next=['xerpa','recovery','contact']
+ else if(state?.topic==='leadership')next=['xagent','skills','contact']
+ else if(state?.topic==='unknown')next=['contact','projects','skills']
+ else if(state)next=['projects','leadership','skills','contact'].filter(key=>key!==state.topic).slice(0,3)
+ const options=state?.topic==='projects'?Object.values(names).map(n=>[n,n,n]):next.map(k=>questions[k])
+ prompts.lang=['en','zh-CN','ja'][lang]
  prompts.replaceChildren(...options.map(words=>{
    const button=element('button','prompt',words[lang])
    button.addEventListener('click',()=>ask(words[lang]))
@@ -105,7 +104,7 @@ function suggest(){
 function response(result){
  const block=element('div','response','')
  block.lang=['en','zh-CN','ja'][result.lang]
- block.append(element('span','speaker',local('Zihao’s AI','肖子浩的 AI 助手','肖子浩のAI')))
+ block.append(element('span','speaker',assistant[result.lang]))
  for(const fact of result.facts)block.append(element('p','',fact))
  const sources=element('div','evidence','')
  for (const id of result.sources){
@@ -186,7 +185,8 @@ clear.onclick=()=>{
  welcome.hidden=false
  suggest()
  resize()
- input.focus()
+ if(matchMedia('(pointer:fine)').matches)input.focus()
+ else select('.chat-close').focus()
 }
 select('.chat-close').onclick=()=>modal.close()
 modal.addEventListener('click',e=>{
@@ -195,7 +195,11 @@ modal.addEventListener('click',e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
 })
 function openChat(){
- if(!modal.open)modal.showModal()
+ if(!modal.open){
+   // Avoid covering the suggested questions with a touch keyboard.
+   input.autofocus=matchMedia('(pointer:fine)').matches
+   modal.showModal()
+ }
  resize()
 }
 modal.addEventListener('close',()=>{

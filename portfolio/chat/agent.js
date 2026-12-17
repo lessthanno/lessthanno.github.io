@@ -1,6 +1,6 @@
 import {classify,resolveTopic} from './intent.js'
 import projects from './projects.js'
-import {profile} from './profile.js'
+import {profile} from './profile.js?v=folio'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={
@@ -23,7 +23,7 @@ const routes=[
  ['example',/x402|xpense|重复扣|支付|预算|payment|double charg|retry|再試行|決済/],
  ['oss',/开源|源码仓库|仓库|オープンソース|github|open.source|layntra|engram|morning tab|\boss\b/],
  ['leadership',/带人|带队|带过|管理|优先级|团队|多少人|几个人|怎么带|チーム|何人|リーダー|マネジメント|\b(team|teams|manage[ds]?|managing|management|mentoring|leadership|reports|prioriti\w+|how many people)\b/],
- ['impact',/实际数据|数据表现|业务价值|商业价值|最成功|成果|实绩|效果|成绩|业绩|融资|估值|交易所|市值|用户量|多少.*用户|注册|结果|成效|上币|資金調達|実績|ユーザー数|achievement|success|funding|raised|impact|metrics|results|traction|registered|how many users|outcomes?|valuation|listing|fdv/],
+ ['impact',/实际数据|数据表现|业务价值|商业价值|business value|事業価値|ビジネス価値|最成功|成果|实绩|效果|成绩|业绩|融资|估值|交易所|市值|用户量|多少.*用户|注册|结果|成效|上币|資金調達|実績|ユーザー数|achievement|success|funding|raised|impact|metrics|results|traction|registered|how many users|outcomes?|valuation|listing|fdv/],
  ['role',/亲自|自己写|自己做|负责|职责|贡献|角色|主导|他写|做了什么|分工|担当|役割|貢献|personally|his role|own contribution|owned|responsib|his part|what did (he|zihao|you) (do|implement|build|write) (on|at|in|for)|contribut/],
  ['tech',/难点|挑战|怎么实现|如何实现|技术问题|架构|设计决策|中断|恢复|沙箱|技术细节|复原|重试|投票|授权|確認|どう実装|設計|難し|課題|architecture|recover|sandbox|challeng|hard(est)?\b|technical decision|trade.off|how did .*solve|authoriz|approv|voting|expire/],
  ['skills',/前端|技术栈|技术能力|什么技术|擅长|框架|写代码|技术背景|技术强项|强项|你会什么|什么技能|哪些技术|用的技术|用什么技术|编程语言|开发语言|技術|フロントエンド|typescript|react|next\.?js|\bmcp\b|\bskills\b|e2b|front.end|frontend|tech stack|technolog|technical|coding|programming|write code/],

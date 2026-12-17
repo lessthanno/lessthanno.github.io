@@ -1,9 +1,9 @@
 export default {
   "x-agent": {
     "overview": [
-      "X-Agent lets people build an app by describing what they need. In the demo, a question about the price of Bitcoin turns into a dashboard the user can preview and publish.",
-      "X-Agent 让用户用日常语言描述需求，就能搭建应用。演示里，用户问了一句“比特币现在多少钱？”，就得到一个可以预览和发布的行情看板。",
-      "X-Agentは、作りたいものを言葉で伝えるとアプリを生成するサービスです。デモでは「ビットコインは今いくら？」という質問から価格ボードができあがり、プレビューで確認してから公開できます。"
+      "X-Agent turns a plain-language request into a working app. The agent writes and runs the code. Users can try the app, make changes and publish it from the editor.",
+      "X-Agent 让用户用自然语言搭建应用。用户描述需求，Agent 生成并运行代码。用户可以在编辑器里试用、修改，确认后再发布。",
+      "X-Agentでは、作りたいアプリを言葉で伝えると、AIエージェントがコードを生成して実行します。利用者はエディタで動作を確かめ、修正してから公開できます。"
     ],
     "tech": [
       "An X-Agent app can outlast the temporary E2B sandbox that runs it. Zihao designed a way to restore the source code from a saved version so users can keep editing after the sandbox shuts down. The workflow uses checkpoints and version checks, with a recovery action in the UI after a failed run.",

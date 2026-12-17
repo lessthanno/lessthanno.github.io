@@ -11,8 +11,8 @@ export default {
       "X-Agentでアプリを動かすE2Bのサンドボックスは、次に開くまでに停止していることがあります。肖子浩さんは、保存済みのバージョンからソースコードを復元し、編集を再開できる仕組みを設計しました。チェックポイントとバージョン照合を組み合わせ、失敗時には画面から復元を選べるようにしました。"
     ],
     "role": [
-      "As Tech Lead at Silu Zhilian, Zihao led the team building X-Agent’s app generation, preview and release workflow. He built the editor for previewing and publishing apps and designed how the agent finds skills and connects to MCP tools.",
-      "肖子浩在丝路智联担任 Tech Lead，带队打通了 X-Agent 从应用生成、预览到版本发布的流程。他编写了预览和发布的核心界面，也设计了 Skills 检索和 MCP 工具绑定机制。",
+      "As Tech Lead at Silu Zhilian, Zihao led the team that built X-Agent’s app editor. Users can generate, test and publish an app in one place. Zihao wrote the preview and publishing interfaces and designed how the agent finds skills and connects to MCP tools.",
+      "肖子浩在丝路智联担任 Tech Lead，带队开发了 X-Agent 编辑器。用户可以在里面生成、试用和发布应用。他编写了预览和发布的核心界面，也设计了 Skills 检索和 MCP 工具绑定机制。",
       "肖子浩さんはSilu ZhilianのTech Leadとして、X-Agentでアプリを生成し、プレビューを経て公開するまでの開発を率いました。プレビューと公開の画面を実装し、Skillsの検索とMCPツールの紐付けも設計しました。"
     ],
     "impact": [
@@ -55,9 +55,9 @@ export default {
       "XerpaAIでは、一連の編集作業の中で複数のモデル、ツール呼び出し、回答のストリーミングに対応する必要がありました。肖子浩さんはSkillsの階層設計を主導し、チームを率いて各機能を組み込みました。Skillsを3層に分け、チャネル接続、スケジューリング、サンドボックス実行を連携させました。"
     ],
     "role": [
-      "From May 2025 to March 2026, Zihao led XerpaAI development as Tech Lead at Silu Zhilian. He designed the workflow from topic selection and drafting to distribution and performance analysis, and led the team integrating the models and tools.",
-      "2025 年 5 月至 2026 年 3 月，肖子浩以丝路智联 Tech Lead 的身份负责 XerpaAI 研发。他设计了从选题、创作到分发和效果分析的工作流，带队接入模型和工具。",
-      "肖子浩さんは2025年5月から2026年3月まで、Silu ZhilianのTech LeadとしてXerpaAIの開発を率いました。テーマ選定、執筆、配信、効果分析までの流れを設計し、モデルとツールの連携をチームで進めました。"
+      "From May 2025 to March 2026, Zihao led XerpaAI development as Tech Lead at Silu Zhilian. He designed a process editors could use for each campaign, from choosing a topic and comparing drafts to distribution and performance analysis. His team connected the models and tools.",
+      "2025 年 5 月至 2026 年 3 月，肖子浩以丝路智联 Tech Lead 的身份负责 XerpaAI 研发。他把编辑每次都要做的选题、写稿、比稿、分发和效果分析，设计成一套可以反复使用的流程，带队接入模型和工具。",
+      "肖子浩さんは2025年5月から2026年3月まで、Silu ZhilianのTech LeadとしてXerpaAIの開発を率いました。編集者が企画ごとに繰り返すテーマ選定、執筆、原稿比較、配信、効果分析を一つの流れにまとめ、モデルとツールの連携をチームで進めました。"
     ],
     "impact": [
       "XerpaAI lets marketers see how readers responded to published content and use that feedback to plan the next piece. XerpaAI raised $6 million in seed funding.",

@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>AI Engineering Notes · Zihao Xiao</title>
-<meta content="Notes on how AI agents execute tasks, handle payments, and manage permissions, along with the product design decisions behind them." name="description"/>
+<title>Zihao Xiao · Product notes | AI Product &amp; Engineering Lead</title>
+<meta content="Zihao Xiao explores when AI agents need approval, how to limit spending and how to recover work after interruptions." name="description"/>
 <meta content="Zihao Xiao" name="author"/>
 <link href="https://lessthanno.github.io/blog/" rel="canonical"/>
 <link href="https://lessthanno.github.io/zh/blog/" hreflang="zh-CN" rel="alternate"/>
@@ -13,84 +13,84 @@
 <link href="https://lessthanno.github.io/ja/blog/" hreflang="ja" rel="alternate"/>
 <link href="https://lessthanno.github.io/blog/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
-<meta content="AI Engineering Notes · Zihao Xiao" property="og:title"/>
-<meta content="Notes on how AI agents execute tasks, handle payments, and manage permissions, along with the product design decisions behind them." property="og:description"/>
+<meta content="Zihao Xiao · Product notes | AI Product &amp; Engineering Lead" property="og:title"/>
+<meta content="Zihao Xiao explores when AI agents need approval, how to limit spending and how to recover work after interruptions." property="og:description"/>
 <meta content="https://lessthanno.github.io/blog/" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="https://lessthanno.github.io/share.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="#faf9f5" name="theme-color"/>
-<link href="/site.css?v=folio" rel="stylesheet"/>
+<meta content="#eae6da" name="theme-color"/>
+<link href="/site.css?v=knight2" rel="stylesheet"/>
 <script defer="" src="/social.js"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "url": "https://lessthanno.github.io/blog/",
-  "name": "AI Engineering Notes · Zihao Xiao",
+  "name": "Zihao Xiao · Product notes | AI Product & Engineering Lead",
   "inLanguage": "en",
-  "description": "Notes on how AI agents execute tasks, handle payments, and manage permissions, along with the product design decisions behind them.",
+  "description": "Zihao Xiao explores when AI agents need approval, how to limit spending and how to recover work after interruptions.",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "How much access should an agent have to your funds?",
+        "name": "How much should an AI agent be allowed to spend?",
         "url": "https://lessthanno.github.io/blog/#agent-security"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "From one-off payments to an onchain assistant that follows up",
+        "name": "Who makes sure a paid subscription actually renews?",
         "url": "https://lessthanno.github.io/blog/#personal-assistant"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "How agents choose jobs, reject trades, and buy services",
+        "name": "Which jobs should an AI agent turn down?",
         "url": "https://lessthanno.github.io/blog/#hackathon"
       },
       {
         "@type": "ListItem",
         "position": 4,
-        "name": "How can an agent keep working after the chat ends?",
+        "name": "Can a team pick up yesterday’s work without starting over?",
         "url": "https://lessthanno.github.io/blog/#persistent-runtime"
       },
       {
         "@type": "ListItem",
         "position": 5,
-        "name": "From vibe coding to agentic execution",
+        "name": "The flight is booked. What if the hotel is full?",
         "url": "https://lessthanno.github.io/blog/#agentic-execution"
       },
       {
         "@type": "ListItem",
         "position": 6,
-        "name": "The model has answered. How much do you owe?",
+        "name": "What does a single AI request cost?",
         "url": "https://lessthanno.github.io/blog/#xpense"
       },
       {
         "@type": "ListItem",
         "position": 7,
-        "name": "When an agent makes a purchase, who approves the payment?",
+        "name": "Who approves an AI agent’s purchases?",
         "url": "https://lessthanno.github.io/blog/#agent-payments"
       },
       {
         "@type": "ListItem",
         "position": 8,
-        "name": "Offering risk checks as an MCP service on the OKX Agent Marketplace",
+        "name": "How can you sell an existing risk check as a service?",
         "url": "https://lessthanno.github.io/blog/#mcp-marketplace"
       }
     ]
   }
-}</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="Zihao Xiao · I turn AI into business value. Blue engraving of Pegasus." property="og:image:alt"/><meta content="https://lessthanno.github.io/share.jpg" name="twitter:image"/><meta content="Zihao Xiao · I turn AI into business value. Blue engraving of Pegasus." name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><script defer="" src="/portfolio/studio.js?v=folio"></script><link href="/portfolio/reading.css" rel="stylesheet"/>
+}</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="Zihao Xiao · AI Product &amp; Engineering Lead · Violet and gold mecha" property="og:image:alt"/><meta content="https://lessthanno.github.io/share.jpg" name="twitter:image"/><meta content="Zihao Xiao · AI Product &amp; Engineering Lead · Violet and gold mecha" name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><script defer="" src="/portfolio/studio.js?v=knight2"></script><link href="/portfolio/reading.css?v=knight2" rel="stylesheet"/>
 </head>
 <body class="journal" id="page">
-<header><nav aria-label="Main navigation" class="wrap"><a aria-label="Zihao Xiao" class="brand" href="/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span>Zihao Xiao</span></a><div class="menu" id="links"><a href="/#results">Impact</a><a href="/#projects">Work</a><a href="/#stages">Decisions</a><a href="/#work">Open source</a><a aria-current="page" href="/blog/">Writing</a><a href="/#contact">Contact</a><a class="nav-cv" href="/cv/">CV</a></div><a class="pdf" href="/cv/">CV</a><div class="lang"><a aria-current="page" href="/blog/" hreflang="en" lang="en">EN</a><a href="/zh/blog/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/blog/" hreflang="ja" lang="ja">日本語</a></div><button aria-controls="links" aria-expanded="false" aria-label="Navigation" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
+<header><nav aria-label="Main navigation" class="wrap"><a aria-label="Zihao Xiao" class="brand" href="/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span><i>zihao</i>xiao</span></a><div class="menu" id="links"><a href="/#results">Impact</a><a href="/#projects">Work</a><a href="/#stages">Decisions</a><a href="/#work">Open source</a><a aria-current="page" href="/blog/">Writing</a><a href="/#contact">Contact</a><a class="nav-cv" href="/cv/">CV</a></div><a class="pdf" href="/cv/">CV</a><div class="lang"><a aria-current="page" href="/blog/" hreflang="en" lang="en">EN</a><a href="/zh/blog/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/blog/" hreflang="ja" lang="ja">日本語</a></div><button aria-controls="links" aria-expanded="false" aria-label="Navigation" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
 <main>
 <section class="journal-cover">
-<div class="wrap blog-title"><h1>Engineering <i>notes</i></h1></div>
-<div class="journal-intro"><p>Could a retry charge a customer twice? Can someone pick up where they left off after an interruption? These are questions I work through when building AI products.</p>
+<div class="wrap blog-title"><h1>Product <i>notes</i></h1></div>
+<div class="journal-intro"><p>Which tasks can AI handle on its own? I look at the cost of each request, what happens when a job fails and who should approve a payment.</p>
 <p>Expand a note or follow the title to the original article from <a href="https://xagentai.medium.com/">X-Agent AI</a> on Medium.</p></div>
 </section>
 <div class="wrap">
@@ -101,65 +101,65 @@
 <article data-rise="" data-topic="安全" id="agent-security">
 <a class="post" href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-11-05">2026.11.05</time><span>Security</span></div>
-<div class="copy"><h2>How much access should an agent have to your funds?</h2><p>If a developer’s machine is compromised, can we contain the damage to that machine? We look at key management, CI permissions, and spending limits per transaction, separating changes the team has made from ideas still under consideration.</p><div class="original" lang="en">What We’ve Changed to Protect XAgent Users</div></div><span aria-hidden="true">↗</span>
+<div class="copy"><h2>How much should an AI agent be allowed to spend?</h2><p>If a developer’s laptop is compromised, could customer funds be at risk? We review how we protect keys, restrict build permissions and limit spending, including measures still under consideration.</p><div class="original" lang="en">What We’ve Changed to Protect XAgent Users</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>How far can the damage spread from one machine?</h3><p>Start by listing what each developer workstation, build environment, and production service can access. A plugin with local privileges on a workstation should never inherit full control of production. Separating key management, code deployment, and access to funds limits the damage a single mistake can cause.</p><p>Before a payment goes through, check the recipient, the amount, and when the authorization expires. Afterward, verify two things separately. Did the small payment go through? Can the recipient still charge the account?</p><div class="note-links"><a href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#agent-security" type="button">Copy note link</button></div></details>
 </article>
 <article data-rise="" data-topic="支付" id="personal-assistant">
 <a class="post" href="https://xagentai.medium.com/from-agent-payments-to-an-onchain-personal-assistant-f91c5392e584" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-10-15">2026.10.15</time><span>Payments</span></div>
-<div class="copy"><h2>From one-off payments to an onchain assistant that follows up</h2><p>A subscription is about to expire. Who checks the price, approves the payment, and verifies that the renewal went through? We use a renewal to explore a proposed architecture for the next version of the assistant, from the initial request to the final check.</p><div class="original" lang="en">From Agent Payments to an Onchain Personal Assistant</div></div><span aria-hidden="true">↗</span>
+<div class="copy"><h2>Who makes sure a paid subscription actually renews?</h2><p>A charge can go through while the service still shows an expired account. We explore how a personal assistant could check the price, record approval and follow up on the original order.</p><div class="original" lang="en">From Agent Payments to an Onchain Personal Assistant</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>The payment went through, but the subscription didn’t renew</h3><p>To renew a service, the assistant first needs to find the right account and subscription, then verify the new price, renewal period, and payee. The system should save those terms when the user approves them so a later price change can’t slip through on the original authorization.</p><p>The proposed design adds a check after payment. If the payment platform shows a charge but the provider hasn’t updated the expiration date, the assistant should keep checking the original order to avoid paying twice.</p><div class="note-links"><a href="https://xagentai.medium.com/from-agent-payments-to-an-onchain-personal-assistant-f91c5392e584" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#personal-assistant" type="button">Copy note link</button></div></details>
 </article>
 <article data-rise="" data-topic="产品" id="hackathon">
 <a class="post" href="https://xagentai.medium.com/inside-the-x-agent-hackathon-the-first-primitives-of-the-agent-economy-are-emerging-09aacd6a491f" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-09-23">2026.09.23</time><span>Product · Technical diagrams</span></div>
-<div class="copy"><h2>How agents choose jobs, reject trades, and buy services</h2><p>I drew technical diagrams for three hackathon entries. They show what an agent checks before accepting a job, when it must reject a trade, and how it weighs model quality against cost.</p><div class="original" lang="en">Inside the X-Agent Hackathon: The First Primitives of the Agent Economy Are Emerging</div></div><span aria-hidden="true">↗</span>
+<div class="copy"><h2>Which jobs should an AI agent turn down?</h2><p>I drew diagrams for three hackathon projects showing how agents estimate the cost of a job, decide when to refuse a trade and weigh model quality against price.</p><div class="original" lang="en">Inside the X-Agent Hackathon: The First Primitives of the Agent Economy Are Emerging</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>Three projects, three decisions</h3><p>An agent deciding whether to take a job first estimates the tools, time, and money it will need. In the trading project, the key question is which rules must block a trade even when the model sees a promising opportunity.</p><p>When buying access to a model, the agent has to weigh quality against price. Each diagram shows the inputs, where the agent makes its decision, and what happens next, making the three designs easier to compare.</p><div class="note-links"><a href="https://xagentai.medium.com/inside-the-x-agent-hackathon-the-first-primitives-of-the-agent-economy-are-emerging-09aacd6a491f" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#hackathon" type="button">Copy note link</button></div></details>
 </article>
 <article data-rise="" data-topic="执行" id="persistent-runtime">
 <a class="post" href="https://xagentai.medium.com/lessons-from-muse-exploring-a-persistent-runtime-for-x-agent-db08d5ef80e3" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-09-16">2026.09.16</time><span>Execution</span></div>
-<div class="copy"><h2>How can an agent keep working after the chat ends?</h2><p>If a task takes days, what does the next session need to know? Drawing on Muse, we explore how to store goals, execution logs, and artifacts separately and which permissions to check before resuming.</p><div class="original" lang="en">Lessons from Muse: Exploring a Persistent Runtime for X-Agent</div></div><span aria-hidden="true">↗</span>
+<div class="copy"><h2>Can a team pick up yesterday’s work without starting over?</h2><p>For a job that takes days, an agent needs to know which files it can reuse and what still needs approval. Muse offers a starting point for designing that handoff.</p><div class="original" lang="en">Lessons from Muse: Exploring a Persistent Runtime for X-Agent</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>Picking up in the next session</h3><p>A conversation may last minutes while the task runs for days. To resume, the system needs to know the goal, which steps are complete, where the results are stored, and which step still needs outside confirmation.</p><p>If the last session produced a file, the next one should check its version and permissions before deciding whether to deliver it. Linking each run to the files it produced makes it clear which work can be reused and which steps need to run again.</p><div class="note-links"><a href="https://xagentai.medium.com/lessons-from-muse-exploring-a-persistent-runtime-for-x-agent-db08d5ef80e3" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#persistent-runtime" type="button">Copy note link</button></div></details>
 </article>
 <article data-rise="" data-topic="执行" id="agentic-execution">
 <a class="post" href="https://xagentai.medium.com/x-agents-next-beyond-vibe-coding-toward-agentic-execution-beaf960aefe2" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-09-09">2026.09.09</time><span>Execution</span></div>
-<div class="copy"><h2>From vibe coding to agentic execution</h2><p>Imagine your flight to Tokyo is booked, but the hotel reservation falls through. We follow a trip booking to see what Computer Use and WebMCP can do and how the system should handle partial success.</p><div class="original" lang="en">X-Agent’s Next: Beyond Vibe Coding, Toward Agentic Execution</div></div><span aria-hidden="true">↗</span>
+<div class="copy"><h2>The flight is booked. What if the hotel is full?</h2><p>Repeating the whole booking could buy a second ticket. We look at how an agent using Computer Use or WebMCP could retain the first order, check the remaining budget and offer alternatives.</p><div class="original" lang="en">X-Agent’s Next: Beyond Vibe Coding, Toward Agentic Execution</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>The flight is booked, but the hotel is full</h3><p>Computer Use lets an agent interact with an existing page much as a person would. Sites that support WebMCP can also tell the agent which tools are available and what parameters they require. Either approach can get the agent into the booking flow.</p><p>The hard part is coordinating multiple services. If the airline has issued the ticket and the hotel has no rooms left, the system needs to save the booking, check the remaining budget, and offer alternatives. Starting over could mean paying for a second ticket.</p><div class="note-links"><a href="https://xagentai.medium.com/x-agents-next-beyond-vibe-coding-toward-agentic-execution-beaf960aefe2" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#agentic-execution" type="button">Copy note link</button></div></details>
 </article>
 <article data-rise="" data-topic="支付" id="xpense">
 <a class="post" href="https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-08-06">2026.08.06</time><span>Payments</span></div>
-<div class="copy"><h2>The model has answered. How much do you owe?</h2><p>Model routing determines who handles a request. The settlement system needs to know who pays, how much to reserve, and how much the request actually used. We follow one request through quoting, usage tracking, and settlement in Xpense.</p><div class="original" lang="en">OpenRouter Is Not Enough: How Xpense Adds a Settlement Runtime to AI Products</div></div><span aria-hidden="true">↗</span>
+<div class="copy"><h2>What does a single AI request cost?</h2><p>A price quote and the final bill can differ. We follow one request through Xpense to see who pays, how much to reserve and how actual usage determines the charge.</p><div class="original" lang="en">OpenRouter Is Not Enough: How Xpense Adds a Settlement Runtime to AI Products</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>The model responded, but settlement timed out</h3><p>Before calling a model, reserve enough of the budget to cover the quote. Once the response arrives, calculate the charge from actual usage and release the rest. The model name and response time alone can’t explain the amount on a user’s bill.</p><p>If settlement times out, check the charge against the original request record. Generating another answer adds to the bill. Tracking model execution and settlement separately lets the system resume only the unfinished step.</p><div class="note-links"><a href="https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#xpense" type="button">Copy note link</button></div></details>
 </article>
 <article data-rise="" data-topic="支付" id="agent-payments">
 <a class="post" href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-07-28">2026.07.28</time><span>Payments</span></div>
-<div class="copy"><h2>When an agent makes a purchase, who approves the payment?</h2><p>When a tool asks for payment, how does an agent check the quote against the budget? We trace requests through x402 and MPP to see how authorization, proof of payment, and retries work together.</p><div class="original" lang="en">When Agents Start Transacting: X-Agent’s Technical View of 402, MPP, and Agent Payment Architecture</div></div><span aria-hidden="true">↗</span>
+<div class="copy"><h2>Who approves an AI agent’s purchases?</h2><p>When a tool quotes a price, how does the agent check the price against its approved budget? We follow x402 and MPP requests through budget checks, payment approval and retries.</p><div class="original" lang="en">When Agents Start Transacting: X-Agent’s Technical View of 402, MPP, and Agent Payment Architecture</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>What checks does a paid tool call require?</h3><p>When a tool requests payment, the client first reads the price, currency, recipient, and expiration time. Authorization rules determine whether the request falls within the user’s approval. If the cost exceeds the budget, the client pauses for confirmation.</p><p>After paying, the client submits proof. The provider verifies it and returns the result. If the connection drops, the client needs a way to retrieve the original payment record. The protocol carries the payment terms and proof. The product defines exactly what the user agreed to.</p><div class="note-links"><a href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#agent-payments" type="button">Copy note link</button></div></details>
 </article>
 <article data-rise="" data-topic="支付" id="mcp-marketplace">
 <a class="post" href="https://xagentai.medium.com/why-x-agent-is-becoming-an-mcp-merchant-on-the-okx-agent-marketplace-e33a61e7c8c8" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-07-22">2026.07.22</time><span>Payments</span></div>
-<div class="copy"><h2>Offering risk checks as an MCP service on the OKX Agent Marketplace</h2><p>We follow a paid tool call to see how to expose an existing capability as an MCP service, verify the caller’s identity, and avoid double billing when a network request is retried.</p><div class="original" lang="en">Why X-Agent Is Becoming an MCP Merchant on the OKX Agent Marketplace</div></div><span aria-hidden="true">↗</span>
+<div class="copy"><h2>How can you sell an existing risk check as a service?</h2><p>We look at offering an MCP tool on the OKX Agent Marketplace. A paid request shows why the service must verify the caller and recognize retries to avoid charging twice.</p><div class="original" lang="en">Why X-Agent Is Becoming an MCP Merchant on the OKX Agent Marketplace</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>Making your tool usable by another agent</h3><p>For other agents to call a risk assessment service, they need a clear description of the inputs, return values, and failure conditions. The caller should know which questions the tool can answer before paying.</p><p>Charging for a tool introduces more state to track. A caller might pay and never receive a result, or send the same request twice after a timeout. The provider needs to link each request to its proof of payment and execution record to recognize retries.</p><div class="note-links"><a href="https://xagentai.medium.com/why-x-agent-is-becoming-an-mcp-merchant-on-the-okx-agent-marketplace-e33a61e7c8c8" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#mcp-marketplace" type="button">Copy note link</button></div></details>
 </article>
 </section>
 <section class="section additional">
-<div class="heading"><h2 data-compose="">Project white paper </h2></div>
+<div class="heading"><h2 data-compose="">Building UXLINK </h2></div>
 <h3><a href="https://docs.uxlink.io/layer/whitepaper/white-paper" rel="noopener" target="_blank">UXLINK White Paper <span aria-hidden="true">↗</span></a></h3>
-<p>I contributed to the white paper, which covers social networks built around people who know each other, the onchain social graph, and infrastructure for developers.</p>
+<p>I contributed to the UXLINK white paper. It explains how developers can build services around existing personal relationships using an onchain social graph.</p>
 </section>
 <section class="section additional">
-<div class="heading"><h2 data-compose="">More from the team </h2></div>
+<div class="heading"><h2 data-compose="">Further reading from X-Agent </h2></div>
 <p><a href="https://xagentai.medium.com/an-opc-is-a-stack-not-a-headcount-story-2ae4698a27b0" rel="noopener" target="_blank">An OPC Is a Stack, Not a Headcount Story <span aria-hidden="true">↗</span></a></p><p><a href="https://xagentai.medium.com/x-agent-litepaper-v1-8b693556ac57" rel="noopener" target="_blank">X-Agent Litepaper V1 <span aria-hidden="true">↗</span></a></p><p><a href="https://xagentai.medium.com/the-agentic-economy-why-crypto-becomes-the-default-payment-rail-for-ai-fb7a39357a90" rel="noopener" target="_blank">The Agentic Economy: Why Crypto Becomes the Default Payment Rail for AI <span aria-hidden="true">↗</span></a></p>
 <a class="old" href="/archives/">2015 blog archive →</a>
 </section></div>
 <script src="/blog/filter.js"></script>
 </main>
-<footer id="contact"><div class="wrap"><div class="signal"><div><h2 data-compose=""><span>Let’s <i>talk.</i></span></h2><a class="mail" href="mailto:xiaozihao92@gmail.com">xiaozihao92@gmail.com</a></div><div class="social"><a href="https://github.com/lessthanno" rel="noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a> <a href="https://www.linkedin.com/in/zihao-xiao-59385810a/" rel="noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a> <a download="Zihao-Xiao-Resume.pdf" href="/resume.pdf">Download résumé ↓</a></div></div>
-</div><div class="signoff"><a aria-label="Zihao Xiao" class="brand" href="/"><i>zihao</i>xiao</a><div class="micro">@lessthanno<br/>AI · Frontend · Web3</div><a aria-label="Back to top" class="return" href="#page" title="Back to top">↑</a></div></footer>
+<footer id="contact"><div class="wrap"><img alt="" class="touch" data-rise="" height="819" loading="lazy" src="/portfolio/contact.webp" width="1921"/><div class="signal"><div><h2 data-compose="">What’s slowing <i>your team down?</i></h2><p class="roles">Tell me which task keeps landing on your team’s desk. Let’s work out what a first AI product could take off it.</p><a class="mail" href="mailto:xiaozihao92@gmail.com">xiaozihao92@gmail.com</a></div><div class="social"><a href="https://github.com/lessthanno" rel="noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a> <a href="https://www.linkedin.com/in/zihao-xiao-59385810a/" rel="noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a> <a download="Zihao-Xiao-Resume.pdf" href="/resume.pdf">Download résumé ↓</a></div></div>
+</div><div class="signoff"><a aria-label="Zihao Xiao" class="brand" href="/"><i>zihao</i>xiao</a><div class="micro">@lessthanno<br/>AI Product &amp; Engineering Lead</div><a aria-label="Back to top" class="return" href="#page" title="Back to top">↑</a></div></footer>
 </body>
 </html>

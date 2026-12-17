@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js?v=folio'
+import {answer,names} from './agent.js?v=lead'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]
@@ -14,9 +14,9 @@ const reset=local('Clear chat','清空对话','会話を消去')
 const send=local('Send question','发送问题','送信')
 const label=local('Ask about his work…','输入你想问的问题…','仕事について質問する…')
 const title=local('Ask about <i>Zihao.</i>','想了解<i>肖子浩</i>？','<i>肖子浩</i>について')
-const lead=local('Explore how his team used AI to help marketers compare drafts and app creators publish their work.',
- '从挑选营销文稿到发布应用，看看他和团队用 AI 解决了哪些实际问题。',
- '原稿の選定からアプリの公開まで、AIでどんな課題を解決したのか、具体例を交えてお答えします。')
+const lead=local('As an AI Product & Engineering Lead, Zihao turns repetitive work into products a team can use every day.',
+ '肖子浩是 AI 产品与技术负责人。他把团队每天重复的手工操作变成可复用的产品。',
+ 'AIプロダクト・開発責任者として、日々の手作業をチームで使えるプロダクトに変えます。')
 const assistant=['Zihao’s AI assistant','肖子浩的 AI 助手','肖子浩のAI']
 // Only authored UI strings are templated. Questions and answers use textContent.
 modal.innerHTML=`
@@ -45,6 +45,8 @@ const log=select('.exchanges'),prompts=select('.prompts'),input=select('textarea
 const clear=select('.chat-reset'),submit=select('button[type=submit]'),welcome=select('.welcome')
 const questions={
   value:['What business value does he bring?', '他能带来什么商业价值？', 'どんな事業価値を生み出しましたか？'],
+  hire:['Why hire him?', '为什么要招他？', 'なぜ彼を採用すべきですか？'],
+  judgment:['Where should we use AI?', '哪些业务适合用 AI？', 'どの業務にAIを使いますか？'],
   xagent:['What did he build on X-Agent?', '他在 X-Agent 负责什么？','X-Agentで何を担当しましたか？'],
   xerpa:['What was his role on XerpaAI?', '他在 XerpaAI 负责什么？','XerpaAIで何を担当しましたか？'],
   recovery:['How does X-Agent recover an app?', 'X-Agent 如何恢复源码？','X-Agentの復元機能はどう実装しましたか？'],
@@ -87,8 +89,10 @@ function element(tag,cls,text){
 let state,job
 function suggest(){
  const lang=state?.lang??language
- let next=['value','skills','leadership','xagent']
+ let next=['value','hire','judgment','leadership']
  if(state?.ids.length)next=['role','tech','impact','overview'].filter(key=>key!==state.topic).slice(0,3)
+ else if(state?.topic==='hire')next=['judgment','xagent','skills']
+ else if(state?.topic==='judgment')next=['xerpa','projects','leadership']
  else if(state?.topic==='impact')next=['xerpa','recovery','contact']
  else if(state?.topic==='leadership')next=['xagent','skills','contact']
  else if(state?.topic==='unknown')next=['contact','projects','skills']
@@ -221,3 +225,13 @@ addEventListener('hashchange',()=>{
  else if(modal.open)modal.close()
 })
 if(location.hash==='#ask')openChat()
+
+for(const link of document.querySelectorAll('[data-question]')){
+ link.hidden=false
+ link.setAttribute('aria-haspopup','dialog')
+ link.addEventListener('click',event=>{
+  event.preventDefault()
+  openChat()
+  ask(link.dataset.question)
+ })
+}

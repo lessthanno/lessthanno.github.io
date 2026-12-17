@@ -1,6 +1,6 @@
 # Zihao Xiao · 肖子浩
 
-I lead an AI product team and built the X-Agent editor that takes an app from a question to a published dashboard.
+As an AI Product & Engineering Lead, I help teams serve more customers with less manual work. I set product direction, lead delivery and write core code.
 
 | Language | Portfolio | Writing | PDF |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ When updating a role, check all three CVs, the PDF and both `profile.js` and `pr
 
 ## Design and sources
 
-[Digital Anqi](https://digitalanqi.com/#stages) inspired the original draggable product windows. The current site uses a blue Pegasus engraving generated for this portfolio. The homepage links each business outcome to a project decision. The public funding and user figures belong to the named projects.
+[Digital Anqi](https://digitalanqi.com/#stages) inspired the original draggable product windows. The site restores the violet and gold mecha cover, with a local ASCII lens. The trilingual profile presents Zihao as an AI Product & Engineering Lead. The homepage links each business outcome to a project decision. The public funding and user figures belong to the named projects.
 
 The 13-second X-Agent clip is an edited, accelerated excerpt of the public trial. It shows a historical example, not live prices or a benchmark. The demo opens with sound off. Use Escape to return to the page. On larger screens, drag a title bar to rearrange previews and use Reset to restore the layout. Small screens use a fixed grid. All examples and story links are accessible without dragging.
 

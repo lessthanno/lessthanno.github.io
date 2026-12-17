@@ -8,6 +8,103 @@ function pinHeader() {
 pinHeader()
 addEventListener('scroll',pinHeader,{passive:true})
 
+// Bake a single print at the size of the page. Move only a masked patch of color.
+function printPlate(plate) {
+  const image = plate.querySelector('img')
+  const canvas = plate.querySelector('canvas')
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  const primary = plate.classList.contains('sculpture')
+  const symbols = '  ..::;~-=+!*#%8@'
+  const data = document.createElement('canvas')
+  const mini = data.getContext('2d', {willReadFrequently:true})
+  let frame, visible=false, held=false, last=-5000, width, height
+  let x=.38, y=.43, targetX=x, targetY=y, radius=1
+  const canMove=()=>visible && !document.hidden && plate.classList.contains('ascii')
+  function render(now) {
+    frame = 0
+    if(!canMove()) return
+    const idle = !held && now-last>2600
+    if(idle && !reduced.matches) {
+      targetX = .45 + .18*Math.sin(now/2500)
+      targetY = .44 + .12*Math.cos(now/1870)
+    }
+    const speed = reduced.matches ? 1 : idle ? .04 : .22
+    x += (targetX-x)*speed
+    y += (targetY-y)*speed
+    radius += ((held?2.4:1)-radius)*(reduced.matches?1:.14)
+    const r = Math.round(radius*Math.min(width*.27,Math.max(64,width*.19)))
+    image.style.maskImage='radial-gradient(circle '+r+'px at '+Math.round(x*width)+'px '+Math.round(y*height)+'px, black 34%,transparent 100%)'
+    if(!reduced.matches) frame=requestAnimationFrame(render)
+  }
+  function reset() {
+    cancelAnimationFrame(frame)
+    frame=0
+    if(canMove()) render(performance.now())
+  }
+  function rasterize() {
+    if(!image.naturalWidth) return
+    width=plate.clientWidth
+    height=plate.clientHeight
+    if(!width || !height) return
+    const dpr=limit(devicePixelRatio,1.5,2)
+    const cols=Math.max(76,Math.round(width/(primary?5.6:5)))
+    const rows=Math.round(height*cols/width/1.63)
+    data.width=cols
+    data.height=rows
+    mini.imageSmoothingQuality='high'
+    mini.drawImage(image,0,0,cols,rows)
+    const rgb=mini.getImageData(0,0,cols,rows).data
+    canvas.width=Math.round(width*dpr)
+    canvas.height=Math.round(height*dpr)
+    ctx.scale(dpr,dpr)
+    const w=width/cols, h=height/rows
+    ctx.font='bold '+w*1.64+'px Menlo,monospace'
+    ctx.textAlign='center'
+    ctx.textBaseline='middle'
+    for(let idx=0;idx<rgb.length;idx+=4) {
+      const alpha=rgb[idx+3]/255
+      if(alpha<.1) continue
+      const luma=(rgb[idx]*.26+rgb[idx+1]*.62+rgb[idx+2]*.12)/255
+      const amount=limit((1-luma)*(primary?1:1.5))
+      const left=(idx/4%cols)*w, top=Math.floor(idx/4/cols)*h
+      ctx.globalAlpha=alpha
+      ctx.fillStyle=primary?'#eae6da':'#e6dfce'
+      ctx.fillRect(left,top,w+.45,h+.45)
+      ctx.globalAlpha=alpha*(.07+.46*amount)
+      ctx.fillStyle='#191319'
+      ctx.fillRect(left,top,w+.16,h+.16)
+      ctx.globalAlpha=alpha*(.46+.54*amount)
+      ctx.fillText(symbols[Math.round(amount*(symbols.length-1))],left+w/2,top+h*.53)
+    }
+    plate.classList.add('painted')
+    reset()
+  }
+  function aim(e) {
+    const r=plate.getBoundingClientRect()
+    targetX=(e.clientX-r.left)/r.width
+    targetY=(e.clientY-r.top)/r.height
+    last=performance.now()
+    if(!frame) reset()
+  }
+  plate.addEventListener('pointermove',aim)
+  plate.addEventListener('pointerdown',e=>{
+    if (e.button!==0) return
+    held=true
+    plate.setPointerCapture(e.pointerId)
+    aim(e)
+  })
+  plate.addEventListener('lostpointercapture',()=>{held=false; reset()})
+  plate.classList.add('ascii')
+  image.addEventListener('load',rasterize)
+  new ResizeObserver(rasterize).observe(plate)
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;reset()},{rootMargin:'80px'}).observe(plate)
+  document.addEventListener('visibilitychange',reset)
+  reduced.addEventListener('change',reset)
+}
+document.querySelectorAll('.sculpture,.print').forEach(printPlate)
+
+
 const menu = header.querySelector('.menu-toggle')
 function setMenu(open) {
   header.classList.toggle('expanded', open)
@@ -74,7 +171,7 @@ if (viewer?.showModal) {
     })
     if (buttons.length) {
       buttons.forEach((button,i) => button.addEventListener('click', () => select(i)))
-      select(Math.max(0,buttons.findIndex(button=>button.getAttribute("aria-pressed")==="true")))
+      select(Math.max(0, buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true')))
     }
     shots.forEach((shot, index) => shot.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -190,18 +287,165 @@ if(desk) {
   }))
 }
 
-// Keep content readable on first paint, on deep links and when scripts are unavailable.
-if (!reduced.matches && window.IntersectionObserver && Element.prototype.animate) {
-  const appear = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue
-      appear.unobserve(target)
-      if (reduced.matches || target.matches(':focus-within')) continue
-      target.animate([{opacity:.5, transform:'translateY(12px)'},{opacity:1, transform:'none'}],
-        {duration:350, easing:'cubic-bezier(.22,.65,.33,1)'})
-    }
-  })
-  for (const el of document.querySelectorAll('[data-compose],[data-rise]')) {
-    if (el.getBoundingClientRect().top > innerHeight) appear.observe(el)
+
+// Frame the actual DOM text. Copying, links and assistive reading never depend on animation.
+function setupCompositor() {
+  if(reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return
+  const surface = document.createElement('div')
+  surface.className='composition'
+  surface.setAttribute('aria-hidden','true')
+  document.body.append(surface)
+  const jobs=new Map()
+  const queues=new Map()
+  const visible=node=>node.getBoundingClientRect().bottom>0 && node.getBoundingClientRect().top<innerHeight
+  function finish(node) {
+    node.classList.remove('waiting')
+    const job=jobs.get(node)
+    if(!job) return
+    clearTimeout(job.timer)
+    cancelAnimationFrame(job.frame)
+    job.effects.forEach(a=>a.cancel())
+    job.parts.forEach(el=>el.remove())
+    jobs.delete(node)
   }
+  function compose(node,job) {
+    node.classList.remove('waiting')
+    if(!visible(node) || reduced.matches || node.matches(':focus-within')) return finish(node)
+    const rect=node.getBoundingClientRect()
+    const duration=rect.height>200?500:rect.height>46?333:267
+    const text=node.querySelector('h3,h2,.lead,dt') || node
+    const line=Math.max(16,parseFloat(getComputedStyle(text).lineHeight)||30)
+    const rows=Math.max(1,Math.round(text.offsetHeight/line))
+    const typing=limit(text.innerText.length*(rows===1?28:16),240,rows===1?567:1050)
+    const start=performance.now()
+    const drawStart=duration*.85
+    const writeAt=drawStart+147
+    const total=writeAt+typing+420
+    function part(cls,color,word='') {
+      const item=document.createElement('div')
+      item.className=cls
+      item.textContent=word
+      if(word) item.style.background=color
+      else {
+        item.style.color=color
+        for(let i=0;i<4;i++) item.append(document.createElement('b'))
+      }
+      surface.append(item)
+      job.parts.push(item)
+      return item
+    }
+    const outer=part('guide','#a43728')
+    const inner=part('guide','#517083')
+    const size=document.createElement('small')
+    size.textContent=Math.round(rect.width)+' × '+Math.round(rect.height)
+    outer.append(size)
+    const scan=document.createElement('span')
+    scan.className='scan'
+    outer.append(scan)
+    const layout=part('collaborator','#a43728','PRODUCT')
+    const design=part('collaborator','#517083','DESIGN')
+    const builder=part('collaborator writer','#272321','BUILDER')
+    for(const item of [outer,inner,layout,design,builder]) item.style.opacity=0
+    job.effects.push(node.animate([{opacity:0},{opacity:1}],{duration:520,delay:duration*.82,fill:'backwards'}))
+    if(text!==node || text.matches('h1,h2,h3,p')){
+      const frames=[]
+      for(let r=0;r<rows;r++){
+        for(const x of [0,100]){
+          const a=100*r/rows,b=100*(r+1)/rows
+          frames.push({clipPath:'polygon(0 0,100% 0,100% '+a+'%,'+x+'% '+a+'%,'+x+'% '+b+'%,0 '+b+'%)',offset:(r+x/100)/rows})
+        }
+      }
+      job.effects.push(text.animate(frames,{duration:typing,delay:writeAt,fill:'backwards'}))
+    }
+    const place=(el,x,y)=>{
+      if(el.classList.contains('collaborator')) x=limit(x,14,innerWidth-78)
+      el.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'
+    }
+    const frame=(el,b,p,pad)=>{
+      place(el,b.left-pad,b.top-pad)
+      el.style.width=(b.width+2*pad)*p+'px'
+      el.style.height=(b.height+2*pad)*p+'px'
+    }
+    function tick(now) {
+      const elapsed=now-start, b=node.getBoundingClientRect()
+      if(elapsed>=total || b.bottom<0 || b.top>innerHeight || reduced.matches) return finish(node)
+      const t=text.getBoundingClientRect()
+      const out=limit(elapsed/duration), inside=limit((elapsed-drawStart)/147), progress=limit((elapsed-writeAt)/typing)
+      const fade=limit((total-elapsed)/300)
+      outer.style.opacity=.78*fade
+      frame(outer,b,out,5)
+      const approach=100*Math.pow(1-out,3)
+      place(layout,b.left+b.width*out+10-approach,b.top+b.height*out+12+approach)
+      layout.style.opacity=limit(elapsed/140)*fade
+      scan.style.opacity=out===1?limit(1-(elapsed-duration)/213):0
+      scan.style.top=100*limit((elapsed-duration)/213)+'%'
+      inner.style.opacity=inside*.66*fade
+      frame(inner,t,inside,1)
+      design.style.opacity=inside*fade
+      place(design,t.left+t.width*inside+8,t.top-12)
+      builder.style.opacity=limit((elapsed-writeAt)/120)*fade
+      const row=Math.min(rows-1,Math.floor(progress*rows))
+      place(builder,t.left+(progress*rows-row)*t.width+8,t.top+line*(row+.6))
+      job.frame=requestAnimationFrame(tick)
+    }
+    job.frame=requestAnimationFrame(tick)
+  }
+  const watch=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting) continue
+      const node=entry.target
+      watch.unobserve(node)
+      if(!node.classList.contains('waiting')) continue
+      if(node.hasAttribute('data-rise')) { node.classList.remove('waiting');continue }
+      const group=node.closest('section,footer')
+      const now=performance.now(), scheduled=Math.max(now,queues.get(group)||0)
+      const delay=Math.min(scheduled-now,740)
+      queues.set(group,now+delay+Math.min(entry.boundingClientRect.height>200?375:250,350))
+      const job={parts:[],effects:[]}
+      jobs.set(node,job)
+      job.timer=setTimeout(()=>compose(node,job),delay)
+    }
+  },{rootMargin:'0px 0px -6% 0px'})
+  for(const node of document.querySelectorAll('[data-compose],[data-rise]')){
+    if(node.closest('[hidden]') || node.matches('.blog-title h1,.journal .desk') || node.getBoundingClientRect().top<innerHeight*.55) continue
+    node.classList.add('waiting')
+    watch.observe(node)
+  }
+  function expose(e) {
+    const node=e.target.closest('[data-compose],[data-rise]')
+    if(node)finish(node)
+  }
+  document.addEventListener('focusin',expose)
+  document.addEventListener('pointerdown',expose)
+  reduced.addEventListener('change',()=>{
+    if(!reduced.matches)return
+    watch.disconnect()
+    document.querySelectorAll('.waiting').forEach(finish)
+    jobs.forEach((job,node)=>finish(node))
+  })
+}
+setupCompositor()
+
+for (const link of document.querySelectorAll('[data-preview]')) {
+  const shot = document.querySelector('#screen-' + link.dataset.preview + ' .shot[href="' + link.getAttribute('href') + '"]')
+  if (shot && viewer?.showModal) link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    shot.click()
+  })
+}
+
+// Keep both perspectives readable in print or without JavaScript.
+const perspectives = document.querySelector('.perspectives')
+if (perspectives) {
+  const buttons = [...perspectives.querySelectorAll('button')]
+  function choose(active) {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button === active))
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active
+    }
+  }
+  for (const button of buttons) button.addEventListener('click', () => choose(button))
+  choose(buttons[0])
+  perspectives.hidden = false
 }

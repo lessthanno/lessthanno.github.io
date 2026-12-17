@@ -1,6 +1,6 @@
-import {classify,resolveTopic} from './intent.js'
-import projects from './projects.js'
-import {profile} from './profile.js?v=folio'
+import {classify,resolveTopic} from './intent.js?v=lead'
+import projects from './projects.js?v=lead'
+import {profile} from './profile.js?v=lead'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={
@@ -10,13 +10,15 @@ const entities={
  uxlink:/ux[\s-]?link|happy fair|staking|质押|空投|投票权|fdv|代币|上市交易所|ステーキング/
 }
 const routes=[
+ ['hire',/为什么.*(录用|雇|招|聘|用他|选他|值得面试)|招他|雇他|聘用他|录用他|值得.*(招|聘)|why.*(hir|recruit|choose (him|zihao)|bring .*on board)|should .*hire|採用.*(理由|メリット|すべき|価値)|なぜ.*(採用|雇)|雇う.*理由/],
+ ['judgment',/(哪些|什么)(业务|工作|环节|流程|任务|场景).*(ai|人工智能)|哪些.*用.*(ai|人工智能)|(怎么|如何)判断.*(ai|人工智能)|哪里.*用.*ai|重复(性|的|做|工作|劳动)|ai.*(适合做|值得用|用在哪|哪些业务)|\b(where|when|which|what|decide|choose|worth)\b.*\b(use ai|apply ai|automate|using ai|ai makes sense|for ai|ai can help|ai is worth|ai use cases)\b|repetitive (work|tasks)|ai.*(活用|導入|使う|使い|任せ|適し|向い)|どの.*(業務|仕事).*ai|繰り返す作業/],
  ['years',/多少年|哪年|哪一年|何年|工作多久|管理多久|年限|几年|从业时间|years of experience|how many years|how long|when did .*start/],
  ['intro',/自我介绍|介绍一下你$|介绍你自己|是谁|关于你|个人背景|履历概览|about yourself|about zihao|who are you|what can i ask|summarize his experience|professional background/],
  ['overview',/what does it do|what is it|how does it help|做什么的|产品定位|解决什么问题|谁在用|どんな製品/],
  ['projects',/what did (he|zihao|you) build$|what has he worked on|agent experience|agent products|^ai agents?$|ai.*项目|做过哪些项目|代表项目/],
  ['contact',/邮箱|联系方式|怎么联系|面试邀约|约面试|連絡|メール|面接予約|\b(email|contact|get in touch|reach out|schedule an interview)\b/],
  ['resume',/简历|履歷|履歴書|職務経歴|\b(cv|resume|résumé)\b/],
- ['fit',/应聘|求职|适合|匹配|为什么.*(录用|雇|招)|找.*(职位|工作|机会)|希望職種|転職|採用|suitable|good fit|why.*hire|looking for|open to work|job description/],
+ ['fit',/应聘|求职|适合|匹配|找.*(职位|工作|机会)|希望職種|転職|採用|suitable|good fit|looking for|open to work|job description/],
  ['education',/毕业|大学|学历|学校|教育背景|学歴|education|university|college/],
  ['early',/创业|起業|阿里|享物说|特赞|早期|freeup|flutter|india\b|alibaba|tezign|ios\b|以前.*工作|past jobs|career history/],
  ['writing',/文章|博客|笔记|写作|ブログ|記事|blog|writing|article|medium/],
@@ -101,6 +103,8 @@ export async function answer(input,previous={},language=0,signal){
    }
  } else {
    addProfile(topic)
+   if(topic==='hire')sources.push('xerpaai','x-agent','cv')
+   if(topic==='judgment')sources.push('tavi')
    if(topic==='leadership')sources.push('x-agent')
    if(topic==='years'||topic==='tools')sources.push('cv','resume')
    if(topic==='skills')sources.push('x-agent','work')

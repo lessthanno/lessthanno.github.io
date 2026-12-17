@@ -107,7 +107,7 @@ export async function answer(input,previous={},language=0,signal){
    if(topic==='example')sources.push('xpense')
    if(topic==='intro'||topic==='fit'||topic==='contact')sources.push('resume')
    if(topic==='contact'||topic==='unknown')sources.push('mail')
-   if(topic==='writing')sources.push('notes')
+   if(topic==='writing')sources.push('xpense')
    if(topic==='resume'||topic==='impact')sources.push('stages')
    if(['intro','resume','leadership','fit','early','education'].includes(topic))sources.unshift('cv')
    if(topic==='projects')sources.push('stages')

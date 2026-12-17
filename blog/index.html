@@ -42,56 +42,44 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "When should your assistant alert you to a market change?",
-        "url": "https://lessthanno.github.io/blog/#market-signals"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
         "name": "From one-off payments to an onchain assistant that follows up",
         "url": "https://lessthanno.github.io/blog/#personal-assistant"
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 3,
         "name": "How agents choose jobs, reject trades, and buy services",
         "url": "https://lessthanno.github.io/blog/#hackathon"
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 4,
         "name": "How can an agent keep working after the chat ends?",
         "url": "https://lessthanno.github.io/blog/#persistent-runtime"
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 5,
         "name": "From vibe coding to agentic execution",
         "url": "https://lessthanno.github.io/blog/#agentic-execution"
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 6,
         "name": "The model has answered. How much do you owe?",
         "url": "https://lessthanno.github.io/blog/#xpense"
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 7,
         "name": "When an agent makes a purchase, who approves the payment?",
         "url": "https://lessthanno.github.io/blog/#agent-payments"
       },
       {
         "@type": "ListItem",
-        "position": 9,
+        "position": 8,
         "name": "Offering risk checks as an MCP service on the OKX Agent Marketplace",
         "url": "https://lessthanno.github.io/blog/#mcp-marketplace"
-      },
-      {
-        "@type": "ListItem",
-        "position": 10,
-        "name": "How do you keep a generated app running for its users?",
-        "url": "https://lessthanno.github.io/blog/#agent-apps"
       }
     ]
   }
@@ -113,12 +101,6 @@
 <div class="meta"><time datetime="2026-11-05">2026.11.05</time><span>Security</span></div>
 <div class="copy"><h2>How much access should an agent have to your funds?</h2><p>If a developer’s machine is compromised, can we contain the damage to that machine? We look at key management, CI permissions, and spending limits per transaction, separating changes the team has made from ideas still under consideration.</p><div class="original" lang="en">What We’ve Changed to Protect XAgent Users</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>How far can the damage spread from one machine?</h3><p>Start by listing what each developer workstation, build environment, and production service can access. A plugin with local privileges on a workstation should never inherit full control of production. Separating key management, code deployment, and access to funds limits the damage a single mistake can cause.</p><p>Before a payment goes through, check the recipient, the amount, and when the authorization expires. Afterward, verify two things separately. Did the small payment go through? Can the recipient still charge the account?</p><div class="note-links"><a href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#agent-security" type="button">Copy note link</button></div></details>
-</article>
-<article data-rise="" data-topic="产品" id="market-signals">
-<a class="post" href="https://xagentai.medium.com/x-agent-fortune-protocol-from-prediction-market-signals-to-proactive-personal-agents-aa9783072321" rel="noopener" target="_blank">
-<div class="meta"><time datetime="2026-10-19">2026.10.19</time><span>Product · Helped edit this article</span></div>
-<div class="copy"><h2>When should your assistant alert you to a market change?</h2><p>Prediction market prices change by the minute. For someone following an event, which signals warrant an interruption? Which follow-up actions require fresh approval?</p><div class="original" lang="en">X-Agent × Fortune Protocol: From Prediction Market Signals to Proactive Personal Agents</div></div><span aria-hidden="true">↗</span>
-</a><details class="reading"><summary>Reading notes</summary><h3>Does a price move warrant a notification?</h3><p>The same signal can be crucial to someone tracking an event and a distraction to everyone else. A personal assistant needs to remember which conditions matter to the user, then judge whether the change affects the decision they face.</p><p>An alert should explain what happened and why it matters now. Subscribing to an alert gives the assistant permission to keep watching. Any action involving funds still needs separate approval.</p><div class="note-links"><a href="https://xagentai.medium.com/x-agent-fortune-protocol-from-prediction-market-signals-to-proactive-personal-agents-aa9783072321" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#market-signals" type="button">Copy note link</button></div></details>
 </article>
 <article data-rise="" data-topic="支付" id="personal-assistant">
 <a class="post" href="https://xagentai.medium.com/from-agent-payments-to-an-onchain-personal-assistant-f91c5392e584" rel="noopener" target="_blank">
@@ -161,12 +143,6 @@
 <div class="meta"><time datetime="2026-07-22">2026.07.22</time><span>Payments</span></div>
 <div class="copy"><h2>Offering risk checks as an MCP service on the OKX Agent Marketplace</h2><p>We follow a paid tool call to see how to expose an existing capability as an MCP service, verify the caller’s identity, and avoid double billing when a network request is retried.</p><div class="original" lang="en">Why X-Agent Is Becoming an MCP Merchant on the OKX Agent Marketplace</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>Reading notes</summary><h3>Making your tool usable by another agent</h3><p>For other agents to call a risk assessment service, they need a clear description of the inputs, return values, and failure conditions. The caller should know which questions the tool can answer before paying.</p><p>Charging for a tool introduces more state to track. A caller might pay and never receive a result, or send the same request twice after a timeout. The provider needs to link each request to its proof of payment and execution record to recognize retries.</p><div class="note-links"><a href="https://xagentai.medium.com/why-x-agent-is-becoming-an-mcp-merchant-on-the-okx-agent-marketplace-e33a61e7c8c8" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#mcp-marketplace" type="button">Copy note link</button></div></details>
-</article>
-<article data-rise="" data-topic="执行" id="agent-apps">
-<a class="post" href="https://xagentai.medium.com/from-build-to-business-the-agent-application-layer-4863c2656076" rel="noopener" target="_blank">
-<div class="meta"><time datetime="2026-06-18">2026.06.18</time><span>Execution</span></div>
-<div class="copy"><h2>How do you keep a generated app running for its users?</h2><p>Generating an app means putting tools and interfaces together. Keeping it running means managing state, permissions, payments, and distribution over time.</p><div class="original" lang="en">From Build to Business: The Agent Application Layer</div></div><span aria-hidden="true">↗</span>
-</a><details class="reading"><summary>Reading notes</summary><h3>What happens when someone else opens the app?</h3><p>In the editor, the creator is already signed in and the tools are usually connected. When someone else opens a shared link, the app needs to determine what data they can read, which tools they can call, and who pays for those calls.</p><p>After launch, the app needs to keep separate records of each user’s runtime state, permissions, and usage. Keeping the build process separate from the runtime lets creators keep updating the app while users track the tasks they started.</p><div class="note-links"><a href="https://xagentai.medium.com/from-build-to-business-the-agent-application-layer-4863c2656076" rel="noopener" target="_blank">Read the full article on Medium <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/blog/#agent-apps" type="button">Copy note link</button></div></details>
 </article>
 </section>
 <section class="section additional">

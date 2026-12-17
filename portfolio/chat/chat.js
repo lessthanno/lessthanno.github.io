@@ -71,7 +71,6 @@ const links={
  earlier:['#earlier','Career & education','早期经历与教育','職歴と学歴'],
  work:['#work','Open source','开源作品','OSS'],
  blog:['blog/','Engineering notes','技术笔记','技術ノート'],
- notes:['blog/#agent-apps','X-Agent notes','X-Agent 笔记','X-Agent の記事'],
  xpense:['blog/#xpense','Xpense notes','Xpense 笔记','Xpense の記事'],
  resume:['resume.pdf','Résumé PDF','简历 PDF','職務経歴書 PDF'],
  demo:['/portfolio/demo.mp4','Watch demo','播放演示','デモを見る'],

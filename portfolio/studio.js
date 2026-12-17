@@ -105,6 +105,21 @@ function printPlate(plate) {
 document.querySelectorAll('.sculpture,.print').forEach(printPlate)
 
 
+const languagePicker = header.querySelector('.lang')
+document.addEventListener('click', event => {
+  if (!languagePicker.contains(event.target)) languagePicker.open = false
+})
+languagePicker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && languagePicker.open) {
+    languagePicker.open = false
+    languagePicker.querySelector('summary').focus()
+  }
+})
+languagePicker.addEventListener('focusout', event => {
+  if (event.relatedTarget && !languagePicker.contains(event.relatedTarget)) languagePicker.open = false
+})
+window.addEventListener('pageshow', () => { languagePicker.open = false })
+
 const menu = header.querySelector('.menu-toggle')
 function setMenu(open) {
   header.classList.toggle('expanded', open)
@@ -273,20 +288,21 @@ if(desk) {
   }
 }
 
-// Retain the reader's place when switching between translated pages.
-if(desk) {
-  document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{
-    const point=innerHeight*.35
-    const el=[...document.querySelectorAll('main section[id],#earlier,#contact')].find(el=>{
-      const box=el.getBoundingClientRect()
-      return box.top<=point && box.bottom>point
+// Only carry anchors that exist across translations. Keep the page path from the link.
+for (const link of languagePicker.querySelectorAll('a')) {
+  link.addEventListener('click', () => {
+    const selected = document.getElementById(location.hash.slice(1))
+    const rect = selected?.getBoundingClientRect()
+    const point = innerHeight * .35
+    const current = [...document.querySelectorAll('main section[id], main article[id], #earlier, #contact')].find(node => {
+      const box = node.getBoundingClientRect()
+      return box.top <= point && box.bottom > point
     })
-    const selected=document.getElementById(location.hash.slice(1))
-    const focused=selected && selected.getBoundingClientRect()
-    a.hash=focused && focused.bottom>80 && focused.top<innerHeight ? selected.id : el?.id==='top'?'':el?.id||''
-  }))
+    const anchor = rect && rect.bottom > 80 && rect.top < innerHeight ? selected : current
+    link.hash = scrollY < 40 || anchor?.id === 'top' ? '' : anchor?.id || ''
+    languagePicker.open = false
+  })
 }
-
 
 // Frame the actual DOM text. Copying, links and assistive reading never depend on animation.
 function setupCompositor() {
@@ -439,13 +455,19 @@ for (const link of document.querySelectorAll('[data-preview]')) {
 const perspectives = document.querySelector('.perspectives')
 if (perspectives) {
   const buttons = [...perspectives.querySelectorAll('button')]
-  function choose(active) {
+  const compact = matchMedia('(max-width: 740px)')
+  let active = buttons[0]
+  function renderSpread() {
+    perspectives.hidden = !compact.matches
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button === active))
-      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active
+      document.getElementById(button.getAttribute('aria-controls')).hidden = compact.matches && button !== active
     }
   }
-  for (const button of buttons) button.addEventListener('click', () => choose(button))
-  choose(buttons[0])
-  perspectives.hidden = false
+  for (const button of buttons) button.addEventListener('click', () => {
+    active = button
+    renderSpread()
+  })
+  compact.addEventListener('change', renderSpread)
+  renderSpread()
 }

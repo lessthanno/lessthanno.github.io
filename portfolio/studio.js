@@ -12,7 +12,7 @@ function printPlate(plate) {
   const image = plate.querySelector('img')
   const canvas = plate.querySelector('canvas')
   const ctx = canvas.getContext('2d')
-  const mode = plate.querySelector('.render-mode')
+  const mode = document.querySelector('.render-mode')
   const sheet = document.createElement('canvas')
   const ink = sheet.getContext('2d')
   const pixels = document.createElement('canvas')
@@ -61,18 +61,13 @@ function printPlate(plate) {
         if (alpha < 12) continue
         const luma = (red*.27+green*.64+blue*.09)/255
         const x = col*cw, y = row*ch
-        const strength = clamp((.91-luma)/1.07)
+        const strength = clamp((1-luma)/1.07)
         const tone = alpha/255
         if (tone<.015) continue
-        ink.fillStyle='rgba(245,242,234,'+tone+')'
+        ink.fillStyle='#090b0b'
         ink.fillRect(x,y,cw+.23,ch+.23)
-        const wash = clamp((strength-.47)*3.8) * tone
-        if(wash>0) {
-          ink.fillStyle='rgba('+[red*.45+149,green*.45+142,blue*.45+135,wash*.99].join(',')+')'
-          ink.fillRect(x,y,cw+.23,ch+.23)
-        }
-        ink.fillStyle='rgba('+[red*.33+12,green*.33+10,blue*.33+10,tone*(.48+strength*.36)].join(',')+')'
-        ink.fillText(glyphs[Math.floor(strength*(glyphs.length-1))],x+cw/2,y+ch*.54)
+        ink.fillStyle='rgba('+[red*1.3+12,green*1.36+14,blue*1.38+10,tone].join(',')+')'
+        ink.fillText(glyphs[Math.floor(Math.pow(1-strength,.66)*(glyphs.length-1))],x+cw/2,y+ch*.54)
       }
     }
     draw()
@@ -115,7 +110,7 @@ function printPlate(plate) {
   new ResizeObserver(rasterize).observe(canvas)
   rasterize()
 }
-const hero = document.querySelector('.mecha')
+const hero = document.querySelector('.sculpture')
 if (hero) printPlate(hero)
 
 const menu = header.querySelector('.menu-toggle')
@@ -141,3 +136,61 @@ header.addEventListener('focusout', e => {
   if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false)
 })
 matchMedia('(max-width: 740px)').addEventListener('change', () => setMenu(false))
+
+// Keep ordinary image links available when JavaScript or dialog support is absent.
+const viewer = document.querySelector('dialog')
+if (viewer?.showModal) {
+  const frame = viewer.querySelector('.viewer')
+  const caption = viewer.querySelector('#caption')
+  const zoom = viewer.querySelector('.zoom')
+  const close = viewer.querySelector('.close')
+  let current, group
+  function magnify(active) {
+    frame.classList.toggle('large', active)
+    zoom.setAttribute('aria-pressed', String(active))
+    frame.scrollTop = 0
+    frame.scrollLeft = 0
+  }
+  function show(index) {
+    current = (index + group.length) % group.length
+    const shot = group[current]
+    const product = shot.closest('.gallery')?.dataset.name
+    caption.textContent = [product, shot.dataset.caption].filter(Boolean).join(' · ')
+    const image = shot.querySelector('img').cloneNode()
+    image.loading = 'eager'
+    frame.replaceChildren(image)
+    viewer.querySelector('.pages').hidden = group.length < 2
+    magnify(false)
+  }
+  document.querySelectorAll('.gallery, .repos').forEach(container => {
+    const shots = [...container.querySelectorAll('.shot')]
+    const buttons = [...container.querySelectorAll('.switches button')]
+    function select(index) {
+      shots.forEach((shot, i) => { shot.hidden = i !== index })
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
+    }
+    if (buttons.length) {
+      buttons.forEach((button,i) => button.addEventListener('click', () => select(i)))
+      select(0)
+    }
+    shots.forEach((shot, index) => shot.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      group = shots
+      show(index)
+      viewer.showModal()
+      close.focus()
+    }))
+  })
+  frame.addEventListener('click', () => magnify(!frame.classList.contains('large')))
+  zoom.addEventListener('click', () => magnify(!frame.classList.contains('large')))
+  close.addEventListener('click', () => viewer.close())
+  viewer.addEventListener('click', e => { if(e.target === viewer) viewer.close() })
+  viewer.querySelector('.prev').addEventListener('click', () => show(current-1))
+  viewer.querySelector('.next').addEventListener('click', () => show(current+1))
+  viewer.addEventListener('keydown', e => {
+    if (frame.classList.contains('large')) return
+    if (e.key === 'ArrowLeft') show(current-1)
+    if (e.key === 'ArrowRight') show(current+1)
+  })
+}

@@ -16,7 +16,14 @@ The English homepage lives at `/`. The profile questions open prewritten answers
 
 ## Design and sources
 
-[Digital Anqi](https://digitalanqi.com/) inspired the typography and interactive prints. `portfolio/studio.js` renders the prints locally using Canvas. The original AI-generated mecha artwork extends across the cover, experience panels, engineering blog, archive, and contact section. The three experience scenes are arranged vertically in `portfolio/scenes.webp` and framed by CSS. Select ASCII to switch from full color to a character drawing. Move a pointer over a print or touch it to see the underlying artwork. The images and page content also work without JavaScript.
+[Digital Anqi](https://digitalanqi.com/) inspired the typography and interactive print. The cover, manuscript and contact illustrations are original AI-generated artwork inspired by Renaissance sculpture and robotics. Select ASCII to render the cover in characters with Canvas. Point or touch to reveal the artwork.
+
+The galleries use actual product interfaces. Select a preview to enlarge it, then use the arrow keys or buttons to browse. The examples document the products at the time of capture.
+
+- X-Agent shows the public trial demo and the prompt shown in [the team’s article](https://xagentai.medium.com/your-ai-agent-says-done-how-do-you-know-89bf76b341b6).
+- [Tavi](https://testapp.xagt.ai/) shows an example quote awaiting approval. Balances and prices are illustrative.
+- XerpaAI screens come from the January 2026 [product guide](https://medium.com/@XerpaAI/how-to-use-xerpaai-7325f84b3575) and [workspace update](https://medium.com/@XerpaAI/creative-labs-weekly-product-update-29e8bb0e322b).
+- UXLINK screens show [Discover](https://dapp.uxlink.io/discover) and the closed [Season 9 campaign](https://dapp.uxlink.io/season9).
 
 Artwork credits for earlier versions and the current project assets follow.
 

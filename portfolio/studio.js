@@ -5,7 +5,6 @@ function pinHeader() { header.classList.toggle('pinned', scrollY > 12) }
 pinHeader()
 addEventListener('scroll', pinHeader, { passive: true })
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const clamp = n => Math.min(1, Math.max(0, n))
 const glyphs = '   ...::--=+*xoo%##88&@@'
 
@@ -13,7 +12,6 @@ function printPlate(plate) {
   const image = plate.querySelector('img')
   const canvas = plate.querySelector('canvas')
   const ctx = canvas.getContext('2d')
-  const flight = plate.classList.contains('flight')
   const mode = plate.querySelector('.render-mode')
   const sheet = document.createElement('canvas')
   const ink = sheet.getContext('2d')
@@ -41,7 +39,7 @@ function printPlate(plate) {
     h = canvas.clientHeight
     if (w<8 || h<12 || !image.naturalWidth || prev === w+':'+h+':'+dpr) return
     prev = w+':'+h+':'+dpr
-    const cols = Math.round(w / (mode && w<520 ? 3.8 : 5))
+    const cols = Math.round(w / (w<520 ? 3.8 : 5))
     const rows = Math.round(cols*h/w/1.62)
     const cw = w/cols, ch = h/rows
     pixels.width = cols
@@ -63,15 +61,11 @@ function printPlate(plate) {
         if (alpha < 12) continue
         const luma = (red*.27+green*.64+blue*.09)/255
         const x = col*cw, y = row*ch
-        const strength = flight
-          ? clamp((1-luma)*1.6+.25)
-          : clamp((.91-luma)/1.07)
-        const tone = flight ? Math.sqrt(alpha/255) : alpha/255
-        if (tone<.015 || (!mode && strength<.055)) continue
-        if (mode) {
-          ink.fillStyle='rgba(245,242,234,'+tone+')'
-          ink.fillRect(x,y,cw+.23,ch+.23)
-        }
+        const strength = clamp((.91-luma)/1.07)
+        const tone = alpha/255
+        if (tone<.015) continue
+        ink.fillStyle='rgba(245,242,234,'+tone+')'
+        ink.fillRect(x,y,cw+.23,ch+.23)
         const wash = clamp((strength-.47)*3.8) * tone
         if(wash>0) {
           ink.fillStyle='rgba('+[red*.45+149,green*.45+142,blue*.45+135,wash*.99].join(',')+')'
@@ -121,18 +115,29 @@ function printPlate(plate) {
   new ResizeObserver(rasterize).observe(canvas)
   rasterize()
 }
-document.querySelectorAll('.etch, .mecha').forEach(printPlate)
-if(!reduced.matches) {
-  const observer = new IntersectionObserver(changes=>{
-    for(const {target,isIntersecting} of changes) {
-      if(!isIntersecting) continue
-      observer.unobserve(target)
-      target.dataset.cursor = '↖ Zihao'
-      target.classList.add('enter')
-      target.addEventListener('animationend', e=>{
-        if(e.animationName === 'develop') target.classList.remove('enter')
-      })
-    }
-  },{threshold:.14})
-  document.querySelectorAll('.edit').forEach(el=>observer.observe(el))
+const hero = document.querySelector('.mecha')
+if (hero) printPlate(hero)
+
+const menu = header.querySelector('.menu-toggle')
+function setMenu(open) {
+  header.classList.toggle('expanded', open)
+  menu.setAttribute('aria-expanded', String(open))
 }
+menu.hidden = false
+menu.addEventListener('click', () => {
+  setMenu(!header.classList.contains('expanded'))
+  if (header.classList.contains('expanded')) header.querySelector('.menu a').focus()
+})
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) setMenu(false)
+})
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && header.classList.contains('expanded')) {
+    setMenu(false)
+    menu.focus()
+  }
+})
+header.addEventListener('focusout', e => {
+  if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false)
+})
+matchMedia('(max-width: 740px)').addEventListener('change', () => setMenu(false))

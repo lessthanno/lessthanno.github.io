@@ -1,117 +1,121 @@
-// Draw a reusable print at the current scale. The pointer reveals the original
-// painting through a soft lens, without animating thousands of glyphs per frame.
 const header = document.querySelector('header')
-function pinHeader() { header.classList.toggle('pinned', scrollY > 12) }
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const limit = (v, lo=0, hi=1) => Math.min(hi,Math.max(lo,v))
+
+function pinHeader() {
+  header.classList.toggle('pinned', scrollY > 40)
+}
 pinHeader()
-addEventListener('scroll', pinHeader, { passive: true })
+addEventListener('scroll',pinHeader,{passive:true})
 
-const clamp = n => Math.min(1, Math.max(0, n))
-const glyphs = '   ...::--=+*xoo%##88&@@'
-
+// Bake a single print at the size of the page. Move only a masked patch of color.
 function printPlate(plate) {
   const image = plate.querySelector('img')
   const canvas = plate.querySelector('canvas')
   const ctx = canvas.getContext('2d')
-  const mode = document.querySelector('.render-mode')
-  const sheet = document.createElement('canvas')
-  const ink = sheet.getContext('2d')
-  const pixels = document.createElement('canvas')
-  const sample = pixels.getContext('2d', {willReadFrequently:true})
-  let w, h, prev, frame, point
-  function draw() {
-    ctx.clearRect(0,0,w,h)
-    ctx.drawImage(sheet,0,0,w,h)
-    if (!point) return
-    const [x,y] = point
-    const r = Math.min(113, w * .19)
-    const mask = ctx.createRadialGradient(x,y,r*.28,x,y,r)
-    mask.addColorStop(0,'black')
-    mask.addColorStop(1,'transparent')
-    ctx.globalCompositeOperation = 'destination-out'
-    ctx.fillStyle = mask
-    ctx.fillRect(0,0,w,h)
-    ctx.globalCompositeOperation = 'source-over'
-    image.style.maskImage = 'radial-gradient(circle '+r+'px at '+x+'px '+y+'px,black 30%,transparent 100%)'
+  if (!ctx) return
+  const primary = plate.classList.contains('sculpture')
+  const mode = primary && document.querySelector('.render-mode')
+  const symbols = '  ..::;~-=+!*#%8@'
+  const data = document.createElement('canvas')
+  const mini = data.getContext('2d', {willReadFrequently:true})
+  let frame, visible=false, held=false, last=-5000, width, height
+  let x=.38, y=.43, targetX=x, targetY=y, radius=1
+  const canMove=()=>visible && !document.hidden && plate.classList.contains('ascii')
+  function render(now) {
+    frame = 0
+    if(!canMove()) return
+    const idle = !held && now-last>2600
+    if(idle && !reduced.matches) {
+      targetX = .45 + .18*Math.sin(now/2500)
+      targetY = .44 + .12*Math.cos(now/1870)
+    }
+    const speed = reduced.matches ? 1 : idle ? .04 : .22
+    x += (targetX-x)*speed
+    y += (targetY-y)*speed
+    radius += ((held?2.4:1)-radius)*(reduced.matches?1:.14)
+    const r = Math.round(radius*Math.min(width*.27,Math.max(64,width*.19)))
+    image.style.maskImage='radial-gradient(circle '+r+'px at '+Math.round(x*width)+'px '+Math.round(y*height)+'px, black 34%,transparent 100%)'
+    if(!reduced.matches) frame=requestAnimationFrame(render)
+  }
+  function reset() {
+    cancelAnimationFrame(frame)
+    frame=0
+    if(canMove()) render(performance.now())
   }
   function rasterize() {
-    const dpr = Math.min(Math.max(devicePixelRatio,1.5),2)
-    w = canvas.clientWidth
-    h = canvas.clientHeight
-    if (w<8 || h<12 || !image.naturalWidth || prev === w+':'+h+':'+dpr) return
-    prev = w+':'+h+':'+dpr
-    const cols = Math.round(w / (w<520 ? 3.8 : 5))
-    const rows = Math.round(cols*h/w/1.62)
-    const cw = w/cols, ch = h/rows
-    pixels.width = cols
-    pixels.height = rows
-    sample.imageSmoothingQuality = 'high'
-    sample.drawImage(image,0,0,cols,rows)
-    const rgba = sample.getImageData(0,0,cols,rows).data
-    canvas.width = sheet.width = Math.round(w*dpr)
-    canvas.height = sheet.height = Math.round(h*dpr)
-    ink.scale(dpr,dpr)
+    if(!image.naturalWidth) return
+    width=plate.clientWidth
+    height=plate.clientHeight
+    if(!width || !height) return
+    const dpr=limit(devicePixelRatio,1.5,2)
+    const cols=Math.max(76,Math.round(width/(primary?5.6:5)))
+    const rows=Math.round(height*cols/width/1.63)
+    data.width=cols
+    data.height=rows
+    mini.imageSmoothingQuality='high'
+    mini.drawImage(image,0,0,cols,rows)
+    const rgb=mini.getImageData(0,0,cols,rows).data
+    canvas.width=Math.round(width*dpr)
+    canvas.height=Math.round(height*dpr)
     ctx.scale(dpr,dpr)
-    ink.font = 'bold '+(cw*1.56)+'px "SFMono-Regular",Menlo,monospace'
-    ink.textBaseline = 'middle'
-    ink.textAlign = 'center'
-    for(let row=0;row<rows;row++) {
-      for(let col=0;col<cols;col++) {
-        const k = 4 * (row*cols+col)
-        const [red,green,blue,alpha] = rgba.subarray(k,k+4)
-        if (alpha < 12) continue
-        const luma = (red*.27+green*.64+blue*.09)/255
-        const x = col*cw, y = row*ch
-        const strength = clamp((1-luma)/1.07)
-        const tone = alpha/255
-        if (tone<.015) continue
-        ink.fillStyle='#100d12'
-        ink.fillRect(x,y,cw+.23,ch+.23)
-        ink.fillStyle='rgba('+[red*1.3+12,green*1.36+14,blue*1.38+10,tone].join(',')+')'
-        ink.fillText(glyphs[Math.floor(Math.pow(1-strength,.66)*(glyphs.length-1))],x+cw/2,y+ch*.54)
-      }
+    const w=width/cols, h=height/rows
+    ctx.font='bold '+w*1.64+'px Menlo,monospace'
+    ctx.textAlign='center'
+    ctx.textBaseline='middle'
+    for(let idx=0;idx<rgb.length;idx+=4) {
+      const alpha=rgb[idx+3]/255
+      if(alpha<.1) continue
+      const luma=(rgb[idx]*.26+rgb[idx+1]*.62+rgb[idx+2]*.12)/255
+      const amount=limit((1-luma)*(primary?1:1.5))
+      const left=(idx/4%cols)*w, top=Math.floor(idx/4/cols)*h
+      ctx.globalAlpha=alpha
+      ctx.fillStyle=primary?'#eae6da':'#e6dfce'
+      ctx.fillRect(left,top,w+.45,h+.45)
+      ctx.globalAlpha=alpha*(.07+.46*amount)
+      ctx.fillStyle='#191319'
+      ctx.fillRect(left,top,w+.16,h+.16)
+      ctx.globalAlpha=alpha*(.46+.54*amount)
+      ctx.fillText(symbols[Math.round(amount*(symbols.length-1))],left+w/2,top+h*.53)
     }
-    draw()
     plate.classList.add('painted')
+    reset()
   }
-  function clearLens() {
-    point = null
-    image.style.opacity = ''
-    image.style.filter = ''
-    image.style.maskImage = ''
-    cancelAnimationFrame(frame)
-    if(w) draw()
+  function aim(e) {
+    const r=plate.getBoundingClientRect()
+    targetX=(e.clientX-r.left)/r.width
+    targetY=(e.clientY-r.top)/r.height
+    last=performance.now()
+    if(!frame) reset()
   }
-  function focusLens(e) {
-    if(!w || !prev) return
-    const box = canvas.getBoundingClientRect()
-    point = [e.clientX-box.left,e.clientY-box.top]
-    image.style.opacity = '1'
-    image.style.filter = 'none'
-    cancelAnimationFrame(frame)
-    frame=requestAnimationFrame(draw)
-  }
-  if (mode) {
-    const label = mode.querySelector('span')
-    const ascii = label.textContent
-    mode.hidden = false
-    mode.addEventListener('click', () => {
-      const active = plate.classList.toggle('ascii')
-      label.textContent = active ? mode.dataset.art : ascii
-      if (active) rasterize()
-      else clearLens()
+  plate.addEventListener('pointermove',aim)
+  plate.addEventListener('pointerdown',e=>{
+    if (e.button!==0) return
+    held=true
+    plate.setPointerCapture(e.pointerId)
+    aim(e)
+  })
+  plate.addEventListener('lostpointercapture',()=>{held=false; reset()})
+  plate.classList.add('ascii')
+  if(mode) {
+    const label=mode.querySelector('span'), original=label.textContent
+    mode.hidden=false
+    mode.addEventListener('click',()=>{
+      const active=plate.classList.toggle('ascii')
+      label.textContent=active ? original : mode.dataset.art
+      mode.setAttribute('aria-pressed',String(active))
+      image.style.maskImage=''
+      reset()
     })
   }
-  canvas.addEventListener('pointermove', focusLens)
-  canvas.addEventListener('pointerdown', focusLens)
-  canvas.addEventListener('pointerup', e=>{if(e.pointerType==='touch')clearLens()})
-  canvas.addEventListener('pointerleave', clearLens)
-  canvas.addEventListener('pointercancel', clearLens)
   image.addEventListener('load',rasterize)
-  new ResizeObserver(rasterize).observe(canvas)
-  rasterize()
+  new ResizeObserver(rasterize).observe(plate)
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;reset()},{rootMargin:'80px'}).observe(plate)
+  document.addEventListener('visibilitychange',reset)
+  reduced.addEventListener('change',reset)
 }
-const hero = document.querySelector('.sculpture')
-if (hero) printPlate(hero)
+document.querySelectorAll('.sculpture,.print').forEach(printPlate)
+
 
 const menu = header.querySelector('.menu-toggle')
 function setMenu(open) {
@@ -138,7 +142,7 @@ header.addEventListener('focusout', e => {
 matchMedia('(max-width: 740px)').addEventListener('change', () => setMenu(false))
 
 // Keep ordinary image links available when JavaScript or dialog support is absent.
-const viewer = document.querySelector('dialog')
+const viewer = document.querySelector('dialog[aria-labelledby=caption]')
 if (viewer?.showModal) {
   const frame = viewer.querySelector('.viewer')
   const caption = viewer.querySelector('#caption')
@@ -169,6 +173,14 @@ if (viewer?.showModal) {
       shots.forEach((shot, i) => { shot.hidden = i !== index })
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
     }
+    const opener=document.querySelector('[data-view="'+container.id.replace('screen-','')+'"]')
+    opener?.addEventListener('click', e=>{
+      e.preventDefault()
+      group=shots
+      show(shots.findIndex(shot=>!shot.hidden))
+      viewer.showModal()
+      close.focus()
+    })
     if (buttons.length) {
       buttons.forEach((button,i) => button.addEventListener('click', () => select(i)))
       select(0)
@@ -194,3 +206,234 @@ if (viewer?.showModal) {
     if (e.key === 'ArrowRight') show(current+1)
   })
 }
+
+// Keep the screen recording distinct from the screenshot viewer.
+const cinema = document.querySelector('.cinema')
+if (cinema?.showModal) {
+  const film=cinema.querySelector('video')
+  const loop=document.querySelector('.movie video')
+  let onscreen=false
+  const sync=()=>{
+    if(onscreen && !cinema.open && !document.hidden && !reduced.matches)
+      loop.play().catch(()=>{})
+    else loop.pause()
+  }
+  new IntersectionObserver(([entry])=>{
+    onscreen=entry.isIntersecting
+    sync()
+  }).observe(loop)
+  reduced.addEventListener('change',sync)
+  document.addEventListener('visibilitychange',sync)
+  cinema.addEventListener('close',()=>{film.pause();sync()})
+  cinema.addEventListener('click',e=>{
+    if(e.target===cinema || e.target.closest('.close')) cinema.close()
+  })
+  for (const play of document.querySelectorAll('[data-play]')) {
+    play.addEventListener('click',e=>{
+      if(e.metaKey || e.ctrlKey) return
+      e.preventDefault()
+      cinema.showModal()
+      sync()
+      film.currentTime=0
+      film.play().catch(()=>{})
+    })
+  }
+}
+
+// Store offsets separately from the layout, so a narrow viewport always has a usable grid.
+const desk=document.querySelector('.desktop')
+if(desk) {
+  const wide=matchMedia('(min-width:901px)')
+  const panes=desk.querySelectorAll('.pane')
+  const reset=desk.querySelector('.reset')
+  let level=1
+  function restore() {
+    for(const pane of panes) {
+      pane.style.removeProperty('--dx')
+      pane.style.removeProperty('--dy')
+      pane.style.zIndex=''
+    }
+    level=1
+    reset.hidden=true
+  }
+  desk.classList.add('ready')
+  reset.addEventListener('click',restore)
+  new ResizeObserver(restore).observe(desk)
+  for(const pane of panes) {
+    const handle=pane.querySelector('.handle')
+    const raise=()=>{if(wide.matches) pane.style.zIndex=++level}
+    pane.addEventListener('focusin',raise)
+    pane.addEventListener('pointerdown',raise,true)
+    let start=null
+    handle.addEventListener('pointerdown',e=>{
+      if(!wide.matches || e.button!==0 || e.target.closest('a,button')) return
+      const rect=pane.getBoundingClientRect()
+      start={x:e.clientX-rect.left,y:e.clientY-rect.top}
+      handle.setPointerCapture(e.pointerId)
+      pane.classList.add('moving')
+    })
+    handle.addEventListener('pointermove',e=>{
+      if(!start) return
+      const box=desk.getBoundingClientRect()
+      const x=limit(e.clientX-start.x-box.left,0,box.width-pane.offsetWidth)
+      const y=limit(e.clientY-start.y-box.top,45,box.height-pane.offsetHeight)
+      pane.style.setProperty('--dx',x-pane.offsetLeft+'px')
+      pane.style.setProperty('--dy',y-pane.offsetTop+'px')
+      reset.hidden=false
+    })
+    handle.addEventListener('lostpointercapture',()=>{start=null;pane.classList.remove('moving')})
+  }
+}
+
+// Retain the reader's place when switching between translated pages.
+if(desk) {
+  document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{
+    const point=innerHeight*.35
+    const el=[...document.querySelectorAll('main section[id],#earlier,#contact')].find(el=>{
+      const box=el.getBoundingClientRect()
+      return box.top<=point && box.bottom>point
+    })
+    const selected=document.getElementById(location.hash.slice(1))
+    const focused=selected && selected.getBoundingClientRect()
+    a.hash=focused && focused.bottom>80 && focused.top<innerHeight ? selected.id : el?.id==='top'?'':el?.id||''
+  }))
+}
+
+
+// Frame the actual DOM text. Copying, links and assistive reading never depend on animation.
+function setupCompositor() {
+  if(reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return
+  const surface = document.createElement('div')
+  surface.className='composition'
+  surface.setAttribute('aria-hidden','true')
+  document.body.append(surface)
+  const jobs=new Map()
+  const queues=new Map()
+  const visible=node=>node.getBoundingClientRect().bottom>0 && node.getBoundingClientRect().top<innerHeight
+  function finish(node) {
+    node.classList.remove('waiting')
+    const job=jobs.get(node)
+    if(!job) return
+    clearTimeout(job.timer)
+    cancelAnimationFrame(job.frame)
+    job.effects.forEach(a=>a.cancel())
+    job.parts.forEach(el=>el.remove())
+    jobs.delete(node)
+  }
+  function compose(node,job) {
+    node.classList.remove('waiting')
+    if(!visible(node) || reduced.matches || node.matches(':focus-within')) return finish(node)
+    const rect=node.getBoundingClientRect()
+    const duration=rect.height>200?500:rect.height>46?333:267
+    const text=node.querySelector('h3,h2,.lead,dt') || node
+    const line=Math.max(16,parseFloat(getComputedStyle(text).lineHeight)||30)
+    const rows=Math.max(1,Math.round(text.offsetHeight/line))
+    const typing=limit(text.innerText.length*(rows===1?28:16),240,rows===1?567:1050)
+    const start=performance.now()
+    const drawStart=duration*.85
+    const writeAt=drawStart+147
+    const total=writeAt+typing+420
+    function part(cls,color,word='') {
+      const item=document.createElement('div')
+      item.className=cls
+      item.textContent=word
+      if(word) item.style.background=color
+      else {
+        item.style.color=color
+        for(let i=0;i<4;i++) item.append(document.createElement('b'))
+      }
+      surface.append(item)
+      job.parts.push(item)
+      return item
+    }
+    const outer=part('guide','#a43728')
+    const inner=part('guide','#517083')
+    const size=document.createElement('small')
+    size.textContent=Math.round(rect.width)+' × '+Math.round(rect.height)
+    outer.append(size)
+    const scan=document.createElement('span')
+    scan.className='scan'
+    outer.append(scan)
+    const layout=part('collaborator','#a43728','PRODUCT')
+    const design=part('collaborator','#517083','DESIGN')
+    const builder=part('collaborator writer','#272321','BUILDER')
+    for(const item of [outer,inner,layout,design,builder]) item.style.opacity=0
+    job.effects.push(node.animate([{opacity:0},{opacity:1}],{duration:520,delay:duration*.82,fill:'backwards'}))
+    if(text!==node || text.matches('h1,h2,h3,p')){
+      const frames=[]
+      for(let r=0;r<rows;r++){
+        for(const x of [0,100]){
+          const a=100*r/rows,b=100*(r+1)/rows
+          frames.push({clipPath:'polygon(0 0,100% 0,100% '+a+'%,'+x+'% '+a+'%,'+x+'% '+b+'%,0 '+b+'%)',offset:(r+x/100)/rows})
+        }
+      }
+      job.effects.push(text.animate(frames,{duration:typing,delay:writeAt,fill:'backwards'}))
+    }
+    const place=(el,x,y)=>{
+      if(el.classList.contains('collaborator')) x=limit(x,14,innerWidth-78)
+      el.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'
+    }
+    const frame=(el,b,p,pad)=>{
+      place(el,b.left-pad,b.top-pad)
+      el.style.width=(b.width+2*pad)*p+'px'
+      el.style.height=(b.height+2*pad)*p+'px'
+    }
+    function tick(now) {
+      const elapsed=now-start, b=node.getBoundingClientRect()
+      if(elapsed>=total || b.bottom<0 || b.top>innerHeight || reduced.matches) return finish(node)
+      const t=text.getBoundingClientRect()
+      const out=limit(elapsed/duration), inside=limit((elapsed-drawStart)/147), progress=limit((elapsed-writeAt)/typing)
+      const fade=limit((total-elapsed)/300)
+      outer.style.opacity=.78*fade
+      frame(outer,b,out,5)
+      const approach=100*Math.pow(1-out,3)
+      place(layout,b.left+b.width*out+10-approach,b.top+b.height*out+12+approach)
+      layout.style.opacity=limit(elapsed/140)*fade
+      scan.style.opacity=out===1?limit(1-(elapsed-duration)/213):0
+      scan.style.top=100*limit((elapsed-duration)/213)+'%'
+      inner.style.opacity=inside*.66*fade
+      frame(inner,t,inside,1)
+      design.style.opacity=inside*fade
+      place(design,t.left+t.width*inside+8,t.top-12)
+      builder.style.opacity=limit((elapsed-writeAt)/120)*fade
+      const row=Math.min(rows-1,Math.floor(progress*rows))
+      place(builder,t.left+(progress*rows-row)*t.width+8,t.top+line*(row+.6))
+      job.frame=requestAnimationFrame(tick)
+    }
+    job.frame=requestAnimationFrame(tick)
+  }
+  const watch=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting) continue
+      const node=entry.target
+      watch.unobserve(node)
+      if(!node.classList.contains('waiting')) continue
+      if(node.hasAttribute('data-rise')) { node.classList.remove('waiting');continue }
+      const group=node.closest('section,footer')
+      const now=performance.now(), scheduled=Math.max(now,queues.get(group)||0)
+      const delay=Math.min(scheduled-now,740)
+      queues.set(group,now+delay+Math.min(entry.boundingClientRect.height>200?375:250,350))
+      const job={parts:[],effects:[]}
+      jobs.set(node,job)
+      job.timer=setTimeout(()=>compose(node,job),delay)
+    }
+  },{rootMargin:'0px 0px -6% 0px'})
+  for(const node of document.querySelectorAll('[data-compose],[data-rise]')){
+    if(node.closest('[hidden]') || node.matches('.blog-title h1,.journal .desk') || node.getBoundingClientRect().top<innerHeight*.55) continue
+    node.classList.add('waiting')
+    watch.observe(node)
+  }
+  function expose(e) {
+    const node=e.target.closest('[data-compose],[data-rise]')
+    if(node)finish(node)
+  }
+  document.addEventListener('focusin',expose)
+  document.addEventListener('pointerdown',expose)
+  reduced.addEventListener('change',()=>{
+    if(!reduced.matches)return
+    watch.disconnect()
+    document.querySelectorAll('.waiting').forEach(finish)
+    jobs.forEach((job,node)=>finish(node))
+  })
+}
+setupCompositor()

@@ -20,8 +20,8 @@
 <meta content="https://lessthanno.github.io/zh/share.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="#100d12" name="theme-color"/>
-<link href="/site.css?v=paladin" rel="stylesheet"/>
+<meta content="#eae6da" name="theme-color"/>
+<link href="/site.css?v=press" rel="stylesheet"/>
 <script defer="" src="/social.js"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -95,74 +95,74 @@
       }
     ]
   }
-}</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="肖子浩，AI 产品工程师与 Tech Lead，紫金机甲肖像" property="og:image:alt"/><meta content="https://lessthanno.github.io/zh/share.jpg" name="twitter:image"/><meta content="肖子浩，AI 产品工程师与 Tech Lead，紫金机甲肖像" name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><script defer="" src="/portfolio/studio.js?v=paladin"></script></head>
+}</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="肖子浩，AI 产品工程师与 Tech Lead，紫金机甲肖像" property="og:image:alt"/><meta content="https://lessthanno.github.io/zh/share.jpg" name="twitter:image"/><meta content="肖子浩，AI 产品工程师与 Tech Lead，紫金机甲肖像" name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><script defer="" src="/portfolio/studio.js?v=press"></script></head>
 <body class="journal" id="page">
-<header><nav aria-label="主导航" class="wrap"><a aria-label="肖子浩" class="brand" href="/zh/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span>Zihao Xiao</span></a><div class="menu" id="links"><a href="/zh/#projects">产品</a><a href="/zh/#results">关于我</a><a href="/zh/#work">开源</a><a aria-current="page" href="/zh/blog/">写作</a><a href="/zh/#contact">联系</a></div><a class="pdf" href="/zh/resume.pdf" rel="noopener" target="_blank">简历 ↗</a><div class="lang"><a href="/blog/" hreflang="en" lang="en">EN</a><a aria-current="page" href="/zh/blog/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/blog/" hreflang="ja" lang="ja">日本語</a></div><button aria-controls="links" aria-expanded="false" aria-label="导航菜单" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
+<header><nav aria-label="主导航" class="wrap"><a aria-label="肖子浩" class="brand" href="/zh/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span><i>zihao</i>xiao</span></a><div class="menu" id="links"><a href="/zh/#projects">作品</a><a href="/zh/#stages">产品决策</a><a href="/zh/#work">开源</a><a aria-current="page" href="/zh/blog/">技术笔记</a><a href="/zh/#contact">联系我</a></div><a class="pdf" href="/zh/resume.pdf" rel="noopener" target="_blank">简历 ↗</a><div class="lang"><a href="/blog/" hreflang="en" lang="en">EN</a><a aria-current="page" href="/zh/blog/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/blog/" hreflang="ja" lang="ja">日本語</a></div><button aria-controls="links" aria-expanded="false" aria-label="导航菜单" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
 <main>
 <section class="journal-cover"><div class="wrap blog-title"><span class="micro">Zihao Xiao · Medium</span>
-<h1>我的技术笔记</h1>
+<h1 data-compose="">我的技术笔记</h1>
 <p>做 AI 产品时，有些问题值得单独写下来。这里有我的中文笔记，点标题可以读 <a href="https://xagentai.medium.com/">X-Agent AI</a> 在 Medium 发布的英文原文。</p>
-</div><img alt="" class="desk" fetchpriority="high" height="941" src="/portfolio/codex-plate.webp" width="1672"/></section>
+</div><img alt="" class="desk" data-rise="" fetchpriority="high" height="941" src="/portfolio/codex-plate.webp" width="1672"/></section>
 <div class="wrap">
 <div aria-label="按主题筛选" class="filters" data-all="全部" hidden="" role="group">
 <button aria-pressed="true" data-key="全部" type="button">全部</button><button aria-pressed="false" data-key="执行" type="button">任务执行</button><button aria-pressed="false" data-key="支付" type="button">支付结算</button><button aria-pressed="false" data-key="安全" type="button">安全</button><button aria-pressed="false" data-key="产品" type="button">产品</button>
 </div>
 <section aria-label="文章列表" class="entries">
-<article data-topic="安全" id="agent-security">
+<article data-rise="" data-topic="安全" id="agent-security">
 <a class="post" href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-11-05">2026.11.05</time><span>安全</span></div>
 <div class="copy"><h2>如何限制 Agent 的资金权限？</h2><p>如果一台开发机失守，风险能否停在这台机器上？从密钥保管、持续集成权限到单次支出限额，梳理团队已经做出的调整，以及仍在探索的方案。</p><div class="original" lang="en">What We’ve Changed to Protect XAgent Users</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>一台机器出问题，影响能到哪里？</h3><p>先列出开发机、构建环境和线上服务分别能访问什么。开发机上的插件即使拿到了本地权限，也不应该因此拥有生产环境的完整操作权。把密钥保管、代码发布和资金操作分开，才能缩小一次失误的影响。</p><p>到了付款这一步，还要检查收款方、金额和授权期限。一次小额付款是否成功，和是否留下了长期有效的扣款权限，需要分开核对。</p><div class="note-links"><a href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#agent-security" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="产品" id="market-signals">
+<article data-rise="" data-topic="产品" id="market-signals">
 <a class="post" href="https://xagentai.medium.com/x-agent-fortune-protocol-from-prediction-market-signals-to-proactive-personal-agents-aa9783072321" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-10-19">2026.10.19</time><span>产品 · 参与改稿</span></div>
 <div class="copy"><h2>市场变了，个人助理该什么时候提醒你？</h2><p>预测市场的价格每分钟都在变。结合用户持续关注的事件，讨论哪些信号值得打断用户，哪些后续动作需要重新授权。</p><div class="original" lang="en">X-Agent × Fortune Protocol: From Prediction Market Signals to Proactive Personal Agents</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>一次价格波动值得一条通知吗？</h3><p>同一个市场信号，对正在跟踪事件的人可能很重要，对其他人只会增加干扰。个人助理需要先记住用户关心的条件，再判断这次变化是否影响用户接下来的决定。</p><p>提醒时要说清楚发生了什么、为什么现在值得看。用户订阅了提醒，只代表允许助理持续关注。涉及资金的操作仍要单独确认。</p><div class="note-links"><a href="https://xagentai.medium.com/x-agent-fortune-protocol-from-prediction-market-signals-to-proactive-personal-agents-aa9783072321" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#market-signals" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="支付" id="personal-assistant">
+<article data-rise="" data-topic="支付" id="personal-assistant">
 <a class="post" href="https://xagentai.medium.com/from-agent-payments-to-an-onchain-personal-assistant-f91c5392e584" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-10-15">2026.10.15</time><span>支付</span></div>
 <div class="copy"><h2>从一次付款到持续跟进的链上个人助理</h2><p>订阅即将到期，谁来确认价格、批准付款、检查服务是否续上？以一次续费为例，推演个人助理从收到请求到核实结果的下一阶段架构。</p><div class="original" lang="en">From Agent Payments to an Onchain Personal Assistant</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>付款成功了，服务却没续上</h3><p>如果用户想续订一项服务，助理要先找对账户和订阅，核对新价格、续费周期和收款方。用户确认的那一刻，系统应保存这一组条件，避免后续报价变化时沿用旧授权。</p><p>付款之后还有一次检查。若支付平台已有扣款记录，但服务商尚未更新到期时间，助理应该按原订单继续查询，避免重复付款。这是文中提出的设计方案。</p><div class="note-links"><a href="https://xagentai.medium.com/from-agent-payments-to-an-onchain-personal-assistant-f91c5392e584" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#personal-assistant" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="产品" id="hackathon">
+<article data-rise="" data-topic="产品" id="hackathon">
 <a class="post" href="https://xagentai.medium.com/inside-the-x-agent-hackathon-the-first-primitives-of-the-agent-economy-are-emerging-09aacd6a491f" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-09-23">2026.09.23</time><span>产品 · 技术图解</span></div>
 <div class="copy"><h2>Agent 如何选择工作、拒绝交易和采购服务</h2><p>为三个黑客松参赛项目绘制技术图解，分别拆解接单前的检查、交易的拒绝条件，以及模型选择与成本之间的取舍。</p><div class="original" lang="en">Inside the X-Agent Hackathon: The First Primitives of the Agent Economy Are Emerging</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>把三个项目画成三个决策点</h3><p>在接单场景里，Agent 先估算一个任务需要的工具、时间和成本，再决定是否接下它。交易场景则把注意力放在拒绝条件上，判断有哪些规则即使模型看好机会也不能越过。</p><p>采购模型服务时，选择又变成了在质量和价格之间权衡。三张图分别标出判断所需的输入、决策发生的位置和判断后的动作，方便对照参赛者的设计。</p><div class="note-links"><a href="https://xagentai.medium.com/inside-the-x-agent-hackathon-the-first-primitives-of-the-agent-economy-are-emerging-09aacd6a491f" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#hackathon" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="执行" id="persistent-runtime">
+<article data-rise="" data-topic="执行" id="persistent-runtime">
 <a class="post" href="https://xagentai.medium.com/lessons-from-muse-exploring-a-persistent-runtime-for-x-agent-db08d5ef80e3" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-09-16">2026.09.16</time><span>执行</span></div>
 <div class="copy"><h2>聊天结束后，Agent 怎么接着工作？</h2><p>如果任务要跑上几天，下一次会话需要知道什么？从 Muse 出发，讨论如何分别保存目标、执行记录和产物，以及恢复前该检查哪些权限。</p><div class="original" lang="en">Lessons from Muse: Exploring a Persistent Runtime for X-Agent</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>把下一步留给下一次会话</h3><p>一段对话可能只有几分钟，一个任务却可能持续几天。恢复任务时，系统需要知道目标是什么、哪些步骤已经完成、结果存在哪里，以及还有哪一项在等待外部确认。</p><p>例如上一轮已经生成了文件，下一轮就应当先核对文件版本和权限，再决定能否继续交付。把每次执行和产生的文件关联起来，才能判断哪些工作可以复用，哪些必须重新做。</p><div class="note-links"><a href="https://xagentai.medium.com/lessons-from-muse-exploring-a-persistent-runtime-for-x-agent-db08d5ef80e3" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#persistent-runtime" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="执行" id="agentic-execution">
+<article data-rise="" data-topic="执行" id="agentic-execution">
 <a class="post" href="https://xagentai.medium.com/x-agents-next-beyond-vibe-coding-toward-agentic-execution-beaf960aefe2" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-09-09">2026.09.09</time><span>执行</span></div>
 <div class="copy"><h2>从 Vibe Coding 到 Agentic Execution</h2><p>假设去东京的航班订好了，酒店却没订上。沿着一次旅行预订，看看 Computer Use 和 WebMCP 能做什么，系统又该怎样处理部分成功。</p><div class="original" lang="en">X-Agent’s Next: Beyond Vibe Coding, Toward Agentic Execution</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>订好机票，酒店却没房了</h3><p>Computer Use 让 Agent 能像用户一样操作现有页面。支持 WebMCP 的网站还可以直接声明可以调用哪些能力，以及调用时需要哪些参数。两种方式都能帮它进入预订流程。</p><p>难点在多个服务之间。机票已出票，酒店却没有库存，系统需要保存订单，核对剩余预算，并把替代选项交给用户。此时从头再跑一遍，可能多买一张机票。</p><div class="note-links"><a href="https://xagentai.medium.com/x-agents-next-beyond-vibe-coding-toward-agentic-execution-beaf960aefe2" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#agentic-execution" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="支付" id="xpense">
+<article data-rise="" data-topic="支付" id="xpense">
 <a class="post" href="https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-08-06">2026.08.06</time><span>支付</span></div>
 <div class="copy"><h2>模型已经返回结果，账该怎么算？</h2><p>模型路由决定请求交给谁，结算系统还要回答谁付钱、预留多少、实际用了多少。沿一次请求看 Xpense 如何处理报价、用量与结算。</p><div class="original" lang="en">OpenRouter Is Not Enough: How Xpense Adds a Settlement Runtime to AI Products</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>模型有输出，结算却超时了</h3><p>调用前先按报价预留预算，返回后再按真实用量计算应付金额，释放没用掉的部分。只记模型名称和请求耗时，无法解释用户账单上的数字。</p><p>如果结算响应超时，需要用同一笔请求的记录核对扣费状态。重新生成一次回答会再产生一笔用量。因此模型执行和结算要各自保留进度，恢复时才能只处理尚未完成的部分。</p><div class="note-links"><a href="https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#xpense" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="支付" id="agent-payments">
+<article data-rise="" data-topic="支付" id="agent-payments">
 <a class="post" href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-07-28">2026.07.28</time><span>支付</span></div>
 <div class="copy"><h2>Agent 开始交易，谁来批准这笔钱？</h2><p>当工具返回支付要求时，Agent 如何核对报价和预算？沿着 x402 与 MPP 的请求流程，拆解授权、付款凭证和失败重试各自的职责。</p><div class="original" lang="en">When Agents Start Transacting: X-Agent’s Technical View of 402, MPP, and Agent Payment Architecture</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>一次付费调用要经过哪些判断？</h3><p>工具返回支付要求，客户端先要读懂价格、币种、收款方和有效期。随后由授权规则决定这笔请求是否在用户允许的范围内，超出预算就暂停，等待确认。</p><p>付款后提交凭证，服务方核验再返回结果。如果连接中断，客户端还需要能找到原来的支付记录。协议负责传递要求和凭证，产品负责定义用户究竟同意了什么。</p><div class="note-links"><a href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#agent-payments" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="支付" id="mcp-marketplace">
+<article data-rise="" data-topic="支付" id="mcp-marketplace">
 <a class="post" href="https://xagentai.medium.com/why-x-agent-is-becoming-an-mcp-merchant-on-the-okx-agent-marketplace-e33a61e7c8c8" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-07-22">2026.07.22</time><span>支付</span></div>
 <div class="copy"><h2>把风控能力做成 OKX 市场上的 MCP 服务</h2><p>从一次付费工具调用开始，解释怎样把已有能力封装成 MCP 服务、校验调用者身份，并在网络重试时避免重复计费。</p><div class="original" lang="en">Why X-Agent Is Becoming an MCP Merchant on the OKX Agent Marketplace</div></div><span aria-hidden="true">↗</span>
 </a><details class="reading"><summary>中文笔记</summary><h3>让另一个 Agent 用得上你的工具</h3><p>想让其他 Agent 调用一项风险检查服务，首先要把参数、返回值和失败条件描述清楚，让调用方在付款前就知道工具能回答什么问题。</p><p>收费还引入了新的状态。调用方可能付了钱却没收到返回结果，也可能因超时发来两次相同请求。服务方需要把请求、付款凭证和执行记录对应起来，才能识别重试。</p><div class="note-links"><a href="https://xagentai.medium.com/why-x-agent-is-becoming-an-mcp-merchant-on-the-okx-agent-marketplace-e33a61e7c8c8" rel="noopener" target="_blank">在 Medium 阅读英文原文 <span aria-hidden="true">↗</span></a><button class="share" data-link="https://lessthanno.github.io/zh/blog/#mcp-marketplace" type="button">复制笔记链接</button></div></details>
 </article>
-<article data-topic="执行" id="agent-apps">
+<article data-rise="" data-topic="执行" id="agent-apps">
 <a class="post" href="https://xagentai.medium.com/from-build-to-business-the-agent-application-layer-4863c2656076" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-06-18">2026.06.18</time><span>执行</span></div>
 <div class="copy"><h2>应用生成之后，怎样交给用户持续使用？</h2><p>把生成应用与运行应用分开看。前者要组织工具和界面，后者要持续处理状态、权限、付费与分发。</p><div class="original" lang="en">From Build to Business: The Agent Application Layer</div></div><span aria-hidden="true">↗</span>
@@ -170,18 +170,18 @@
 </article>
 </section>
 <section class="section additional">
-<div class="heading"><h2>项目白皮书 <small lang="en">WHITE PAPER</small></h2></div>
+<div class="heading"><h2 data-compose="">项目白皮书 <small lang="en">WHITE PAPER</small></h2></div>
 <h3><a href="https://docs.uxlink.io/layer/whitepaper/white-paper" rel="noopener" target="_blank">UXLINK White Paper <span aria-hidden="true">↗</span></a></h3>
 <p>参与撰写，介绍熟人社交、链上关系图谱与开发者基础设施。</p>
 </section>
 <section class="section additional">
-<div class="heading"><h2>团队延伸阅读 <small lang="en">X-AGENT AI</small></h2></div>
+<div class="heading"><h2 data-compose="">团队延伸阅读 <small lang="en">X-AGENT AI</small></h2></div>
 <p><a href="https://xagentai.medium.com/an-opc-is-a-stack-not-a-headcount-story-2ae4698a27b0" rel="noopener" target="_blank">An OPC Is a Stack, Not a Headcount Story <span aria-hidden="true">↗</span></a></p><p><a href="https://xagentai.medium.com/x-agent-litepaper-v1-8b693556ac57" rel="noopener" target="_blank">X-Agent Litepaper V1 <span aria-hidden="true">↗</span></a></p><p><a href="https://xagentai.medium.com/the-agentic-economy-why-crypto-becomes-the-default-payment-rail-for-ai-fb7a39357a90" rel="noopener" target="_blank">The Agentic Economy: Why Crypto Becomes the Default Payment Rail for AI <span aria-hidden="true">↗</span></a></p>
 <a class="old" href="/archives/">2015 年博客归档 →</a>
 </section></div>
 <script src="/blog/filter.js"></script>
 </main>
-<footer id="contact"><div class="wrap"><img alt="" class="touch" height="819" loading="lazy" src="/portfolio/contact.webp" width="1921"/><div class="signal"><div><h2><span>聊聊你的<i>项目。</i></span></h2><a class="mail" href="mailto:xiaozihao92@gmail.com">xiaozihao92@gmail.com</a></div><div class="social"><a href="https://github.com/lessthanno" rel="noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a> <a href="https://www.linkedin.com/in/zihao-xiao-59385810a/" rel="noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a> <a download="肖子浩-简历.pdf" href="/zh/resume.pdf">下载简历 ↓</a></div></div>
+<footer id="contact"><div class="wrap"><img alt="" class="touch" data-rise="" height="819" loading="lazy" src="/portfolio/contact.webp" width="1921"/><div class="signal"><div><h2 data-compose=""><span>聊聊你的<i>项目。</i></span></h2><a class="mail" href="mailto:xiaozihao92@gmail.com">xiaozihao92@gmail.com</a></div><div class="social"><a href="https://github.com/lessthanno" rel="noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a> <a href="https://www.linkedin.com/in/zihao-xiao-59385810a/" rel="noopener" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a> <a download="肖子浩-简历.pdf" href="/zh/resume.pdf">下载简历 ↓</a></div></div>
 </div><div class="signoff"><a aria-label="肖子浩" class="brand" href="/zh/"><i>zihao</i>xiao</a><div class="micro">@lessthanno<br/>AI · Frontend · Web3</div><a aria-label="回到顶部" class="return" href="#page" title="回到顶部">↑</a></div></footer>
 </body>
 </html>

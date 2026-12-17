@@ -1,6 +1,6 @@
 # Zihao Xiao · 肖子浩
 
-I lead an AI product team and build the interfaces our customers use.
+I lead an AI product team and built the X-Agent editor that takes an app from a question to a published dashboard.
 
 | Language | Portfolio | Writing | PDF |
 | --- | --- | --- | --- |
@@ -16,7 +16,9 @@ The English homepage lives at `/`. The profile questions open prewritten answers
 
 ## Design and sources
 
-[Digital Anqi](https://digitalanqi.com/) inspired the typography and interactive print. The homepage portrait and the engineering notebook illustration reinterpret the earlier ivory and violet mecha in the style of a Renaissance oil portrait and a pen-and-ink study. Both pieces and the contact illustration are AI-generated. The product screenshots are documented separately below. Select ASCII to render the cover in characters with Canvas. Point or touch to reveal the artwork.
+[Digital Anqi](https://digitalanqi.com/#stages) inspired the oversized typography, character portrait, moving windows and selection effects. The cover reimagines a mechanical knight as a Renaissance portrait. The cover, notebook and contact illustrations are AI-generated. Move the pointer to reveal the painting, hold to widen the lens or select Full color. The animated pointers illustrate three perspectives on my work. They are scripted, as are the profile answers.
+
+The 13-second X-Agent clip is an edited, accelerated excerpt of the public trial. It shows a historical example, not live prices or a benchmark. The demo opens with sound off. Use Escape to return to the page. On larger screens, drag a title bar to rearrange previews and use Reset to restore the layout. Small screens use a fixed grid. All examples and story links are accessible without dragging.
 
 The galleries use actual product interfaces. Select a preview to enlarge it, then use the arrow keys or buttons to browse. The examples document the products at the time of capture.
 

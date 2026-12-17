@@ -12,11 +12,17 @@ GitHub Pages serves this static site from the repository root. To preview locall
 
 The three languages share `site.css`, `blog/filter.js` and `social.js`. Keep article IDs stable when editing translations so shared links and language switching continue to work. Activity entries reflect dated public posts and repositories and are maintained manually.
 
-The English homepage lives at `/`. The profile questions open prewritten answers in the browser. No visitor data is submitted by those buttons.
+## CV and recruiter chat
+
+Read the CV in [English](/cv/), [Chinese](/zh/cv/) or [Japanese](/ja/cv/). The [interview link](https://lessthanno.github.io/#ask) opens the chat immediately. Each CV also supports the same fragment.
+
+Questions are processed in the browser. The router resolves product names and follow-ups, combines explicit topic rules with a multilingual nearest-neighbour classifier, and retrieves reviewed passages and links from `portfolio/chat/`. If a compatible browser language model is already available, it can classify unfamiliar English and Japanese questions into a fixed set of topic IDs. The site never initiates a model download and does not use a hosted chat API. Answers are assembled from the public materials. Unknowns and personal terms can be discussed by email. No question, chat transcript or visitor profile is stored on the site or sent to Zihao.
+
+When updating a role, check all three CVs, the PDF and both `profile.js` and `projects.js` in the chat module. Run `node _tests/interview.mjs` with Node 24 or newer for the conversation checks.
 
 ## Design and sources
 
-[Digital Anqi](https://digitalanqi.com/#stages) inspired the oversized typography, character portrait, moving windows and selection effects. The cover reimagines a mechanical knight as a Renaissance portrait. The cover, notebook and contact illustrations are AI-generated. Move the pointer to reveal the painting, hold to widen the lens or select Full color. The animated pointers illustrate three perspectives on my work. They are scripted, as are the profile answers.
+[Digital Anqi](https://digitalanqi.com/#stages) inspired the oversized typography, character portrait, moving windows and selection effects. The cover reimagines a mechanical knight as a Renaissance portrait. The cover, notebook and contact illustrations are AI-generated. Move the pointer to reveal the painting, and hold to widen the lens. The animated pointers illustrate three perspectives on my work. The résumé layout adapts [its CV](https://digitalanqi.com/cv/) with a focus on results, engineering and team delivery.
 
 The 13-second X-Agent clip is an edited, accelerated excerpt of the public trial. It shows a historical example, not live prices or a benchmark. The demo opens with sound off. Use Escape to return to the page. On larger screens, drag a title bar to rearrange previews and use Reset to restore the layout. Small screens use a fixed grid. All examples and story links are accessible without dragging.
 

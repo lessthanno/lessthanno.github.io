@@ -23,10 +23,10 @@ i{font:italic 500 1.13em/.82 Pen,"Songti SC",YuMincho,serif;letter-spacing:-.045
 i:not(:lang(en)){font-size:1em;font-style:normal;letter-spacing:-.03em}
 ::selection{background:#f0cb97;color:#080b09}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.micro,.credit,.skills,.window,.meta,.update>span,.update time,#earlier dt,.old,.render-mode,.periods,.channels,.switches,.jump,.availability{
+.micro,.credit,.skills,.window,.meta,.update>span,.update time,#earlier dt,.old,.periods,.channels,.switches,.jump,.availability{
  font:500 clamp(11px,.86vw,15px)/1.5 var(--mono);text-transform:uppercase;letter-spacing:.065em
 }
-nav,.menu,.brand,.lang,.actions,.channels,.hero-lower,.render-mode,.availability,.heading,.jump,.credit,.switches,.refs,.filters,.more,.social,.signoff,.choices,.tools,.pages,.periods,.note-links{display:flex;align-items:center}
+nav,.menu,.brand,.lang,.actions,.channels,.hero-lower,.availability,.heading,.jump,.credit,.switches,.refs,.filters,.more,.social,.signoff,.choices,.tools,.pages,.periods,.note-links{display:flex;align-items:center}
 .menu-toggle{display:none;order:2}
 .actions a,.refs a,.choices button,.more>*,.reading button,.periods a,.old,.filters button{border:1px solid #28251fd0;border-radius:36px;padding:11px 18px;font-size:clamp(14px,1vw,19px);font-weight:520;white-space:nowrap}
 .actions a:first-child,.filters button[aria-pressed=true],.choices [aria-expanded=true],.periods [aria-current]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
@@ -270,11 +270,8 @@ nav>.pdf{white-space:nowrap;order:0}
 .actions a{padding:10px 15px;display:flex;align-items:center;gap:8px}
 .actions a span{font-size:.85em}
 .hero-lower{position:absolute;bottom:var(--pad);right:var(--pad);flex-direction:column;gap:16px;align-items:flex-end}
-.available,.render-mode{display:flex;gap:9px;align-items:center;letter-spacing:.025em;text-transform:uppercase}
+.available{display:flex;gap:9px;align-items:center;letter-spacing:.025em;text-transform:uppercase}
 .available:before{content:"";width:7px;height:7px;border-radius:50%;background:#36804d}
-.render-mode{padding:8px 13px;border:1px solid var(--rule);border-radius:50px;background:var(--bg)}
-.render-mode svg{width:12px;color:var(--accent)}
-.render-mode:hover{border-color:var(--accent)}
 .block{border-top:1px solid var(--rule)}
 .micro:before{content:'( '}.micro:after{content:' )'}.signoff .micro:before,.signoff .micro:after{content:none}
 .statement i,.section-title i,.heading i,.case i,.story i{color:var(--accent)}
@@ -379,7 +376,6 @@ footer .signal .micro{color:var(--accent)}
  .hero-copy p{font-size:16px;max-width:none}
  .hero-lower{position:absolute;top:calc(var(--bar) + 8px);right:var(--pad);left:var(--pad);flex-direction:row-reverse;justify-content:space-between;align-items:center;font-size:10px}
  .available{padding:0;background:none}
- .render-mode{padding:4px 9px;gap:5px}
  .actions{gap:7px;margin-top:16px}
  .actions a{font-size:11px;padding:9px 12px}
  .desktop{padding:13px;gap:17px;border-radius:12px;margin-top:26px}
@@ -469,3 +465,6 @@ footer .signal .micro{color:var(--accent)}
  .hero-copy,.hero-lower{bottom:3svh}
 }
 @media(max-width:740px){.expanded .menu{max-height:calc(100dvh - var(--bar));overflow:auto}}
+.nav-cv{display:none}
+nav .pdf[aria-current]{color:var(--accent)}
+@media(max-width:740px){.menu .nav-cv{display:block}}

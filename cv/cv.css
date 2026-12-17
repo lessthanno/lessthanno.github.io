@@ -1,0 +1,54 @@
+.cv-page main{max-width:1460px;margin:auto;padding:clamp(108px,10vw,160px) clamp(30px,6vw,100px) 110px}
+.cv-title{padding-bottom:clamp(38px,4vw,68px)}
+.cv-title h1{font-size:clamp(55px,8.3vw,129px);margin:24px 0 16px;line-height:.97;letter-spacing:-.055em}
+.cv-title h1 i{color:var(--accent);font-family:Pen,serif;font-style:italic}
+.cv-title h1:not(:lang(en)) i{font-size:.7em;display:inline-block}
+.cv-title p{font-size:clamp(19px,1.66vw,25px);letter-spacing:-.02em}
+.cv-title .actions{font:500 13px var(--mono);text-transform:uppercase}
+.cv-title .actions a{font-size:13px;padding:12px 20px}
+.cv-links{display:flex;flex-wrap:wrap;gap:12px 23px;margin-top:22px}
+.cv-links a{font-size:16px;line-height:1.6;letter-spacing:-.012em;border-bottom:1px solid;overflow-wrap:anywhere}
+.cv-row,.cv-end{border-top:1px solid var(--rule);padding:clamp(36px,4vw,64px) 0}
+.cv-row{display:grid;grid-template-columns:1fr 2fr;gap:5vw;align-items:start}
+#profile,.cv-end{border-color:var(--fg)}
+.rail{position:sticky;top:calc(var(--bar) + 25px)}
+.rail h2{font-size:clamp(34px,3.3vw,52px);margin:15px 0}
+.rail p{font:13px/1.8 var(--mono)}
+.rail h2:empty,.rail p:empty{display:none}
+.rail .print{max-width:320px}
+.copy{max-width:710px}
+.copy p,.copy dd{font-size:clamp(17px,1.4vw,21px);line-height:1.56;letter-spacing:-.012em}
+.copy p:not(:lang(en)),.copy dd:not(:lang(en)){line-height:1.8}
+.copy .opening{font-size:clamp(23px,2.05vw,32px);line-height:1.28;letter-spacing:-.025em;margin-bottom:20px}
+.copy .opening:not(:lang(en)){line-height:1.5}
+.copy h3,.copy dt{font:500 13px/1.58 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:var(--accent)}
+.copy h3{margin-bottom:10px}
+.copy div[data-compose]+div{margin-top:30px}
+.copy dl{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:24px 16px;align-items:baseline}
+.cv-end h2{font-size:clamp(36px,5vw,70px)}
+@media(max-width:900px){
+ .cv-page main{padding:104px 6vw 78px}
+ .cv-row{display:block}
+ .rail{position:static;margin-bottom:24px}
+ .rail .print{display:none}
+ .cv-links{gap:9px 16px}
+ .cv-links a{font-size:15px}
+}
+@media(max-width:570px){
+ .cv-title h1:not(:lang(en)){font-size:12vw}
+ .cv-title h1{margin-top:14px}
+ .cv-title p{font-size:16px}
+ .cv-title .actions a{font-size:12px;padding:11px 14px}
+ .copy dl{display:block}
+ .copy dt{margin-bottom:5px}
+ .copy dd+dt{margin-top:18px}
+}
+@media print{
+ .cv-page main{padding:0}
+ .cv-row,.cv-end{padding:14px 0}
+ .rail{position:static}
+ .cv-title h1{font-size:46px}
+ .copy p,.copy dd,.copy .opening{font-size:12pt}
+ .copy div[data-compose],.copy dl{break-inside:avoid}
+ .print,.cv-end,.cv-title .actions{display:none}
+}

@@ -15,7 +15,6 @@ function printPlate(plate) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const primary = plate.classList.contains('sculpture')
-  const mode = primary && document.querySelector('.render-mode')
   const symbols = '  ..::;~-=+!*#%8@'
   const data = document.createElement('canvas')
   const mini = data.getContext('2d', {willReadFrequently:true})
@@ -97,17 +96,6 @@ function printPlate(plate) {
   })
   plate.addEventListener('lostpointercapture',()=>{held=false; reset()})
   plate.classList.add('ascii')
-  if(mode) {
-    const label=mode.querySelector('span'), original=label.textContent
-    mode.hidden=false
-    mode.addEventListener('click',()=>{
-      const active=plate.classList.toggle('ascii')
-      label.textContent=active ? original : mode.dataset.art
-      mode.setAttribute('aria-pressed',String(active))
-      image.style.maskImage=''
-      reset()
-    })
-  }
   image.addEventListener('load',rasterize)
   new ResizeObserver(rasterize).observe(plate)
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;reset()},{rootMargin:'80px'}).observe(plate)

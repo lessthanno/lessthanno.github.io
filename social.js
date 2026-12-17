@@ -25,20 +25,3 @@ for (const button of document.querySelectorAll(".share")) {
     }
   });
 }
-
-const ask = document.querySelector(".ask");
-if (ask) {
-  ask.hidden = false;
-  const buttons = ask.querySelectorAll(".choices button");
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      const expand = button.getAttribute("aria-expanded") === "false";
-      for (const option of buttons) {
-        const selected = expand && button === option;
-        option.setAttribute("aria-expanded", String(selected));
-        document.getElementById(option.getAttribute("aria-controls")).hidden = !selected;
-      }
-      if (expand) ask.scrollIntoView({block: "nearest"});
-    });
-  }
-}

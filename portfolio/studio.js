@@ -1,3 +1,4 @@
+const translate = (en,zh,ja) => ({'zh-CN':zh,ja}[document.documentElement.lang] || en)
 const header = document.querySelector('header')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const limit = (v, lo=0, hi=1) => Math.min(hi,Math.max(lo,v))
@@ -120,6 +121,36 @@ languagePicker.addEventListener('focusout', event => {
 })
 window.addEventListener('pageshow', () => { languagePicker.open = false })
 
+// Show the current chapter as the reader scrolls, without changing browser history.
+const sections = [...document.querySelectorAll('main section[id],#contact')]
+const navLinks = [...header.querySelectorAll('.menu a[href*="#"]')]
+let readingFrame
+function trackReading(){
+  if(readingFrame) return
+  readingFrame=requestAnimationFrame(()=>{
+    readingFrame=0
+    const end=document.documentElement.scrollHeight-innerHeight
+    const ratio=end>0 ? limit(scrollY/end) : 0
+    let current=''
+    for (const el of sections) {
+      if(el.getBoundingClientRect().top <= innerHeight*.32) current=el.id
+    }
+    if(current.startsWith('story-')) current='results'
+    if(ratio>.99 && document.getElementById('contact')) current='contact'
+    header.style.setProperty('--read',String(ratio))
+    for(const link of navLinks){
+      if(link.pathname===location.pathname && link.hash==='#'+current){
+        if(!link.hasAttribute('aria-current')) link.setAttribute('aria-current','location')
+      }else if(link.getAttribute('aria-current')==='location') link.removeAttribute('aria-current')
+    }
+  })
+}
+new ResizeObserver(trackReading).observe(document.body)
+addEventListener('scroll',trackReading,{passive:true})
+addEventListener('resize',trackReading)
+trackReading()
+
+
 const menu = header.querySelector('.menu-toggle')
 function setMenu(open) {
   header.classList.toggle('expanded', open)
@@ -152,11 +183,36 @@ if (viewer?.showModal) {
   const zoom = viewer.querySelector('.zoom')
   const close = viewer.querySelector('.close')
   let current, group
-  function magnify(active) {
+  const pages = viewer.querySelector('.pages')
+  const thumbnails = document.createElement('div')
+  thumbnails.className = 'thumbs'
+  pages.insertBefore(thumbnails, pages.querySelector('.next'))
+  caption.setAttribute('aria-live','polite')
+  const zoomLabel = zoom.textContent
+  const fitLabel = translate('Fit','还原','全体表示')
+  function buildThumbs(){
+    thumbnails.replaceChildren(...group.map((shot, index) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      const preview = shot.querySelector('img').cloneNode()
+      preview.alt = ''
+      button.setAttribute('aria-label',shot.dataset.caption || shot.getAttribute('aria-label') || String(index+1))
+      button.append(preview)
+      button.addEventListener('click', () => show(index))
+      return button
+    }))
+  }
+  function magnify(active, point) {
+    const image = frame.querySelector('img')
+    const rect = frame.getBoundingClientRect()
+    const scale = Math.min(rect.width / (image.naturalWidth || 1), rect.height / (image.naturalHeight || 1))
+    const x = point && image.naturalWidth ? .5 + (point.clientX - rect.left - rect.width/2)/(scale*image.naturalWidth) : .5
+    const y = point && image.naturalHeight ? .5 + (point.clientY - rect.top - rect.height/2)/(scale*image.naturalHeight) : .5
+    zoom.textContent = active ? fitLabel : zoomLabel
     frame.classList.toggle('large', active)
     zoom.setAttribute('aria-pressed', String(active))
-    frame.scrollTop = 0
-    frame.scrollLeft = 0
+    frame.scrollLeft = active ? limit(x)*frame.scrollWidth - frame.clientWidth/2 : 0
+    frame.scrollTop = active ? limit(y)*frame.scrollHeight - frame.clientHeight/2 : 0
   }
   function show(index) {
     current = (index + group.length) % group.length
@@ -166,7 +222,10 @@ if (viewer?.showModal) {
     const image = shot.querySelector('img').cloneNode()
     image.loading = 'eager'
     frame.replaceChildren(image)
-    viewer.querySelector('.pages').hidden = group.length < 2
+    pages.hidden = group.length < 2
+    if (!viewer.open) buildThumbs()
+    Array.from(thumbnails.children).forEach((button,i)=>button.setAttribute('aria-pressed', String(i === current)))
+    if (viewer.open && !reduced.matches) image.animate([{opacity:.45},{opacity:1}],{duration:165})
     magnify(false)
   }
   document.querySelectorAll('.gallery, .repos').forEach(container => {
@@ -176,14 +235,20 @@ if (viewer?.showModal) {
       shots.forEach((shot, i) => { shot.hidden = i !== index })
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
     }
-    const opener=document.querySelector('[data-view="'+container.id.replace('screen-','')+'"]')
-    opener?.addEventListener('click', e=>{
-      e.preventDefault()
-      group=shots
-      show(shots.findIndex(shot=>!shot.hidden))
-      viewer.showModal()
-      close.focus()
-    })
+    const project = container.id.replace('screen-','')
+    const openers = document.querySelectorAll('[data-view="'+project+'"],[data-open-screen="'+project+'"]')
+    for(const opener of openers) {
+      opener.hidden=false
+      opener.setAttribute('aria-haspopup','dialog')
+      opener.addEventListener('click', e=>{
+        if(e.ctrlKey || e.metaKey || e.shiftKey) return
+        e.preventDefault()
+        group=shots
+        show(shots.findIndex(shot=>!shot.hidden))
+        viewer.showModal()
+        close.focus()
+      })
+    }
     if (buttons.length) {
       buttons.forEach((button,i) => button.addEventListener('click', () => select(i)))
       select(Math.max(0, buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true')))
@@ -197,7 +262,27 @@ if (viewer?.showModal) {
       close.focus()
     }))
   })
-  frame.addEventListener('click', () => magnify(!frame.classList.contains('large')))
+  // Keep native scrolling available while a zoomed picture is being explored.
+  let start, ignoreTapUntil = 0
+  frame.addEventListener('touchstart', e=>{
+    start=e.touches.length===1 && !frame.classList.contains('large') ? e.touches[0] : null
+    ignoreTapUntil=0
+  },{passive:true})
+  frame.addEventListener('touchend', e=>{
+    if(!start || e.touches.length) return
+    const dx=e.changedTouches[0].clientX-start.clientX
+    const dy=e.changedTouches[0].clientY-start.clientY
+    start=null
+    if(group.length>1 && Math.abs(dx)>45 && Math.abs(dx)>1.4*Math.abs(dy)){
+      ignoreTapUntil=performance.now()+350
+      show(current+(dx<0?1:-1))
+    }
+  },{passive:true})
+  frame.addEventListener('touchcancel',()=>{start=null})
+  frame.addEventListener('click', event=>{
+    if(performance.now()>=ignoreTapUntil) magnify(!frame.classList.contains('large'),event)
+  })
+
   zoom.addEventListener('click', () => magnify(!frame.classList.contains('large')))
   close.addEventListener('click', () => viewer.close())
   viewer.addEventListener('click', e => { if(e.target === viewer) viewer.close() })
@@ -249,6 +334,44 @@ if(desk) {
   const wide=matchMedia('(min-width:901px)')
   const panes=desk.querySelectorAll('.pane')
   const reset=desk.querySelector('.reset')
+  // A small screen shows a single product. The desktop keeps its movable windows.
+  const galleries=[...desk.querySelectorAll('.gallery')]
+  const picker=document.createElement('div')
+  picker.className='project-picker'
+  picker.setAttribute('role','group')
+  picker.setAttribute('aria-label',translate('Choose a product','选择产品','製品を選択'))
+  const switches=galleries.map(gallery=>{
+    const button=document.createElement('button')
+    button.type='button'
+    button.textContent=gallery.dataset.name
+    button.setAttribute('aria-controls',gallery.id)
+    button.dataset.screen=gallery.id
+    button.addEventListener('click',()=>chooseGallery(gallery))
+    picker.append(button)
+    return button
+  })
+  desk.querySelector('.film').after(picker)
+  let activeGallery
+  function chooseGallery(gallery){
+    activeGallery=gallery
+    galleries.forEach((pane,index)=>{
+      pane.hidden=!wide.matches && pane!==activeGallery
+      switches[index].setAttribute('aria-pressed',String(!wide.matches && pane===activeGallery))
+    })
+    picker.hidden=wide.matches
+    if(!wide.matches && !reduced.matches) gallery.animate([{transform:'translateY(5px)',opacity:.6},{transform:'translateY(0)',opacity:1}],{duration:210})
+  }
+  const targetGallery=()=>galleries.find(item=>'#'+item.id===location.hash)
+  chooseGallery(targetGallery()||galleries[0])
+  wide.addEventListener('change',()=>chooseGallery(activeGallery))
+  window.addEventListener('hashchange',()=>{
+    const target=targetGallery()
+    if(!target)return
+    chooseGallery(target)
+    if(!wide.matches)picker.scrollIntoView({block:'start'})
+  })
+  if(!wide.matches && targetGallery())window.addEventListener('load',()=>picker.scrollIntoView({block:'start'}),{once:true})
+
   let level=1
   function restore() {
     for(const pane of panes) {
@@ -294,12 +417,16 @@ for (const link of languagePicker.querySelectorAll('a')) {
     const selected = document.getElementById(location.hash.slice(1))
     const rect = selected?.getBoundingClientRect()
     const point = innerHeight * .35
-    const current = [...document.querySelectorAll('main section[id], main article[id], #earlier, #contact')].find(node => {
+    const current = [...document.querySelectorAll('main section[id], main .job[id], main article[id], #earlier, #contact')].reverse().find(node => {
       const box = node.getBoundingClientRect()
       return box.top <= point && box.bottom > point
     })
-    const anchor = rect && rect.bottom > 80 && rect.top < innerHeight ? selected : current
-    link.hash = scrollY < 40 || anchor?.id === 'top' ? '' : anchor?.id || ''
+    const gallery = desk?.querySelector('.project-picker button[aria-pressed=true]')
+    const pickerTop = gallery?.getBoundingClientRect().top
+    const visibleProject = current?.id === 'projects' && pickerTop < innerHeight * .6 && gallery.dataset.screen
+    const anchor = rect && rect.height && rect.bottom > 80 && rect.top < innerHeight ? selected : current
+    const focusedCase = current?.classList.contains('job') && selected?.id !== 'stages' && current.id
+    link.hash = scrollY < 40 || anchor?.id === 'top' ? '' : visibleProject || focusedCase || anchor?.id || ''
     languagePicker.open = false
   })
 }
@@ -328,11 +455,11 @@ function setupCompositor() {
     node.classList.remove('waiting')
     if(!visible(node) || reduced.matches || node.matches(':focus-within')) return finish(node)
     const rect=node.getBoundingClientRect()
-    const duration=rect.height>200?500:rect.height>46?333:267
+    const duration=rect.height>200?310:200
     const text=node.querySelector('h3,h2,.lead,dt') || node
     const line=Math.max(16,parseFloat(getComputedStyle(text).lineHeight)||30)
     const rows=Math.max(1,Math.round(text.offsetHeight/line))
-    const typing=limit(text.innerText.length*(rows===1?28:16),240,rows===1?567:1050)
+    const typing=limit(text.innerText.length*(rows===1?15:9),170,rows===1?340:500)
     const start=performance.now()
     const drawStart=duration*.85
     const writeAt=drawStart+147
@@ -352,9 +479,6 @@ function setupCompositor() {
     }
     const outer=part('guide','#a43728')
     const inner=part('guide','#517083')
-    const size=document.createElement('small')
-    size.textContent=Math.round(rect.width)+' × '+Math.round(rect.height)
-    outer.append(size)
     const scan=document.createElement('span')
     scan.className='scan'
     outer.append(scan)
@@ -362,7 +486,7 @@ function setupCompositor() {
     const design=part('collaborator','#517083','DESIGN')
     const builder=part('collaborator writer','#272321','BUILDER')
     for(const item of [outer,inner,layout,design,builder]) item.style.opacity=0
-    job.effects.push(node.animate([{opacity:0},{opacity:1}],{duration:520,delay:duration*.82,fill:'backwards'}))
+    job.effects.push(node.animate([{opacity:0},{opacity:1}],{duration:280,delay:50,fill:'backwards'}))
     if(text!==node || text.matches('h1,h2,h3,p')){
       const frames=[]
       for(let r=0;r<rows;r++){
@@ -415,7 +539,7 @@ function setupCompositor() {
       if(node.hasAttribute('data-rise')) { node.classList.remove('waiting');continue }
       const group=node.closest('section,footer')
       const now=performance.now(), scheduled=Math.max(now,queues.get(group)||0)
-      const delay=Math.min(scheduled-now,740)
+      const delay=Math.min(scheduled-now,180)
       queues.set(group,now+delay+Math.min(entry.boundingClientRect.height>200?375:250,350))
       const job={parts:[],effects:[]}
       jobs.set(node,job)
@@ -423,7 +547,7 @@ function setupCompositor() {
     }
   },{rootMargin:'0px 0px -6% 0px'})
   for(const node of document.querySelectorAll('[data-compose],[data-rise]')){
-    if(node.closest('[hidden]') || node.matches('.blog-title h1,.journal .desk') || node.getBoundingClientRect().top<innerHeight*.55) continue
+    if(node.closest('[hidden],.numbers,.spread') || node.matches('.blog-title h1,.journal .desk') || node.getBoundingClientRect().top<innerHeight*.55) continue
     node.classList.add('waiting')
     watch.observe(node)
   }

@@ -67,4 +67,12 @@ assert.equal(classify('採用する理由'),'hire')
 assert.equal(classify('academic background'),'education')
 assert.equal(classify('他怎么带队'),'leadership')
 assert.equal(classify('優先順位'),'leadership')
+for(const [i,question] of ['How does he lead his team?', '他怎么带团队？','チームをどう率いていますか？'].entries()){
+ const tavi = await check('Tavi','overview',undefined,i)
+ const leader = await check(question,'leadership',tavi,i)
+ const followUp = await check(['What was the challenge?', '技术难点是什么？','技術的な課題は？'][i],'tech',leader,i)
+ assert.deepEqual(followUp.ids,['tavi'])
+ const reset = await check(['Which projects?', '做过哪些项目？','代表作は？'][i],'projects',followUp,i)
+ assert.deepEqual(reset.activeProjects,[])
+}
 console.log('PASS multilingual routing, context, evidence, comparisons, boundaries and local classifier')

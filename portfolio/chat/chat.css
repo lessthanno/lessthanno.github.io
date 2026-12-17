@@ -93,3 +93,8 @@
  .composer{padding-top:6px}
 }
 @media print{.ask-float,.interview[open]{display:none}}
+
+.chat-project{display:flex;align-items:center;gap:14px;flex-basis:100%;font-size:15px}
+.chat-project .change-project{min-height:34px;color:var(--accent);border:0;padding:6px 0}
+.chat-project .change-project:hover{text-decoration:underline}
+@media(max-width:375px){.ask-float svg{display:none}}

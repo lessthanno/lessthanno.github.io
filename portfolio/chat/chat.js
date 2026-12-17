@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js?v=lead'
+import {answer,names} from './agent.js?v=flow4'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]
@@ -87,10 +87,15 @@ function element(tag,cls,text){
  return node
 }
 let state,job
+const defaultLabel = floating.lastChild.textContent
+const resumeLabel = local('Continue chat','继续问','続けて質問')
+function setLabel(hasChat) {
+ floating.lastChild.textContent = hasChat ? resumeLabel : defaultLabel
+}
 function suggest(){
  const lang=state?.lang??language
  let next=['value','hire','judgment','leadership']
- if(state?.ids.length)next=['role','tech','impact','overview'].filter(key=>key!==state.topic).slice(0,3)
+ if(state?.activeProjects?.length)next=['role','tech','impact','overview'].filter(key=>key!==state.topic).slice(0,3)
  else if(state?.topic==='hire')next=['judgment','xagent','skills']
  else if(state?.topic==='judgment')next=['xerpa','projects','leadership']
  else if(state?.topic==='impact')next=['xerpa','recovery','contact']
@@ -100,10 +105,34 @@ function suggest(){
  const options=state?.topic==='projects'?Object.values(names).map(n=>[n,n,n]):next.map(k=>questions[k])
  prompts.lang=['en','zh-CN','ja'][lang]
  prompts.replaceChildren(...options.map(words=>{
+   const product=state?.activeProjects?.length===1 ? names[state.activeProjects[0]] : ''
    const button=element('button','prompt',words[lang])
+   if(product)button.setAttribute('aria-label',product+' · '+words[lang])
    button.addEventListener('click',()=>ask(words[lang]))
    return button
  }))
+ if(state?.activeProjects?.length===1){
+   const active=state.activeProjects[0]
+   const context=element('div','chat-project','')
+   context.append(element('strong','',names[active]))
+   const change=element('button','change-project',['Switch project','换项目','製品を変更'][lang]+' ↗')
+   change.type='button'
+   change.onclick=()=>{
+     const alternatives=Object.entries(names).filter(([key])=>key!==active)
+     prompts.replaceChildren(...alternatives.map(([,name])=>{
+       const choice=element('button','prompt',name)
+       choice.onclick=()=>ask(['What about '+name+'?', '那 '+name+' 呢？', name+'は？'][lang])
+       return choice
+     }))
+     const back=element('button','prompt',['Back','返回','戻る'][lang])
+     back.onclick=()=>{suggest();prompts.querySelector('button').focus()}
+     prompts.append(back)
+     prompts.querySelector('button').focus()
+   }
+   context.append(change)
+   prompts.prepend(context)
+ }
+
 }
 function response(result){
  const block=element('div','response','')
@@ -119,13 +148,17 @@ function response(result){
      link.addEventListener('click',e=>{
        if(e.metaKey||e.ctrlKey||e.shiftKey)return
        e.preventDefault()
-       modal.close()
-       if(id==='demo')document.querySelector('.hero-copy [data-play]').click()
-       else{
-         if(id==='earlier')document.querySelector('#earlier').open=true
-         location.hash=href
-         document.querySelector(href).scrollIntoView({block:'start'})
+       const preview = id==='demo' ? document.querySelector('.hero-copy [data-play]') :
+         id.startsWith('screen-') ? document.querySelector('[data-view="'+id.slice(7)+'"]') : null
+       if(preview){
+         // Native dialogs stack. The answer and its scroll position stay in place.
+         preview.click()
+         return
        }
+       modal.close()
+       if(id==='earlier')document.querySelector('#earlier').open=true
+       location.hash=href
+       document.querySelector(href).scrollIntoView({block:'start'})
      })
    }else{
      if(!href.startsWith('#') && !href.startsWith('mailto:'))link.target='_blank'
@@ -149,6 +182,7 @@ async function ask(value){
  const pending=element('div','chat-pending',local('Checking the portfolio…','正在查阅作品集…','資料を確認中…'))
  log.append(query,pending)
  welcome.hidden=true
+ setLabel(true)
  clear.hidden=false
  prompts.replaceChildren()
  input.value=''
@@ -185,6 +219,7 @@ clear.onclick=()=>{
  job=null;state=undefined
  log.replaceChildren()
  input.value=''
+ setLabel(false)
  clear.hidden=true
  welcome.hidden=false
  suggest()
@@ -232,6 +267,11 @@ for(const link of document.querySelectorAll('[data-question]')){
  link.addEventListener('click',event=>{
   event.preventDefault()
   openChat()
+  const last=log.lastElementChild
+  if(last?.classList.contains('response') && last.previousElementSibling?.textContent===link.dataset.question){
+    last.previousElementSibling.scrollIntoView({block:'start'})
+    return
+  }
   ask(link.dataset.question)
  })
 }

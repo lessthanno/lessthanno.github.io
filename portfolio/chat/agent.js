@@ -50,7 +50,7 @@ export async function answer(input,previous={},language=0,signal){
  const found=Object.keys(entities).filter(key=>entities[key].test(text))
  const rest=found.reduce((value,k)=>value.replace(entities[k],''),text).trim()
  const follow=more.test(rest)
- const context=found.length?found:[...(previous.ids||[])]
+ const context=found.length?found:[...(previous.activeProjects || previous.ids || [])]
  let topic=routes.find(([,pattern])=>pattern.test(rest))?.[0]
  if(!topic && /web3|区块链|blockchain/.test(rest)&&!found.length){context.splice(0,context.length,'uxlink');topic='role'}
  if(!topic && /能否预约|联系|约聊|发邮件|面接したい/.test(rest))topic='contact'
@@ -118,5 +118,8 @@ export async function answer(input,previous={},language=0,signal){
    if(topic==='education'||topic==='early')sources.push('resume')
    if(topic==='leadership'&&/技术能力|技术栈|前端|technical skills|tech stack/.test(rest))addProfile('skills')
  }
- return {lang,topic,ids:topic==='unknown'?(previous.ids||[]):topic==='tools'?['x-agent']:ids,facts,sources:unique(sources)}
+ // A question about the team does not end a conversation about one product.
+ const activeProjects = topic==='tools' ? ['x-agent'] : ids.length ? ids :
+   ['leadership','skills','unknown'].includes(topic) ? (previous.activeProjects || previous.ids || []) : []
+ return {lang,topic,activeProjects,ids:topic==='unknown'?(previous.ids||[]):topic==='tools'?['x-agent']:ids,facts,sources:unique(sources)}
 }

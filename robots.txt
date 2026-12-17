@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://lessthanno.github.io/sitemap.xml
+Sitemap: https://lessthanno.github.io/sitemap.txt

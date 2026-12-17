@@ -16,7 +16,7 @@ The English homepage lives at `/`. The profile questions open prewritten answers
 
 ## Design and sources
 
-[Digital Anqi](https://digitalanqi.com/) inspired the typography and interactive print. The cover, manuscript and contact illustrations are original AI-generated artwork inspired by Renaissance sculpture and robotics. Select ASCII to render the cover in characters with Canvas. Point or touch to reveal the artwork.
+[Digital Anqi](https://digitalanqi.com/) inspired the typography and interactive print. The homepage portrait and the engineering notebook illustration reinterpret the earlier ivory and violet mecha in the style of a Renaissance oil portrait and a pen-and-ink study. Both pieces and the contact illustration are AI-generated. The product screenshots are documented separately below. Select ASCII to render the cover in characters with Canvas. Point or touch to reveal the artwork.
 
 The galleries use actual product interfaces. Select a preview to enlarge it, then use the arrow keys or buttons to browse. The examples document the products at the time of capture.
 

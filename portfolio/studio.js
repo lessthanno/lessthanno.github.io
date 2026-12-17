@@ -64,7 +64,7 @@ function printPlate(plate) {
         const strength = clamp((1-luma)/1.07)
         const tone = alpha/255
         if (tone<.015) continue
-        ink.fillStyle='#090b0b'
+        ink.fillStyle='#100d12'
         ink.fillRect(x,y,cw+.23,ch+.23)
         ink.fillStyle='rgba('+[red*1.3+12,green*1.36+14,blue*1.38+10,tone].join(',')+')'
         ink.fillText(glyphs[Math.floor(Math.pow(1-strength,.66)*(glyphs.length-1))],x+cw/2,y+ch*.54)

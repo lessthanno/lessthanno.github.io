@@ -431,140 +431,177 @@ for (const link of languagePicker.querySelectorAll('a')) {
   })
 }
 
-// Frame the actual DOM text. Copying, links and assistive reading never depend on animation.
-function setupCompositor() {
-  if(reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return
+// Draw over real, selectable text. Never hide content in the unloaded page.
+function setupCompositor(){
+  if (!window.IntersectionObserver || !Element.prototype.animate || reduced.matches) return
   const surface = document.createElement('div')
   surface.className='composition'
   surface.setAttribute('aria-hidden','true')
   document.body.append(surface)
-  const jobs=new Map()
-  const queues=new Map()
-  const visible=node=>node.getBoundingClientRect().bottom>0 && node.getBoundingClientRect().top<innerHeight
-  function finish(node) {
-    node.classList.remove('waiting')
-    const job=jobs.get(node)
-    if(!job) return
-    clearTimeout(job.timer)
-    cancelAnimationFrame(job.frame)
-    job.effects.forEach(a=>a.cancel())
-    job.parts.forEach(el=>el.remove())
-    jobs.delete(node)
-  }
-  function compose(node,job) {
-    node.classList.remove('waiting')
-    if(!visible(node) || reduced.matches || node.matches(':focus-within')) return finish(node)
-    const rect=node.getBoundingClientRect()
-    const duration=rect.height>200?310:200
-    const text=node.querySelector('h3,h2,.lead,dt') || node
-    const line=Math.max(16,parseFloat(getComputedStyle(text).lineHeight)||30)
-    const rows=Math.max(1,Math.round(text.offsetHeight/line))
-    const typing=limit(text.innerText.length*(rows===1?15:9),170,rows===1?340:500)
-    const start=performance.now()
-    const drawStart=duration*.85
-    const writeAt=drawStart+147
-    const total=writeAt+typing+420
-    function part(cls,color,word='') {
-      const item=document.createElement('div')
-      item.className=cls
-      item.textContent=word
-      if(word) item.style.background=color
-      else {
-        item.style.color=color
-        for(let i=0;i<4;i++) item.append(document.createElement('b'))
-      }
-      surface.append(item)
-      job.parts.push(item)
-      return item
+  const active=new Map()
+  const ease=t=>1-(1-limit(t))**3
+  const compact=matchMedia('(max-width:740px)')
+  const layers=[['PRODUCT','#9b3224'],['DESIGN','#315773'],['BUILDER','#24231f']].map(([label,color])=>{
+    const cursor=document.createElement('span')
+    cursor.className='collaborator'
+    cursor.style.background=color
+    cursor.textContent=label
+    cursor.style.opacity='0'
+    surface.append(cursor)
+    return {cursor,x:0,y:0}
+  })
+  let tracing,frame
+  function finish(node){
+    const item=active.get(node)
+    if(!item)return
+    item.animations.forEach(animation=>animation.cancel())
+    active.delete(node)
+    if(tracing?.node===node){
+      tracing.guide.remove()
+      tracing=null
+      layers.forEach(({cursor})=>cursor.style.opacity='0')
     }
-    const outer=part('guide','#a43728')
-    const inner=part('guide','#517083')
-    const scan=document.createElement('span')
-    scan.className='scan'
-    outer.append(scan)
-    const layout=part('collaborator','#a43728','PRODUCT')
-    const design=part('collaborator','#517083','DESIGN')
-    const builder=part('collaborator writer','#272321','BUILDER')
-    for(const item of [outer,inner,layout,design,builder]) item.style.opacity=0
-    job.effects.push(node.animate([{opacity:0},{opacity:1}],{duration:280,delay:50,fill:'backwards'}))
-    if(text!==node || text.matches('h1,h2,h3,p')){
-      const frames=[]
-      for(let r=0;r<rows;r++){
-        for(const x of [0,100]){
-          const a=100*r/rows,b=100*(r+1)/rows
-          frames.push({clipPath:'polygon(0 0,100% 0,100% '+a+'%,'+x+'% '+a+'%,'+x+'% '+b+'%,0 '+b+'%)',offset:(r+x/100)/rows})
+  }
+  function draw(now){
+    frame=0
+    if(!tracing)return
+    const {node,guide,start,duration,rows}=tracing
+    const time=now-start
+    const rect=node.getBoundingClientRect()
+    const end=duration+390
+    if(time>end || rect.bottom<0 || rect.top>innerHeight || document.hidden){
+      finish(node)
+      return
+    }
+    const w=rect.width+12, h=rect.height+10
+    const left=rect.left-6, top=rect.top-5
+    const open=ease(time/325)
+    const fade=limit((end-time)/250)
+    guide.style.cssText='transform:translate3d('+left+'px,'+top+'px,0);width:'+w*open+'px;height:'+h*open+'px;opacity:'+fade
+    const line=limit((time-165)/duration)*rows
+    const row=Math.min(rows-1,Math.floor(line))
+    const points=[[left+w*open,top-39],[left+w*(1-ease((time-55)/360)),top-39],[left+w*(line-row),top+h*(row+.4)/rows]]
+    if(time>duration+130)points[2][1]=top+h-39
+    layers.forEach((layer,i)=>{
+      if(compact.matches && i===1)return
+      const {cursor}=layer
+      const pos=points[i]
+      const toX=limit(pos[0]+9,16,innerWidth-76)
+      const toY=limit(pos[1]+12,78,innerHeight-26)
+      if(!layer.x || now-layer.last>450){
+        layer.x=toX+(i===1?-72:45)
+        layer.y=toY+52
+      }
+      const follow=limit((now-(layer.last||now-16))/(i===2?40:70))
+      layer.last=now
+      layer.x+=(toX-layer.x)*follow
+      layer.y+=(toY-layer.y)*follow
+      cursor.style.transform='translate3d('+layer.x+'px,'+layer.y+'px,0)'
+      cursor.style.opacity=limit((time-i*63)/120)*fade*(i===2?limit((duration+200-time)/135):1)
+    })
+    frame=requestAnimationFrame(draw)
+  }
+  function compose(node,delay){
+    const rect=node.getBoundingClientRect()
+    if(!rect.width||rect.top<76||node.matches(':focus-within')||node.closest(':target,.filters'))return
+    const animations=[]
+    const rise=(el,distance,ms,wait)=>animations.push(el.animate([
+      {opacity:.22,translate:'0 '+distance+'px'}, {opacity:1,translate:'0 0'}
+    ],{duration:ms,delay:wait,fill:'backwards',easing:'cubic-bezier(.18,.76,.24,1)'}))
+    const feature=node.matches('h2,h3,.lead')
+    if(feature&&!tracing){
+      const lineHeight=parseFloat(getComputedStyle(node).lineHeight)||rect.height
+      const rows=limit(Math.round(rect.height/lineHeight),1,5)
+      const duration=limit(node.innerText.length*13,380,780)
+      const guide=document.createElement('div')
+      guide.className='guide'
+      guide.append(...Array.from({length:4},()=>document.createElement('b')))
+      surface.append(guide)
+      tracing={node,guide,start:performance.now(),duration,rows}
+      const clips=[]
+      for(let i=0;i<rows;i++){
+        for(const edge of [0,100]){
+          const y=i/rows*100, bottom=(i+1)/rows*100
+          clips.push({clipPath:'polygon(-4% -12%,104% -12%,104% '+y+'%,'+edge+'% '+y+'%,'+edge+'% '+bottom+'%,-4% '+bottom+'%)',offset:(i+edge/100)/rows})
         }
       }
-      job.effects.push(text.animate(frames,{duration:typing,delay:writeAt,fill:'backwards'}))
+      animations.push(node.animate(clips,{delay:165,duration,easing:'linear',fill:'backwards'}))
+      frame=requestAnimationFrame(draw)
+    }else{
+      rise(node,feature?15:10,feature?435:340,delay)
     }
-    const place=(el,x,y)=>{
-      if(el.classList.contains('collaborator')) x=limit(x,14,innerWidth-78)
-      el.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'
-    }
-    const frame=(el,b,p,pad)=>{
-      place(el,b.left-pad,b.top-pad)
-      el.style.width=(b.width+2*pad)*p+'px'
-      el.style.height=(b.height+2*pad)*p+'px'
-    }
-    function tick(now) {
-      const elapsed=now-start, b=node.getBoundingClientRect()
-      if(elapsed>=total || b.bottom<0 || b.top>innerHeight || reduced.matches) return finish(node)
-      const t=text.getBoundingClientRect()
-      const out=limit(elapsed/duration), inside=limit((elapsed-drawStart)/147), progress=limit((elapsed-writeAt)/typing)
-      const fade=limit((total-elapsed)/300)
-      outer.style.opacity=.78*fade
-      frame(outer,b,out,5)
-      const approach=100*Math.pow(1-out,3)
-      place(layout,b.left+b.width*out+10-approach,b.top+b.height*out+12+approach)
-      layout.style.opacity=limit(elapsed/140)*fade
-      scan.style.opacity=out===1?limit(1-(elapsed-duration)/213):0
-      scan.style.top=100*limit((elapsed-duration)/213)+'%'
-      inner.style.opacity=inside*.66*fade
-      frame(inner,t,inside,1)
-      design.style.opacity=inside*fade
-      place(design,t.left+t.width*inside+8,t.top-12)
-      builder.style.opacity=limit((elapsed-writeAt)/120)*fade
-      const row=Math.min(rows-1,Math.floor(progress*rows))
-      place(builder,t.left+(progress*rows-row)*t.width+8,t.top+line*(row+.6))
-      job.frame=requestAnimationFrame(tick)
-    }
-    job.frame=requestAnimationFrame(tick)
+    const item={animations}
+    active.set(node,item)
+    if(tracing?.node!==node) animations[0].onfinish=()=>finish(node)
   }
   const watch=new IntersectionObserver(entries=>{
+    let count=0
     for(const entry of entries){
-      if(!entry.isIntersecting) continue
       const node=entry.target
+      if(!entry.isIntersecting)continue
       watch.unobserve(node)
-      if(!node.classList.contains('waiting')) continue
-      if(node.hasAttribute('data-rise')) { node.classList.remove('waiting');continue }
-      const group=node.closest('section,footer')
-      const now=performance.now(), scheduled=Math.max(now,queues.get(group)||0)
-      const delay=Math.min(scheduled-now,180)
-      queues.set(group,now+delay+Math.min(entry.boundingClientRect.height>200?375:250,350))
-      const job={parts:[],effects:[]}
-      jobs.set(node,job)
-      job.timer=setTimeout(()=>compose(node,job),delay)
+      if(reduced.matches||document.hidden||document.querySelector('dialog[open]')) continue
+      compose(node,[0,75,128,165][Math.min(count++,3)])
     }
-  },{rootMargin:'0px 0px -6% 0px'})
-  for(const node of document.querySelectorAll('[data-compose],[data-rise]')){
-    if(node.closest('[hidden],.numbers,.spread') || node.matches('.blog-title h1,.journal .desk') || node.getBoundingClientRect().top<innerHeight*.55) continue
-    node.classList.add('waiting')
+  },{rootMargin:'0px 0px -5% 0px'})
+  const selectors=[
+    '.bio .lead','.statement','.numbers>div','.feature h2','.feature .print','.feature .story p',
+    '.section-title','.desktop','.spread .print','.spread h3','.heading h2','.repos article',
+    '.job .case h3','.job .credit time','.entries article h2','.entries article .meta','.invitation h2','#earlier dl','.signal h2',
+    '.cv-row .copy h3','.cv-row .rail h2','.cv-row .copy dl','.journal .additional h2','.touch'
+  ]
+  for(const node of document.querySelectorAll(selectors.join(','))){
+    if(!node.closest('[hidden]')&&node.getBoundingClientRect().top<innerHeight*.55)continue
     watch.observe(node)
   }
-  function expose(e) {
-    const node=e.target.closest('[data-compose],[data-rise]')
-    if(node)finish(node)
+  function interrupt(event){
+    for(const node of active.keys())if(node.contains(event.target))finish(node)
   }
-  document.addEventListener('focusin',expose)
-  document.addEventListener('pointerdown',expose)
-  reduced.addEventListener('change',()=>{
-    if(!reduced.matches)return
-    watch.disconnect()
-    document.querySelectorAll('.waiting').forEach(finish)
-    jobs.forEach((job,node)=>finish(node))
-  })
+  document.addEventListener('pointerdown',interrupt,true)
+  document.addEventListener('focusin',interrupt,true)
+  function stop(){
+    for(const node of active.keys())finish(node)
+    cancelAnimationFrame(frame)
+  }
+  document.addEventListener('visibilitychange',stop)
+  window.addEventListener('beforeprint',stop)
+  window.addEventListener('hashchange',stop)
+  reduced.addEventListener('change',()=>{if(reduced.matches){watch.disconnect();stop()}})
 }
 setupCompositor()
+
+// The artwork and name travel at different speeds. Native scrolling stays in control.
+function setupArtwork(){
+  const cover=document.querySelector('.cover')
+  const projects=document.querySelectorAll('.job')
+  const fine=matchMedia('(hover:hover) and (pointer:fine)')
+  let raf=0
+  function paint(){
+    raf=0
+    const distance=limit(scrollY,0,innerHeight)
+    cover.style.setProperty('--drift', reduced.matches?'0px':distance*.145+'px')
+  }
+  function scroll(){if (!raf) raf=requestAnimationFrame(paint)}
+  if(cover){
+    paint()
+    window.addEventListener('scroll',scroll,{passive:true})
+    reduced.addEventListener('change',paint)
+  }
+  for(const project of projects){
+    const preview=project.querySelector('.case-preview')
+    if(!preview)continue
+    project.addEventListener('pointermove',event=>{
+      if(reduced.matches||!fine.matches||event.pointerType==='touch')return
+      const r=project.getBoundingClientRect()
+      const dx=(event.clientX-r.left)/r.width-.5
+      const dy=(event.clientY-r.top)/r.height-.5
+      preview.style.setProperty('--angle',dx*5+'deg')
+      preview.style.setProperty('--offset',dy*24+'px')
+    })
+    project.addEventListener('pointerleave',()=>{preview.style.removeProperty('--angle');preview.style.removeProperty('--offset')})
+  }
+}
+setupArtwork()
 
 for (const link of document.querySelectorAll('[data-preview]')) {
   const shot = document.querySelector('#screen-' + link.dataset.preview + ' .shot[href="' + link.getAttribute('href') + '"]')

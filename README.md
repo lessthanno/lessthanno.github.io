@@ -1,12 +1,12 @@
 # Zihao Xiao · 肖子浩
 
-As an AI Product & Engineering Lead, I help teams serve more customers with less manual work. I set product direction, lead delivery and write core code.
+I’m an AI Agent Tech Lead working with a product and engineering team of about 20. At X-Agent, I helped customers build, preview and publish an app without waiting for a developer to make every change. My work also includes Tavi, XerpaAI and UXLINK.
 
-| Language | Portfolio | Writing | PDF |
+| Language | Portfolio | Writing | CV & PDF |
 | --- | --- | --- | --- |
-| English | [Profile](https://lessthanno.github.io/) | [Writing](https://lessthanno.github.io/blog/) | [Résumé](https://lessthanno.github.io/resume.pdf) |
-| 中文 | [个人主页](https://lessthanno.github.io/zh/) | [技术博客](https://lessthanno.github.io/zh/blog/) | [简历](https://lessthanno.github.io/zh/resume.pdf) |
-| 日本語 | [プロフィール](https://lessthanno.github.io/ja/) | [技術ブログ](https://lessthanno.github.io/ja/blog/) | [職務経歴書](https://lessthanno.github.io/ja/resume.pdf) |
+| English | [Profile](https://lessthanno.github.io/) | [Writing](https://lessthanno.github.io/blog/) | [CV](https://lessthanno.github.io/cv/) · [Résumé PDF](https://lessthanno.github.io/resume.pdf) |
+| 中文 | [个人主页](https://lessthanno.github.io/zh/) | [技术博客](https://lessthanno.github.io/zh/blog/) | [在线简历](https://lessthanno.github.io/zh/cv/) · [简历 PDF](https://lessthanno.github.io/zh/resume.pdf) |
+| 日本語 | [プロフィール](https://lessthanno.github.io/ja/) | [技術ブログ](https://lessthanno.github.io/ja/blog/) | [職務経歴書](https://lessthanno.github.io/ja/cv/) · [PDF](https://lessthanno.github.io/ja/resume.pdf) |
 
 GitHub Pages serves this static site from the repository root. To preview locally, run `python3 -m http.server 8000` and visit http://localhost:8000/.
 

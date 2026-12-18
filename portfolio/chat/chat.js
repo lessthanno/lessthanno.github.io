@@ -193,6 +193,7 @@ async function ask(value){
    const result=await answer(question,state,language,task.signal)
    if(job!==task)return
    pending.replaceWith(response(result))
+   document.dispatchEvent(new Event('portfolio-answer'))
    state=result
    suggest()
  }catch{

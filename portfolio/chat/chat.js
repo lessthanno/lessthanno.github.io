@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js?v=flow4'
+import {answer,names} from './agent.js?v=analytics1'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]

@@ -76,3 +76,9 @@ for(const [i,question] of ['How does he lead his team?', '他怎么带团队？'
  assert.deepEqual(reset.activeProjects,[])
 }
 console.log('PASS multilingual routing, context, evidence, comparisons, boundaries and local classifier')
+
+for(const [language, question] of ['What data analysis has he done?', '他做过数据分析吗？', 'データ分析の経験は？'].entries()){
+  const result = await check(question,'role',undefined,language)
+  assert(result.sources.includes('xerpaai'))
+  assert.match(result.facts[0], /content rankings|内容排名|記事の順位/)
+}

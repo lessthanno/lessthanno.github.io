@@ -22,7 +22,12 @@
     button.hidden=false
     button.setAttribute('aria-live','polite')
     button.addEventListener('click',async()=>{
-      const url=button.dataset.link||host
+      const target=new URL(button.dataset.link||host,location.href)
+      if(target.origin===location.origin){
+        target.searchParams.set('utm_source','share')
+        target.searchParams.set('utm_medium','link')
+      }
+      const url=target.href
       if(navigator.share&&!button.closest('article')){
         try{
           await navigator.share({title:button.dataset.title||document.title,url})

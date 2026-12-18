@@ -1,5 +1,5 @@
 import {classify,resolveTopic} from './intent.js?v=lead'
-import projects from './projects.js?v=lead'
+import projects from './projects.js?v=analytics1'
 import {profile} from './profile.js?v=lead'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
@@ -52,6 +52,10 @@ export async function answer(input,previous={},language=0,signal){
  const follow=more.test(rest)
  const context=found.length?found:[...(previous.activeProjects || previous.ids || [])]
  let topic=routes.find(([,pattern])=>pattern.test(rest))?.[0]
+ if(/数据分析|关键词监控|内容排名|data analys[ie]s|(?:product|growth|content|marketing|data) analytics|データ分析/.test(text) && (!found.length || found[0]==='xerpaai')){
+   context.splice(0,context.length,'xerpaai')
+   topic='role'
+ }
  if(!topic && /web3|区块链|blockchain/.test(rest)&&!found.length){context.splice(0,context.length,'uxlink');topic='role'}
  if(!topic && /能否预约|联系|约聊|发邮件|面接したい/.test(rest))topic='contact'
  if(!topic && /沙箱|sandbox|サンドボックス|投票权|e2b|询价|报价|swap quote/.test(text))topic='tech'

@@ -74,6 +74,7 @@ text = Path("sitemap.txt").read_text().splitlines()
 assert len(xml) == len(text) == len(EXPECTED)
 assert {u.findtext("{*}loc") for u in xml} == set(text) == EXPECTED
 titles = set()
+profile_links = Page(Path("index.html").read_text()).graph["mainEntity"]["sameAs"]
 for node in xml:
     url = node.findtext("{*}loc")
     for agent in ("Googlebot", "bingbot", "OAI-SearchBot"):
@@ -103,11 +104,14 @@ for node in xml:
     titles.add(d["name"])
     person = d["author"] if section == "blog/" else d["mainEntity"]
     assert person["@id"] == PERSON and "Haozi" in person["alternateName"]
+    assert person["jobTitle"] == "AI Agent Tech Lead" and person["name"] == "Zihao Xiao", url
+    assert set(person["sameAs"]) == set(profile_links), url
+    assert "Haozi" in html.split("<body")[1], url
     if not section:
         refs = {l["href"] for l in page.links if l.get("class") == "code-proof"}
         assert len(refs) == 4 and all(re.search(r"/commit/[0-9a-f]{40}$", r) for r in refs)
         assert refs == {e["hasPart"][0]["url"] for e in d["mentions"] if "hasPart" in e}
-        assert "Haozi" in html.split("<body")[1]
+        assert "Zihao Xiao (Haozi) · 肖子浩" in html.split("<body")[1]
 assert len(titles) == len(EXPECTED)
 print("PASS two sitemaps, crawlers, localized metadata, identity and code links")
 if options.live:

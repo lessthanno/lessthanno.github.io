@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js?v=analytics1'
+import {answer,names} from './agent.js?v=identity21'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]
@@ -14,9 +14,9 @@ const reset=local('Clear chat','清空对话','会話を消去')
 const send=local('Send question','发送问题','送信')
 const label=local('Ask about his work…','输入你想问的问题…','仕事について質問する…')
 const title=local('Ask about <i>Zihao.</i>','想了解<i>肖子浩</i>？','<i>肖子浩</i>について')
-const lead=local('As an AI Product & Engineering Lead, Zihao turns repetitive work into products a team can use every day.',
- '肖子浩是 AI 产品与技术负责人。他把团队每天重复的手工操作变成可复用的产品。',
- 'AIプロダクト・開発責任者として、日々の手作業をチームで使えるプロダクトに変えます。')
+const lead=local('As an AI Agent Tech Lead, Zihao turns repetitive work into products a team can use every day.',
+ '肖子浩是 AI Agent 技术负责人。他把团队每天重复的手工操作变成可复用的产品。',
+ 'AIエージェント開発テックリードとして、日々の手作業をチームで使えるプロダクトに変えます。')
 const assistant=['Zihao’s AI assistant','肖子浩的 AI 助手','肖子浩のAI']
 // Only authored UI strings are templated. Questions and answers use textContent.
 modal.innerHTML=`

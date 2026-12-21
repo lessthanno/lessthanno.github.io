@@ -29,7 +29,7 @@ for (const [lang,question] of ['What business value does he bring?', '他能带�
  assert.match(facts[0], [/reader feedback/,/读者反馈/,/読者の反応/][lang])
  assert.match(facts[0], /X-Agent/)
 }
-for (const [lang,title] of ['AI Product & Engineering Lead', 'AI 产品与技术负责人', 'AIプロダクト・開発責任者'].entries()){
+for (const [lang,title] of ['AI Agent Tech Lead', 'AI Agent 技术负责人', 'AIエージェント開発テックリード'].entries()){
  const intro=await check(['Who is Zihao?', '肖子浩是谁？', '自己紹介をお願いします'][lang], 'intro', undefined, lang)
  const fit=await check(['What role is he looking for?', '他想找什么职位？', '希望職種は？'][lang], 'fit', intro, lang)
  assert(intro.facts[0].includes(title) && fit.facts[0].includes(title))

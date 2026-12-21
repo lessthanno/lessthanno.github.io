@@ -1,8 +1,16 @@
-"""Run from the repository root with python3 _tests/discovery.py."""
+"""Run python3 _tests/discovery.py from the root.
+
+Use --history in a full clone to flag pages changed after their sitemap date.
+Use --live after publishing to verify what is actually served, without redirects.
+"""
+import argparse
 import json
 import re
+import subprocess
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.request import HTTPRedirectHandler, build_opener
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
@@ -31,8 +39,35 @@ class Page(HTMLParser):
             self.meta[a.get("name") or a.get("property")] = a.get("content", "")
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def check_live():
+    client = build_opener(NoRedirect)
+    for path, mime in [('robots.txt', 'text/plain'), ('sitemap.txt', 'text/plain'),
+                       ('sitemap.xml', 'application/xml')]:
+        with client.open(HOST + path, timeout=20) as response:
+            assert response.status == 200, path
+            assert response.headers.get_content_type() == mime, path
+            assert response.read() == Path(path).read_bytes(), f"Stale public file: {path}"
+    for url in sorted(EXPECTED):
+        with client.open(url, timeout=20) as response:
+            assert response.status == 200, url
+            assert 'noindex' not in response.headers.get('X-Robots-Tag', '').lower(), url
+            assert response.read() == Path(url[len(HOST):] + 'index.html').read_bytes(), url
+    print('PASS public robots, both sitemaps and nine canonical pages match this checkout')
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--history', action='store_true')
+parser.add_argument('--live', action='store_true')
+options = parser.parse_args()
 robots = RobotFileParser()
 robots.parse(Path("robots.txt").read_text().splitlines())
+for path in ('sitemap.xml', 'sitemap.txt'):
+    assert robots.can_fetch('Googlebot', HOST + path), path
 assert set(robots.site_maps()) == {HOST + "sitemap.xml", HOST + "sitemap.txt"}
 xml = ElementTree.parse("sitemap.xml").getroot()
 text = Path("sitemap.txt").read_text().splitlines()
@@ -44,6 +79,14 @@ for node in xml:
     for agent in ("Googlebot", "bingbot", "OAI-SearchBot"):
         assert robots.can_fetch(agent, url), (agent, url)
     path = url[len(HOST):]
+    modified = date.fromisoformat(node.findtext("{*}lastmod"))
+    if options.history:
+        # Ignore script-only releases. Review substantive text edits before publishing.
+        changed = subprocess.check_output([
+            'git', 'log', '-1', '--format=%cs', '-G', '<(p|h[1-6]|li|summary|dd|dt|article)( |>)',
+            '--', path + 'index.html'
+        ], text=True).strip()
+        assert changed and modified >= date.fromisoformat(changed), (url, modified, changed)
     section = next((p for p in SECTIONS if p and path.endswith(p)), "")
     html = Path(path + "index.html").read_text()
     page = Page(html)
@@ -67,3 +110,5 @@ for node in xml:
         assert "Haozi" in html.split("<body")[1]
 assert len(titles) == len(EXPECTED)
 print("PASS two sitemaps, crawlers, localized metadata, identity and code links")
+if options.live:
+    check_live()

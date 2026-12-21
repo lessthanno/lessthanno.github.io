@@ -1,4 +1,4 @@
-// Only public case links are shared. Drafts and questions stay in the page.
+// Sharing and contact actions stay in the browser.
 ;(() => {
   const local=(en,zh,ja)=>({'zh-CN':zh,ja}[document.documentElement.lang]||en)
   const english='https://lessthanno.github.io/'
@@ -9,6 +9,7 @@
   async function copy(button,text){
     try{
       await navigator.clipboard.writeText(text)
+      if(button.matches('.copy-email'))document.dispatchEvent(new Event('portfolio-email-copied'))
       const status=button.querySelector('span')||button
       if(!status.dataset.label)status.dataset.label=status.textContent
       status.textContent=copied
@@ -37,6 +38,11 @@
       await copy(button,url)
     })
   }
+  for(const button of document.querySelectorAll('.copy-email'))button.hidden=false
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('.copy-email')
+    if(button)copy(button,email)
+  })
   if(!window.HTMLDialogElement)return
   const panel=document.createElement('dialog')
   panel.className='reach'
@@ -44,40 +50,30 @@
   panel.innerHTML=`
     <div class="reach-head">
       <img alt="" src="/assets/avatar.jpg" width="46" height="46"/>
-      <div><strong id="reach-name">${local('Zihao Xiao','肖子浩','肖子浩')}</strong><span>${email}</span></div>
+      <div><strong id="reach-name">${local('Contact Zihao Xiao','联系肖子浩','肖子浩へのご連絡')}</strong><span>${local('Shanghai · Shenzhen · Hong Kong','上海 · 深圳 · 香港','上海・深圳・香港')}</span></div>
       <button type="button" class="close" aria-label="${local('Close','关闭','閉じる')}">×</button>
-    </div>
-    <label for="draft-message"></label>
-    <textarea rows="6" id="draft-message" maxlength="650"></textarea>
-    <p>${local('Edit your draft, then send it from your mail app.','可直接修改，打开邮件应用后由你发送。','内容を編集し、メールアプリから送信してください。')}</p>
-    <div class="reach-actions"><a class="email-draft">${local('Open email draft','打开邮件草稿','メールで開く')} ↗</a><button type="button" aria-live="polite">${local('Copy message','复制消息','文面をコピー')}</button></div>`
+    </div>`
+  const links=document.querySelector('.direct').cloneNode(true)
+  links.querySelector(':scope > a:not(.network)')?.remove()
+  const mail=links.querySelector('.address a')
+  const copyButton=links.querySelector('.copy-email')
+  copyButton.querySelector('span').textContent=copyButton.title
+  panel.append(links)
   document.body.append(panel)
-  const field=panel.querySelector('textarea')
-  const subject=panel.querySelector('label')
-  const mail=panel.querySelector('.email-draft')
-  const drafts=new Map()
-  function update(){
-    drafts.set(subject.textContent,field.value)
-    mail.href='mailto:'+email+'?subject='+encodeURIComponent(subject.textContent)+'&body='+encodeURIComponent(field.value)
-  }
-  field.addEventListener('input',update)
   panel.querySelector('.close').onclick=()=>panel.close()
-  panel.querySelector('.reach-actions button').onclick=event=>copy(event.currentTarget,field.value)
   panel.addEventListener('click',event=>{
     if(event.target!==panel)return
     const r=panel.getBoundingClientRect()
     if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)panel.close()
   })
-  for(const button of document.querySelectorAll('.discuss')){
+  for(const button of document.querySelectorAll('.discuss, header a[href$="#contact"], .available[href="#contact"]')){
     button.hidden=false
     button.setAttribute('aria-haspopup','dialog')
-    button.addEventListener('click',()=>{
-      const {topic,url}=button.dataset
-      subject.textContent=local('About '+topic,'聊聊「'+topic+'」',topic+' について')
-      const greeting=local('Hi Zihao, I saw your work on '+topic+' and would love to talk.','子浩你好，我看了你的「'+topic+'」，想和你聊聊。','肖子浩さん、こんにちは。'+topic+' について、ぜひお話ししたいです。')
-      const intro=local('Hi Zihao, I’d like to talk about a role on our team.','子浩你好，我想和你聊聊我们团队的工作机会。','肖子浩さん、こんにちは。私たちのチームでの仕事についてご相談したいです。')
-      field.value=drafts.get(subject.textContent)??((url.includes('#')?greeting:intro)+'\n\n'+url)
-      update()
+    button.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+      event.preventDefault()
+      const {topic}=button.dataset
+      mail.href='mailto:'+email+(topic?'?subject='+encodeURIComponent(local('About '+topic,'聊聊「'+topic+'」',topic+' について')):'')
       panel.showModal()
     })
   }

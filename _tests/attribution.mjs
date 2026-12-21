@@ -21,8 +21,10 @@ visit('https://www.linkedin.com/in/name?secret=abc','?utm_source=linkedin&utm_me
 let handlers=visit('https://lessthanno.github.io/','','/zh/cv/')
 handlers['portfolio-answer']()
 handlers['portfolio-answer']()
+handlers['portfolio-email-copied']()
+handlers['portfolio-email-copied']()
 handlers.click({target:{closest:()=>({matches:()=>false,protocol:'mailto:',href:'mailto:name?body=secret'})}})
-assert.deepEqual(events.map(a=>a.action),['visit','home','cv','answer','email_click'])
+assert.deepEqual(events.map(a=>a.action),['visit','home','cv','answer','copy_click','email_click'])
 assert(events.every(a=>a.source==='linkedin'&&a.entry==='zh_home'))
 for(let [host,channel] of [['gemini.google.com','gemini'],['chatgpt.com','chatgpt'],['www.baidu.com','baidu'],['www.google.com.hk','google'],['cn.bing.com','bing'],['www.zhipin.com','boss'],['linkedin.com.example.com','other']]){
  visit('https://'+host+'/secret')

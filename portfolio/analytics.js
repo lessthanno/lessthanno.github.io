@@ -61,12 +61,12 @@
   count('visit')
   count(page)
   document.addEventListener('portfolio-answer',()=>count('answer'))
+  document.addEventListener('portfolio-email-copied',()=>count('copy_click'))
   function click(e) {
     const el=e.target.closest('a,button')
     if(!el) return
     if(el.matches('.share')) return count('share_click')
-    if(el.matches('.discuss')) return count('discuss')
-    if(el.matches('.reach-actions button')) return count('copy_click')
+    if(el.matches('.discuss, a[aria-haspopup=dialog][href$="#contact"]')) return count('discuss')
     if(el.protocol==='mailto:') return count('email_click')
     if(el.hostname==='www.linkedin.com') return count('linkedin_click')
     if(el.hostname==='github.com') {

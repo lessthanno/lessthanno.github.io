@@ -8,6 +8,14 @@ I’m an AI Agent Tech Lead working with a product and engineering team of about
 | 中文 | [个人主页](https://lessthanno.github.io/zh/) | [技术博客](https://lessthanno.github.io/zh/blog/) | [在线简历](https://lessthanno.github.io/zh/cv/) · [简历 PDF](https://lessthanno.github.io/zh/resume.pdf) |
 | 日本語 | [プロフィール](https://lessthanno.github.io/ja/) | [技術ブログ](https://lessthanno.github.io/ja/blog/) | [職務経歴書](https://lessthanno.github.io/ja/cv/) · [PDF](https://lessthanno.github.io/ja/resume.pdf) |
 
+## Engineering case studies
+
+| Language | App recovery | Telegram wallet | Editorial workflow |
+| --- | --- | --- | --- |
+| English | [X-Agent](https://lessthanno.github.io/work/x-agent/) | [Tavi](https://lessthanno.github.io/work/tavi/) | [XerpaAI](https://lessthanno.github.io/work/xerpaai/) |
+| 中文 | [X-Agent](https://lessthanno.github.io/zh/work/x-agent/) | [Tavi](https://lessthanno.github.io/zh/work/tavi/) | [XerpaAI](https://lessthanno.github.io/zh/work/xerpaai/) |
+| 日本語 | [X-Agent](https://lessthanno.github.io/ja/work/x-agent/) | [Tavi](https://lessthanno.github.io/ja/work/tavi/) | [XerpaAI](https://lessthanno.github.io/ja/work/xerpaai/) |
+
 GitHub Pages serves this static site from the repository root. To preview locally, run `python3 -m http.server 8000` and visit http://localhost:8000/.
 
 The three languages share `site.css`, `blog/filter.js` and `social.js`. Keep article IDs stable when editing translations so shared links and language switching continue to work. Activity entries reflect dated public posts and repositories and are maintained manually.

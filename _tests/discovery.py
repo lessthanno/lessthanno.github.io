@@ -16,7 +16,8 @@ from xml.etree import ElementTree
 
 HOST = "https://lessthanno.github.io/"
 LANGS = {"en": "", "zh-CN": "zh/", "ja": "ja/", "x-default": ""}
-SECTIONS = ("", "cv/", "blog/")
+CASES = ("work/x-agent/", "work/tavi/", "work/xerpaai/")
+SECTIONS = ("", "cv/", "blog/") + CASES
 EXPECTED = {HOST + prefix + page for prefix in LANGS.values() for page in SECTIONS}
 PERSON = HOST + "#zihao-xiao"
 
@@ -57,7 +58,7 @@ def check_live():
             assert response.status == 200, url
             assert 'noindex' not in response.headers.get('X-Robots-Tag', '').lower(), url
             assert response.read() == Path(url[len(HOST):] + 'index.html').read_bytes(), url
-    print('PASS public robots, both sitemaps and nine canonical pages match this checkout')
+    print('PASS public robots, both sitemaps and all canonical pages match this checkout')
 
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -102,12 +103,24 @@ for node in xml:
     for key, field in [("title", "name"), ("description", "description")]:
         assert d[field] == page.meta["og:" + key] == page.meta["twitter:" + key], url
     titles.add(d["name"])
-    person = d["author"] if section == "blog/" else d["mainEntity"]
+    person = d["author"] if section == "blog/" or section in CASES else d["mainEntity"]
     assert person["@id"] == PERSON and "Haozi" in person["alternateName"]
     assert person["jobTitle"] == "AI Agent Tech Lead" and person["name"] == "Zihao Xiao", url
     assert set(person["sameAs"]) == set(profile_links), url
     assert "Haozi" in html.split("<body")[1], url
-    if section != "blog/":
+    base = "/" + (path[:-len(section)] if section else path)
+    destinations = {a["href"] for a in page.links if not a.get("rel") and "href" in a}
+    if section in CASES:
+        assert d["@type"] == "TechArticle" and d["inLanguage"] in LANGS, url
+        assert d["citation"] and set(d["citation"]) <= destinations, url
+        assert Path(d["image"][len(HOST):]).is_file(), url
+        assert {a["hreflang"]: HOST + a["href"][1:] for a in page.links
+                if "hreflang" in a and not a.get("rel")} == {k: v for k,v in expected.items() if k != "x-default"}, url
+        assert base + "cv/#roles" in destinations and base + "#results" in destinations
+        assert any(base + case in destinations for case in CASES if case != section)
+    if section in ("", "cv/"):
+        assert {base + case for case in CASES} <= destinations, url
+        assert {HOST + base[1:] + case for case in CASES} <= {m.get("url") for m in d["mentions"]}, url
         anchors = [a["href"] for a in page.links if a.get("class") == "role-case"]
         assert anchors == ["#xerpaai", "#x-agent", "#tavi"], url
         for anchor in anchors:

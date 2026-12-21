@@ -7,3 +7,12 @@ https://lessthanno.github.io/ja/cv/
 https://lessthanno.github.io/blog/
 https://lessthanno.github.io/zh/blog/
 https://lessthanno.github.io/ja/blog/
+https://lessthanno.github.io/work/x-agent/
+https://lessthanno.github.io/work/tavi/
+https://lessthanno.github.io/work/xerpaai/
+https://lessthanno.github.io/zh/work/x-agent/
+https://lessthanno.github.io/zh/work/tavi/
+https://lessthanno.github.io/zh/work/xerpaai/
+https://lessthanno.github.io/ja/work/x-agent/
+https://lessthanno.github.io/ja/work/tavi/
+https://lessthanno.github.io/ja/work/xerpaai/

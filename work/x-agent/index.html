@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X-Agent · E2B source recovery | Zihao Xiao (肖子浩) · AI Agent Engineer</title>
+<meta name="description" content="I built the preview and publishing tools for X-Agent. A customer can describe an app, try the running version and share a link. My harder design question was what they could still change tomorrow.">
+<link rel="canonical" href="https://lessthanno.github.io/work/x-agent/">
+<link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/x-agent/">
+<link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/x-agent/">
+<link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/x-agent/">
+<link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/x-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="X-Agent · E2B source recovery | Zihao Xiao (肖子浩) · AI Agent Engineer">
+<meta property="og:description" content="I built the preview and publishing tools for X-Agent. A customer can describe an app, try the running version and share a link. My harder design question was what they could still change tomorrow.">
+<meta property="og:url" content="https://lessthanno.github.io/work/x-agent/">
+<meta property="og:image" content="https://lessthanno.github.io/portfolio/studio.webp">
+<meta property="og:image:alt" content="X-Agent · A generated app in preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="X-Agent · E2B source recovery | Zihao Xiao (肖子浩) · AI Agent Engineer">
+<meta name="twitter:description" content="I built the preview and publishing tools for X-Agent. A customer can describe an app, try the running version and share a link. My harder design question was what they could still change tomorrow.">
+<meta name="twitter:image" content="https://lessthanno.github.io/portfolio/studio.webp">
+<link rel="icon" href="/assets/avatar.jpg">
+<link rel="stylesheet" href="/site.css?v=roles21">
+<link rel="stylesheet" href="/work/case.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://lessthanno.github.io/work/x-agent/#article",
+  "name": "X-Agent · E2B source recovery | Zihao Xiao (肖子浩) · AI Agent Engineer",
+  "headline": "When the sandbox expires, keep the app.",
+  "description": "I built the preview and publishing tools for X-Agent. A customer can describe an app, try the running version and share a link. My harder design question was what they could still change tomorrow.",
+  "url": "https://lessthanno.github.io/work/x-agent/",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://lessthanno.github.io/#zihao-xiao",
+    "name": "Zihao Xiao",
+    "alternateName": [
+      "肖子浩",
+      "lessthanno",
+      "Haozi",
+      "HAOZI-XAgent"
+    ],
+    "sameAs": [
+      "https://github.com/lessthanno",
+      "https://www.linkedin.com/in/zihao-xiao-59385810a/",
+      "https://bonjour.bio/r5pdwl"
+    ],
+    "jobTitle": "AI Agent Tech Lead",
+    "url": "https://lessthanno.github.io/"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "image": "https://lessthanno.github.io/portfolio/studio.webp",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "X-Agent",
+    "url": "https://xagt.ai/"
+  },
+  "citation": [
+    "https://xagt.ai/",
+    "https://github.com/xagentAI/xagt-plugin/commit/7fefdea23135dc652d0b3073c7417159705d92d4",
+    "https://luma.com/88etf2ms"
+  ]
+}</script>
+<script defer src="/portfolio/studio.js?v=folio5"></script>
+</head>
+<body>
+<header><nav aria-label="Main navigation" class="wrap"><a aria-label="Zihao Xiao" class="brand" href="/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span><i>zihao</i>xiao</span></a><div class="menu" id="links"><a href="/#results">Impact</a><a href="/#projects">Work</a><a href="/#approach">Approach</a><a href="/#work">Open source</a><a href="/#stages">Decisions</a><a href="/blog/">Writing</a><a href="/#contact">Contact</a><a class="nav-cv" href="/cv/">CV</a></div><a class="pdf" href="/cv/">CV</a><details class="lang"><summary aria-label="Choose language · EN">EN</summary><div class="languages"><a aria-current="page" href="/work/x-agent/" hreflang="en" lang="en">English</a><a href="/zh/work/x-agent/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/work/x-agent/" hreflang="ja" lang="ja">日本語</a></div></details><button aria-controls="links" aria-expanded="false" aria-label="Navigation" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
+<main class="study">
+<article>
+<div class="study-intro">
+<div class="study-copy">
+<a class="study-mark" href="/#x-agent">01 / 03　X-Agent</a>
+<h1>When the sandbox expires, <em>keep the app.</em></h1>
+<p>I built the preview and publishing tools for X-Agent. A customer can describe an app, try the running version and share a link. My harder design question was what they could still change tomorrow.</p>
+<a class="study-author" href="/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
+</div>
+<figure><a href="/portfolio/studio.webp"><img src="/portfolio/studio.webp" width="992" height="430" alt="X-Agent · A generated app in preview"></a>
+<figcaption>X-Agent · A generated app in preview ↗</figcaption></figure>
+</div>
+<section><h2>How I designed it</h2><p>A live preview depends on an E2B sandbox. Keeping that sandbox alive for every customer would tie the lifetime of their work to a temporary resource. I designed recovery around the saved source. A fresh sandbox can run that version and the agent can edit it again. Unsaved changes and in-memory state fall outside that guarantee.</p></section>
+<section><h2>A scenario to test</h2><p>Imagine a customer saves a price dashboard on Monday. On Tuesday they reopen it after the sandbox has expired and ask for a chart. I would check that the old dashboard still works in preview, that the chart appears alongside it and that the customer can publish the revision without describing the dashboard again.</p></section>
+<section><h2>Public sources</h2><div><p>The event lists me as Haozi, X-Agent Tech Lead. My public commit adds a submission skill to the X-Agent plugin. The recovery design above is my account of the product work.</p>
+<div class="study-links"><a href="https://xagt.ai/">X-Agent product ↗</a>
+<a href="https://github.com/xagentAI/xagt-plugin/commit/7fefdea23135dc652d0b3073c7417159705d92d4">Submission skill · GitHub diff ↗</a>
+<a href="https://luma.com/88etf2ms">Panel agenda · Luma ↗</a></div></div></section>
+</article>
+<div class="study-end">
+<a href="/cv/#x-agent">Résumé · My role →</a>
+<a href="/cv/#roles">AI Agent Engineer ↗</a>
+<a href="/work/tavi/">Next case · Tavi →</a>
+</div>
+</main>
+</body>
+</html>

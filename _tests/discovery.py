@@ -107,6 +107,11 @@ for node in xml:
     assert person["jobTitle"] == "AI Agent Tech Lead" and person["name"] == "Zihao Xiao", url
     assert set(person["sameAs"]) == set(profile_links), url
     assert "Haozi" in html.split("<body")[1], url
+    if section != "blog/":
+        anchors = [a["href"] for a in page.links if a.get("class") == "role-case"]
+        assert anchors == ["#xerpaai", "#x-agent", "#tavi"], url
+        for anchor in anchors:
+            assert html.count(f'id="{anchor[1:]}"') == 1, (url, anchor)
     if not section:
         refs = {l["href"] for l in page.links if l.get("class") == "code-proof"}
         assert len(refs) == 4 and all(re.search(r"/commit/[0-9a-f]{40}$", r) for r in refs)

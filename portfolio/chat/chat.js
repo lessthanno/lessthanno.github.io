@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js?v=identity21'
+import {answer,names} from './agent.js?v=roles21'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]

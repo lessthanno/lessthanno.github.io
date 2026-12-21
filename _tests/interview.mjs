@@ -33,6 +33,8 @@ for (const [lang,title] of ['AI Agent Tech Lead', 'AI Agent 技术负责人', 'A
  const intro=await check(['Who is Zihao?', '肖子浩是谁？', '自己紹介をお願いします'][lang], 'intro', undefined, lang)
  const fit=await check(['What role is he looking for?', '他想找什么职位？', '希望職種は？'][lang], 'fit', intro, lang)
  assert(intro.facts[0].includes(title) && fit.facts[0].includes(title))
+ const roles = [["AI Engineer", "AI Agent Engineer", "AI Product Engineer"], ["AI 工程师", "AI Agent 工程师", "AI 产品工程师"], ["AIエンジニア", "AIエージェントエンジニア", "AIプロダクトエンジニア"]][lang]
+ for(const role of roles) assert(fit.facts[0].includes(role), role)
  assert.match(intro.facts[0], /Tech Lead/)
  const previous=await check('X-Agent','overview',undefined,lang)
  const hire=await check(['Why should we hire him?', '为什么要招他？', 'なぜ彼を採用すべきですか？'][lang], 'hire', previous, lang)

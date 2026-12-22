@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning Tab · Testing a ChatGPT and Codex MCP plugin | Zihao Xiao (肖子浩)</title>
+<meta name="description" content="I built Morning Tab, an open-source MCP plugin for ChatGPT and Codex. It turns a conversation’s reading into a personal newspaper. If every source fails, you can still read yesterday’s issue.">
+<link rel="canonical" href="https://lessthanno.github.io/work/morning-tab/">
+<link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/morning-tab/">
+<link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/morning-tab/">
+<link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/morning-tab/">
+<link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/morning-tab/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Morning Tab · Testing a ChatGPT and Codex MCP plugin | Zihao Xiao (肖子浩)">
+<meta property="og:description" content="I built Morning Tab, an open-source MCP plugin for ChatGPT and Codex. It turns a conversation’s reading into a personal newspaper. If every source fails, you can still read yesterday’s issue.">
+<meta property="og:url" content="https://lessthanno.github.io/work/morning-tab/">
+<meta property="og:image" content="https://lessthanno.github.io/portfolio/morning.webp">
+<meta property="og:image:alt" content="Morning Tab · Standalone browser preview with sample stories">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Morning Tab · Testing a ChatGPT and Codex MCP plugin | Zihao Xiao (肖子浩)">
+<meta name="twitter:description" content="I built Morning Tab, an open-source MCP plugin for ChatGPT and Codex. It turns a conversation’s reading into a personal newspaper. If every source fails, you can still read yesterday’s issue.">
+<meta name="twitter:image" content="https://lessthanno.github.io/portfolio/morning.webp">
+<link rel="icon" href="/assets/avatar.jpg">
+<link rel="stylesheet" href="/site.css?v=roles21">
+<link rel="stylesheet" href="/work/case.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://lessthanno.github.io/work/morning-tab/#article",
+  "name": "Morning Tab · Testing a ChatGPT and Codex MCP plugin | Zihao Xiao (肖子浩)",
+  "headline": "When a refresh fails, keep the last issue.",
+  "description": "I built Morning Tab, an open-source MCP plugin for ChatGPT and Codex. It turns a conversation’s reading into a personal newspaper. If every source fails, you can still read yesterday’s issue.",
+  "url": "https://lessthanno.github.io/work/morning-tab/",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://lessthanno.github.io/#zihao-xiao",
+    "name": "Zihao Xiao",
+    "alternateName": [
+      "肖子浩",
+      "lessthanno",
+      "Haozi",
+      "HAOZI-XAgent"
+    ],
+    "sameAs": [
+      "https://github.com/lessthanno",
+      "https://www.linkedin.com/in/zihao-xiao-59385810a/",
+      "https://bonjour.bio/r5pdwl"
+    ],
+    "jobTitle": "AI Agent Tech Lead",
+    "url": "https://lessthanno.github.io/"
+  },
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://lessthanno.github.io/portfolio/morning.webp",
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "Morning Tab",
+    "codeRepository": "https://github.com/lessthanno/codex-morning-tab",
+    "programmingLanguage": "JavaScript"
+  },
+  "citation": [
+    "https://github.com/lessthanno/codex-morning-tab",
+    "https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63",
+    "https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160",
+    "https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81",
+    "https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79",
+    "https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612"
+  ]
+}</script>
+<script defer src="/portfolio/studio.js?v=folio5"></script>
+</head>
+<body>
+<header><nav aria-label="Main navigation" class="wrap"><a aria-label="Zihao Xiao" class="brand" href="/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span><i>zihao</i>xiao</span></a><div class="menu" id="links"><a href="/#results">Impact</a><a href="/#projects">Work</a><a href="/#approach">Approach</a><a href="/#work">Open source</a><a href="/#stages">Decisions</a><a href="/blog/">Writing</a><a href="/#contact">Contact</a><a class="nav-cv" href="/cv/">CV</a></div><a class="pdf" href="/cv/">CV</a><details class="lang"><summary aria-label="Choose language · EN">EN</summary><div class="languages"><a aria-current="page" href="/work/morning-tab/" hreflang="en" lang="en">English</a><a href="/zh/work/morning-tab/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/work/morning-tab/" hreflang="ja" lang="ja">日本語</a></div></details><button aria-controls="links" aria-expanded="false" aria-label="Navigation" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
+<main class="study">
+<article>
+<div class="study-intro">
+<div class="study-copy">
+<a class="study-mark" href="/#work">Morning Tab · MCP</a>
+<h1>When a refresh fails, <em>keep the last issue.</em></h1>
+<p>I built Morning Tab, an open-source MCP plugin for ChatGPT and Codex. It turns a conversation’s reading into a personal newspaper. If every source fails, you can still read yesterday’s issue.</p>
+<a class="study-author" href="/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
+</div>
+<figure class="paper-preview"><a href="/portfolio/morning.webp"><img src="/portfolio/morning.webp" width="750" height="878" alt="Morning Tab · Standalone browser preview with sample stories"></a>
+<figcaption>Morning Tab · Standalone browser preview with sample stories ↗</figcaption></figure>
+</div>
+<section><h2>Who does the reading?</h2><p>The active conversation reads the sources. My MCP server checks the submitted results and stores the paper locally. Each story has to point to a source marked as read. If none qualify, the server rejects the update before it replaces the previous issue. This checks the links between stories and sources, not the accuracy of each story.</p></section>
+<section><h2>What if two updates overlap?</h2><p>Imagine changing your reading preferences while an issue is being written. I attach a revision number to the request. Changing the settings advances that number, so the older draft cannot replace the paper. The store queues writes and renames a temporary file only after validation. In the test, two updates start from the same revision and only one succeeds in that store.</p></section>
+<section id="tests"><h2>Run the tests</h2><div><p>I rebuilt the plugin with Node.js 24 and ran all six tests on December 22, 2026. All six passed. One test connects an MCP client to the built server, lists its tools and saves a sample edition. This run used fixtures and did not exercise the native ChatGPT or Codex interface.</p>
+<details class="reproduce"><summary>Reproduce with Node.js 22 or later</summary>
+<pre><code>git clone https://github.com/lessthanno/codex-morning-tab.git
+cd codex-morning-tab
+git checkout --detach fa8d1d2efe0577b253a59d5917cf223eca3a8ef8
+npm ci --ignore-scripts
+npm run check</code></pre></details>
+<div class="study-links"><a href="https://github.com/lessthanno/codex-morning-tab">Repository ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63">Write queue ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160">Source checks ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81">Failure tests ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79">MCP test ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612">CI run ↗</a></div></div></section>
+</article>
+<div class="study-end">
+<a href="/#work">My open source →</a>
+<a href="/cv/#roles">AI Agent Engineer ↗</a>
+<a href="/work/x-agent/">Next case · X-Agent →</a>
+</div>
+</main>
+</body>
+</html>

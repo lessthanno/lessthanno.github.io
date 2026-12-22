@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning Tab · ChatGPT と Codex 向け MCP プラグインのテスト | 肖子浩 Zihao Xiao</title>
+<meta name="description" content="ChatGPT と Codex 向けに、オープンソースの MCP プラグイン Morning Tab を開発しました。会話で読み取った記事を自分専用の新聞にまとめます。すべての情報源の読み取りに失敗しても、前の号を引き続き読めます。">
+<link rel="canonical" href="https://lessthanno.github.io/ja/work/morning-tab/">
+<link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/morning-tab/">
+<link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/morning-tab/">
+<link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/morning-tab/">
+<link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/morning-tab/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Morning Tab · ChatGPT と Codex 向け MCP プラグインのテスト | 肖子浩 Zihao Xiao">
+<meta property="og:description" content="ChatGPT と Codex 向けに、オープンソースの MCP プラグイン Morning Tab を開発しました。会話で読み取った記事を自分専用の新聞にまとめます。すべての情報源の読み取りに失敗しても、前の号を引き続き読めます。">
+<meta property="og:url" content="https://lessthanno.github.io/ja/work/morning-tab/">
+<meta property="og:image" content="https://lessthanno.github.io/portfolio/morning.webp">
+<meta property="og:image:alt" content="Morning Tab · サンプル記事を使ったブラウザでのプレビュー">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Morning Tab · ChatGPT と Codex 向け MCP プラグインのテスト | 肖子浩 Zihao Xiao">
+<meta name="twitter:description" content="ChatGPT と Codex 向けに、オープンソースの MCP プラグイン Morning Tab を開発しました。会話で読み取った記事を自分専用の新聞にまとめます。すべての情報源の読み取りに失敗しても、前の号を引き続き読めます。">
+<meta name="twitter:image" content="https://lessthanno.github.io/portfolio/morning.webp">
+<link rel="icon" href="/assets/avatar.jpg">
+<link rel="stylesheet" href="/site.css?v=roles21">
+<link rel="stylesheet" href="/work/case.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://lessthanno.github.io/ja/work/morning-tab/#article",
+  "name": "Morning Tab · ChatGPT と Codex 向け MCP プラグインのテスト | 肖子浩 Zihao Xiao",
+  "headline": "更新に失敗しても、前の号を読める。",
+  "description": "ChatGPT と Codex 向けに、オープンソースの MCP プラグイン Morning Tab を開発しました。会話で読み取った記事を自分専用の新聞にまとめます。すべての情報源の読み取りに失敗しても、前の号を引き続き読めます。",
+  "url": "https://lessthanno.github.io/ja/work/morning-tab/",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Person",
+    "@id": "https://lessthanno.github.io/#zihao-xiao",
+    "name": "Zihao Xiao",
+    "alternateName": [
+      "肖子浩",
+      "lessthanno",
+      "Haozi",
+      "HAOZI-XAgent"
+    ],
+    "sameAs": [
+      "https://github.com/lessthanno",
+      "https://www.linkedin.com/in/zihao-xiao-59385810a/",
+      "https://bonjour.bio/r5pdwl"
+    ],
+    "jobTitle": "AI Agent Tech Lead",
+    "url": "https://lessthanno.github.io/"
+  },
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://lessthanno.github.io/portfolio/morning.webp",
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "Morning Tab",
+    "codeRepository": "https://github.com/lessthanno/codex-morning-tab",
+    "programmingLanguage": "JavaScript"
+  },
+  "citation": [
+    "https://github.com/lessthanno/codex-morning-tab",
+    "https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63",
+    "https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160",
+    "https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81",
+    "https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79",
+    "https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612"
+  ]
+}</script>
+<script defer src="/portfolio/studio.js?v=folio5"></script>
+</head>
+<body>
+<header><nav aria-label="メインメニュー" class="wrap"><a aria-label="肖子浩" class="brand" href="/ja/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span><i>zihao</i>xiao</span></a><div class="menu" id="links"><a href="/ja/#results">実績</a><a href="/ja/#projects">作品</a><a href="/ja/#approach">仕事の進め方</a><a href="/ja/#work">OSS</a><a href="/ja/#stages">設計判断</a><a href="/ja/blog/">開発ノート</a><a href="/ja/#contact">連絡先</a><a class="nav-cv" href="/ja/cv/">職務経歴書</a></div><a class="pdf" href="/ja/cv/">経歴書</a><details class="lang"><summary aria-label="言語を選択 · 日本語">日本語</summary><div class="languages"><a href="/work/morning-tab/" hreflang="en" lang="en">English</a><a href="/zh/work/morning-tab/" hreflang="zh-CN" lang="zh-CN">中文</a><a aria-current="page" href="/ja/work/morning-tab/" hreflang="ja" lang="ja">日本語</a></div></details><button aria-controls="links" aria-expanded="false" aria-label="メニュー" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
+<main class="study">
+<article>
+<div class="study-intro">
+<div class="study-copy">
+<a class="study-mark" href="/ja/#work">Morning Tab · MCP</a>
+<h1>更新に失敗しても、 <em>前の号を読める。</em></h1>
+<p>ChatGPT と Codex 向けに、オープンソースの MCP プラグイン Morning Tab を開発しました。会話で読み取った記事を自分専用の新聞にまとめます。すべての情報源の読み取りに失敗しても、前の号を引き続き読めます。</p>
+<a class="study-author" href="/ja/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
+</div>
+<figure class="paper-preview"><a href="/portfolio/morning.webp"><img src="/portfolio/morning.webp" width="750" height="878" alt="Morning Tab · サンプル記事を使ったブラウザでのプレビュー"></a>
+<figcaption>Morning Tab · サンプル記事を使ったブラウザでのプレビュー ↗</figcaption></figure>
+</div>
+<section><h2>記事の読み取りと保存</h2><p>記事を読むのは現在の会話です。私が実装した MCP サーバーは、結果を検証して新聞をローカルに保存します。各記事には読み取り済みの情報源が必要です。一件も読めなければ更新を拒否し、前の号を残します。ここで確認できるのは出典との対応関係で、記事の正確さは別途確認が必要です。</p></section>
+<section><h2>更新が重なったら？</h2><p>新聞の作成中に購読設定を変えた場合を考えます。各リクエストには開始時の版番号を持たせます。設定を変えると番号が進み、古い原稿による上書きを防げます。書き込みは順番に処理し、検証を通過してから一時ファイルを使って置き換えます。同じ保存先のインスタンスに同じ版番号で二件を送るテストでは、一件だけが成功します。</p></section>
+<section id="tests"><h2>テストの再現方法</h2><div><p>2026年12月22日に Node.js 24 でビルドし直し、6件のテストがすべて通りました。うち1件では MCP クライアントをビルド済みサーバーに接続し、ツールの一覧を取得して見本の新聞を保存します。サンプルデータを使った検証で、ChatGPT や Codex のネイティブ画面は対象外です。</p>
+<details class="reproduce"><summary>実行コマンドを見る（Node.js 22 以降）</summary>
+<pre><code>git clone https://github.com/lessthanno/codex-morning-tab.git
+cd codex-morning-tab
+git checkout --detach fa8d1d2efe0577b253a59d5917cf223eca3a8ef8
+npm ci --ignore-scripts
+npm run check</code></pre></details>
+<div class="study-links"><a href="https://github.com/lessthanno/codex-morning-tab">リポジトリ ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63">書き込み処理 ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160">出典の検証 ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81">失敗と同時更新のテスト ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79">MCP テスト ↗</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612">CI の結果 ↗</a></div></div></section>
+</article>
+<div class="study-end">
+<a href="/ja/#work">開発した OSS →</a>
+<a href="/ja/cv/#roles">AIエージェントエンジニア ↗</a>
+<a href="/ja/work/x-agent/">次の事例 · X-Agent →</a>
+</div>
+</main>
+</body>
+</html>

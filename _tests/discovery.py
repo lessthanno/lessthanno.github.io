@@ -16,7 +16,7 @@ from xml.etree import ElementTree
 
 HOST = "https://lessthanno.github.io/"
 LANGS = {"en": "", "zh-CN": "zh/", "ja": "ja/", "x-default": ""}
-CASES = ("work/x-agent/", "work/tavi/", "work/xerpaai/")
+CASES = ("work/x-agent/", "work/tavi/", "work/xerpaai/", "work/morning-tab/")
 SECTIONS = ("", "cv/", "blog/") + CASES
 EXPECTED = {HOST + prefix + page for prefix in LANGS.values() for page in SECTIONS}
 PERSON = HOST + "#zihao-xiao"
@@ -117,10 +117,15 @@ for node in xml:
         assert {a["hreflang"]: HOST + a["href"][1:] for a in page.links
                 if "hreflang" in a and not a.get("rel")} == {k: v for k,v in expected.items() if k != "x-default"}, url
         assert base + "cv/#roles" in destinations and base + "#results" in destinations
+        if section == "work/morning-tab/":
+            assert 'id="tests"' in html and 'npm run check' in html
+            revision = re.search(r'git checkout --detach ([a-f0-9]{40})', html)[1]
+            assert all(any(f"/blob/{revision}/test/{test}.test.mjs#" in link
+                           for link in d["citation"]) for test in ("contracts", "protocol"))
         assert any(base + case in destinations for case in CASES if case != section)
     if section in ("", "cv/"):
         assert {base + case for case in CASES} <= destinations, url
-        assert {HOST + base[1:] + case for case in CASES} <= {m.get("url") for m in d["mentions"]}, url
+        assert {HOST + base[1:] + case for case in CASES} <= {m.get("subjectOf", {}).get("url") if m.get("name") == "Morning Tab" else m.get("url") for m in d["mentions"]}, url
         anchors = [a["href"] for a in page.links if a.get("class") == "role-case"]
         assert anchors == ["#xerpaai", "#x-agent", "#tavi"], url
         for anchor in anchors:

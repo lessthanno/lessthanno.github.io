@@ -10,11 +10,11 @@ I’m an AI Agent Tech Lead working with a product and engineering team of about
 
 ## Engineering case studies
 
-| Language | App recovery | Telegram wallet | Editorial workflow |
-| --- | --- | --- | --- |
-| English | [X-Agent](https://lessthanno.github.io/work/x-agent/) | [Tavi](https://lessthanno.github.io/work/tavi/) | [XerpaAI](https://lessthanno.github.io/work/xerpaai/) |
-| 中文 | [X-Agent](https://lessthanno.github.io/zh/work/x-agent/) | [Tavi](https://lessthanno.github.io/zh/work/tavi/) | [XerpaAI](https://lessthanno.github.io/zh/work/xerpaai/) |
-| 日本語 | [X-Agent](https://lessthanno.github.io/ja/work/x-agent/) | [Tavi](https://lessthanno.github.io/ja/work/tavi/) | [XerpaAI](https://lessthanno.github.io/ja/work/xerpaai/) |
+| Language | App recovery | Telegram wallet | Editorial workflow | MCP testing |
+| --- | --- | --- | --- | --- |
+| English | [X-Agent](https://lessthanno.github.io/work/x-agent/) | [Tavi](https://lessthanno.github.io/work/tavi/) | [XerpaAI](https://lessthanno.github.io/work/xerpaai/) | [Morning Tab](https://lessthanno.github.io/work/morning-tab/) |
+| 中文 | [X-Agent](https://lessthanno.github.io/zh/work/x-agent/) | [Tavi](https://lessthanno.github.io/zh/work/tavi/) | [XerpaAI](https://lessthanno.github.io/zh/work/xerpaai/) | [Morning Tab](https://lessthanno.github.io/zh/work/morning-tab/) |
+| 日本語 | [X-Agent](https://lessthanno.github.io/ja/work/x-agent/) | [Tavi](https://lessthanno.github.io/ja/work/tavi/) | [XerpaAI](https://lessthanno.github.io/ja/work/xerpaai/) | [Morning Tab](https://lessthanno.github.io/ja/work/morning-tab/) |
 
 GitHub Pages serves this static site from the repository root. To preview locally, run `python3 -m http.server 8000` and visit http://localhost:8000/.
 

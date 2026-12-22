@@ -1,5 +1,6 @@
 // Each public claim travels with a link back to the portfolio or the résumé.
 export const profile = {
+  newspaper: ["newspaper", "Morning Tab is his open-source MCP plugin for ChatGPT and Codex. When all sources fail, the last issue stays available. Zihao ran six tests on the published version, including an MCP client talking to the built server. All six passed.", "肖子浩为 ChatGPT 和 Codex 开发了开源 MCP 插件 Morning Tab。所有来源都读取失败时，插件会保留上一期。他在公开版本上跑通了 6 项测试，包括用 MCP 客户端连接构建好的服务并保存样报。", "肖子浩は ChatGPT と Codex 向けのオープンソース MCP プラグイン Morning Tab を開発しました。すべての情報源の読み取りに失敗しても前の号を残します。MCP クライアントからの接続を含む6件のテストを公開版で実行し、すべて通りました。"],
   intro: ['results',
     'Zihao Xiao (Haozi) is an AI Agent Tech Lead. He leads about 20 people across product and engineering. At Silu Zhilian, his role as Tech Lead included designing how editors choose and publish drafts in XerpaAI and writing the code for previewing and publishing apps in X-Agent. At Happy Fair, he leads product and engineering for UXLINK.',
     '肖子浩（Zihao Xiao，也叫 Haozi）是 AI Agent 技术负责人，带领约 20 人的产品和研发团队。在丝路智联担任 Tech Lead 期间，他为 XerpaAI 设计了编辑选稿、发布和复盘的流程，也写了 X-Agent 应用预览和发布界面的核心代码。他还在 Happy Fair 负责 UXLINK 的产品与研发。',

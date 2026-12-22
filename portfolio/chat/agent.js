@@ -1,6 +1,6 @@
 import {classify,resolveTopic} from './intent.js?v=lead'
 import projects from './projects.js?v=analytics1'
-import {profile} from './profile.js?v=roles21'
+import {profile} from './profile.js?v=mcp22'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={
@@ -85,6 +85,8 @@ export async function answer(input,previous={},language=0,signal){
  if(topic==='role'&&!context.length)topic='leadership'
  if(topic==='tech'&&!context.length)topic='example'
  if(topic==='leadership'&&found.length && !/多少|几人|人数|规模|何人|how many|team size/.test(rest))topic='role'
+ if (!found.length && /morning[ -]?tab/.test(text) && !/layntra|engram/.test(text)
+     && !['contact','resume','education','unknown'].includes(topic)) topic='newspaper'
  const ids=projectTopics.includes(topic)?context:[]
  const facts=[],sources=[]
  function addProfile(key){
@@ -107,6 +109,7 @@ export async function answer(input,previous={},language=0,signal){
    }
  } else {
    addProfile(topic)
+   if(topic==='oss')sources.push('newspaper')
    if(topic==='hire')sources.push('xerpaai','x-agent','cv')
    if(topic==='judgment')sources.push('tavi')
    if(topic==='leadership')sources.push('x-agent')

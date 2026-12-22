@@ -27,3 +27,8 @@
  .study-author{margin-top:20px}
  .study-end{flex-direction:column}
 }
+.study .paper-preview{max-width:390px;justify-self:center}
+.study .reproduce{margin-top:18px;border-block:1px solid var(--rule)}
+.study .reproduce summary{padding:15px 0;cursor:pointer;font-weight:600}
+.study .reproduce pre{font:14px/1.7 var(--mono);margin:0 0 16px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#ded9ca;border-radius:8px}
+.study #tests>div{min-width:0}

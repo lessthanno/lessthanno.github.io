@@ -9,6 +9,11 @@ const check=async(text,expected,previous,language=0)=>{
  assert(result.facts.every(x=>typeof x==='string' && x.length))
  return result
 }
+for (const [lang, question] of ['How does Morning Tab handle failed sources?', 'Morning Tab 的 MCP 测试做了什么？', 'Morning Tab のテストは？'].entries()) {
+ const response = await check(question, 'newspaper', {}, lang)
+ assert.ok(response.sources.includes('newspaper'))
+ assert.match(response.facts[0], /MCP/)
+}
 for(const [topic,texts] of Object.entries({
  intro:['介绍一下自己','Who is Zihao?','自己紹介'],
  projects:['What did Zihao build?','他有哪些项目经历','代表作は？'],

@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js?v=roles21'
+import {answer,names} from './agent.js?v=mcp22'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]
@@ -69,6 +69,7 @@ const links={
  approach:['#approach','Leading a team','如何带团队','チーム運営'],
  contact:['#contact','Contact Zihao','联系肖子浩','連絡先'],
  earlier:['#earlier','Career & education','早期经历与教育','職歴と学歴'],
+ newspaper:["work/morning-tab/#tests", "Morning Tab tests", "Morning Tab 测试", "Morning Tab のテスト"],
  work:['#work','Open source','开源作品','OSS'],
  blog:['blog/','Engineering notes','技术笔记','技術ノート'],
  xpense:['blog/#xpense','Xpense notes','Xpense 笔记','Xpense の記事'],

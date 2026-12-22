@@ -89,3 +89,9 @@ for(const [language, question] of ['What data analysis has he done?', '他做过
   assert(result.sources.includes('xerpaai'))
   assert.match(result.facts[0], /content rankings|内容排名|記事の順位/)
 }
+for (const [lang, text] of ['What is his crypto experience?', '做过哪些 Web3 项目？', '暗号資産の開発経験は？'].entries()) {
+ const reply = await check(text, 'web3', undefined, lang)
+ assert(reply.sources.includes('paymentCase') && reply.facts[0].includes('Xpense'))
+}
+await check('日本企業の採用担当です。希望職種は？', 'fit', undefined, 2)
+console.log('PASS Web3 evidence and Japanese hiring routes')

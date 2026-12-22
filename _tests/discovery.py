@@ -16,7 +16,7 @@ from xml.etree import ElementTree
 
 HOST = "https://lessthanno.github.io/"
 LANGS = {"en": "", "zh-CN": "zh/", "ja": "ja/", "x-default": ""}
-CASES = ("work/x-agent/", "work/tavi/", "work/xerpaai/", "work/morning-tab/")
+CASES = ("work/x-agent/", "work/tavi/", "work/xerpaai/", "work/morning-tab/", "work/xpense/")
 SECTIONS = ("", "cv/", "blog/") + CASES
 EXPECTED = {HOST + prefix + page for prefix in LANGS.values() for page in SECTIONS}
 PERSON = HOST + "#zihao-xiao"
@@ -125,7 +125,13 @@ for node in xml:
         assert any(base + case in destinations for case in CASES if case != section)
     if section in ("", "cv/"):
         assert {base + case for case in CASES} <= destinations, url
-        assert {HOST + base[1:] + case for case in CASES} <= {m.get("subjectOf", {}).get("url") if m.get("name") == "Morning Tab" else m.get("url") for m in d["mentions"]}, url
+        assert {HOST + base[1:] + case for case in CASES} <= {m.get("subjectOf", {}).get("url") if m.get("name") in ("Morning Tab", "Xpense") else m.get("url") for m in d["mentions"]}, url
+        for project in d["mentions"]:
+            if project.get("codeRepository", "").startswith("https://github.com/lessthanno/"):
+                assert project["author"]["@id"] == PERSON
+            if project.get("name") == "Xpense":
+                assert project["contributor"]["@id"] == PERSON and "author" not in project
+        assert "https://cryptorank.io/persons/zihao-xiao" in destinations
         anchors = [a["href"] for a in page.links if a.get("class") == "role-case"]
         assert anchors == ["#xerpaai", "#x-agent", "#tavi"], url
         for anchor in anchors:

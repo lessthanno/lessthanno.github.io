@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js?v=mcp22'
+import {answer,names} from './agent.js?v=web322'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]
@@ -72,6 +72,7 @@ const links={
  newspaper:["work/morning-tab/#tests", "Morning Tab tests", "Morning Tab 测试", "Morning Tab のテスト"],
  work:['#work','Open source','开源作品','OSS'],
  blog:['blog/','Engineering notes','技术笔记','技術ノート'],
+ paymentCase:['work/xpense/','Xpense · Payment retries','Xpense · 支付重试','Xpense · 決済の再試行'],
  xpense:['blog/#xpense','Xpense notes','Xpense 笔记','Xpense の記事'],
  resume:['resume.pdf','Résumé PDF','简历 PDF','職務経歴書 PDF'],
  demo:['/portfolio/demo.mp4','Watch demo','播放演示','デモを見る'],

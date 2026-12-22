@@ -1,5 +1,6 @@
 // Each public claim travels with a link back to the portfolio or the résumé.
 export const profile = {
+  web3: ["uxlink", "At UXLINK, Zihao led the team delivering a multichain wallet and implemented onchain voting. At Tavi he led wallet integration for a Telegram AI assistant. For Xpense, he implemented a single retry after the app provides a payment credential.", "肖子浩在 UXLINK 带队交付多链钱包，开发了链上投票功能。在 Telegram AI 助手 Tavi，他负责钱包接入。在 Xpense，他实现了付费请求的重试逻辑，拿到付款凭证后最多自动重试一次。", "肖子浩はUXLINKでマルチチェーンウォレットの開発を率い、オンチェーン投票を実装しました。TelegramのAIアシスタント「Tavi」ではウォレット連携を主導し、Xpenseでは決済証明を受け取った後の再送を1回に制限する処理を実装しました。"],
   newspaper: ["newspaper", "Morning Tab is his open-source MCP plugin for ChatGPT and Codex. When all sources fail, the last issue stays available. Zihao ran six tests on the published version, including an MCP client talking to the built server. All six passed.", "肖子浩为 ChatGPT 和 Codex 开发了开源 MCP 插件 Morning Tab。所有来源都读取失败时，插件会保留上一期。他在公开版本上跑通了 6 项测试，包括用 MCP 客户端连接构建好的服务并保存样报。", "肖子浩は ChatGPT と Codex 向けのオープンソース MCP プラグイン Morning Tab を開発しました。すべての情報源の読み取りに失敗しても前の号を残します。MCP クライアントからの接続を含む6件のテストを公開版で実行し、すべて通りました。"],
   intro: ['results',
     'Zihao Xiao (Haozi) is an AI Agent Tech Lead. He leads about 20 people across product and engineering. At Silu Zhilian, his role as Tech Lead included designing how editors choose and publish drafts in XerpaAI and writing the code for previewing and publishing apps in X-Agent. At Happy Fair, he leads product and engineering for UXLINK.',
@@ -58,9 +59,9 @@ export const profile = {
     '作品集收录了 Agent 执行、权限和支付方面的技术笔记。比如，Xpense 这篇讨论了预算限制和请求失败后的重试。每篇笔记都附有 Medium 原文链接。',
     'ポートフォリオには、エージェントの実行、権限、決済に関する技術ノートがあります。Xpenseのノートでは予算の上限と失敗したリクエストの再試行を扱っています。各ノートからMediumの原文を開けます。'],
   fit: ['contact',
-    'Zihao is an AI Agent Tech Lead who also wants to stay hands-on. He is open to AI Engineer, AI Agent Engineer and AI Product Engineer roles. He led multi-model integration at XerpaAI, designed source recovery for X-Agent and led wallet integration for Tavi.',
-    '肖子浩是 AI Agent 技术负责人，也希望继续写核心代码。他在看 AI 工程师、AI Agent 工程师和 AI 产品工程师岗位。他带队为 XerpaAI 接入多个模型，设计了 X-Agent 的源码恢复机制，也带队为 Tavi 接入了钱包。',
-    '肖子浩はAIエージェント開発テックリードとして、引き続き実装にも携わりたいと考えています。希望職種はAIエンジニア、AIエージェントエンジニア、AIプロダクトエンジニアです。XerpaAI では複数モデルの導入、X-Agent ではコードの復元設計、Tavi ではウォレット連携を担当しました。'],
+    'Zihao is an AI Agent Tech Lead who also wants to stay hands-on. He is open to AI Engineer, AI Agent Engineer and AI Product Engineer roles. He welcomes conversations with teams in Japan. He led multi-model integration at XerpaAI, designed source recovery for X-Agent and led wallet integration for Tavi.',
+    '肖子浩是 AI Agent 技术负责人，也希望继续写核心代码。他在看 AI 工程师、AI Agent 工程师和 AI 产品工程师岗位，也欢迎日本团队联系。他带队为 XerpaAI 接入多个模型，设计了 X-Agent 的源码恢复机制，也带队为 Tavi 接入了钱包。',
+    '肖子浩はAIエージェント開発テックリードとして、引き続き実装にも携わりたいと考えています。希望職種はAIエンジニア、AIエージェントエンジニア、AIプロダクトエンジニアです。日本のチームからのご連絡も歓迎しています。XerpaAI では複数モデルの導入、X-Agent ではコードの復元設計、Tavi ではウォレット連携を担当しました。'],
   contact: ['contact',
     'You can reach Zihao directly at xiaozihao92@gmail.com. Include the role and a challenge your team is working on. This chat cannot send a message or book an interview.',
     '可以直接写信给肖子浩，邮箱是 xiaozihao92@gmail.com。建议附上岗位和团队正在解决的问题。这里的对话不会转发给他，也不会自动预约面试。',

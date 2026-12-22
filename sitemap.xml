@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://lessthanno.github.io/work/x-agent/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/x-agent/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/x-agent/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/x-agent/"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://lessthanno.github.io/zh/work/x-agent/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/x-agent/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/x-agent/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/x-agent/"/>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://lessthanno.github.io/ja/work/x-agent/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/x-agent/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/x-agent/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/x-agent/"/>
@@ -153,6 +153,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/morning-tab/"/>
   </url>
   <url>
+    <loc>https://lessthanno.github.io/work/xpense/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/xpense/"/>
+  </url>
+  <url>
     <loc>https://lessthanno.github.io/zh/work/morning-tab/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/morning-tab/"/>
@@ -161,11 +169,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/morning-tab/"/>
   </url>
   <url>
+    <loc>https://lessthanno.github.io/zh/work/xpense/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/xpense/"/>
+  </url>
+  <url>
     <loc>https://lessthanno.github.io/ja/work/morning-tab/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/morning-tab/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/morning-tab/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/morning-tab/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/morning-tab/"/>
+  </url>
+  <url>
+    <loc>https://lessthanno.github.io/ja/work/xpense/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lessthanno.github.io/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lessthanno.github.io/zh/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lessthanno.github.io/ja/work/xpense/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lessthanno.github.io/work/xpense/"/>
   </url>
 </urlset>

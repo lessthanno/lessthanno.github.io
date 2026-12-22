@@ -1,6 +1,6 @@
 import {classify,resolveTopic} from './intent.js?v=lead'
 import projects from './projects.js?v=analytics1'
-import {profile} from './profile.js?v=mcp22'
+import {profile} from './profile.js?v=web322'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={
@@ -56,7 +56,9 @@ export async function answer(input,previous={},language=0,signal){
    context.splice(0,context.length,'xerpaai')
    topic='role'
  }
- if(!topic && /web3|区块链|blockchain/.test(rest)&&!found.length){context.splice(0,context.length,'uxlink');topic='role'}
+ if(!found.length && /web3|区块链|ブロックチェーン|blockchain|加密货币|暗号資産|仮想通貨|\bcrypto(?:currenc(?:y|ies))?\b/.test(rest)
+   && (!topic || ['intro','role','skills','projects','overview','tech'].includes(topic))) topic='web3'
+ if(!topic && /日本のチーム|日本企業|日本团队|teams in japan|japanese teams/.test(rest))topic='fit'
  if(!topic && /能否预约|联系|约聊|发邮件|面接したい/.test(rest))topic='contact'
  if(!topic && /沙箱|sandbox|サンドボックス|投票权|e2b|询价|报价|swap quote/.test(text))topic='tech'
  if(!topic && /fdv|上市交易所/.test(text))topic='impact'
@@ -115,7 +117,8 @@ export async function answer(input,previous={},language=0,signal){
    if(topic==='leadership')sources.push('x-agent')
    if(topic==='years'||topic==='tools')sources.push('cv','resume')
    if(topic==='skills')sources.push('x-agent','work')
-   if(topic==='example')sources.push('xpense')
+   if(topic==='example')sources.push('paymentCase','xpense')
+   if(topic==='web3')sources.push('tavi','paymentCase')
    if(topic==='intro'||topic==='fit'||topic==='contact')sources.push('resume')
    if(topic==='contact'||topic==='unknown')sources.push('mail')
    if(topic==='writing')sources.push('xpense')
